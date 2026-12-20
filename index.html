@@ -1,306 +1,199 @@
 
 
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="خبرگزاری امپراطوری ایران؛ پایگاه خبری و تحلیلی برای روایت مستند تحولات ایران و جهان.">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="خبرگزاری امپراطوری ایران؛ پوشش مستند اخبار ایران، منطقه و جهان و تحلیل تحولات سیاسی.">
 <title>خبرگزاری امپراطوری ایران | پایگاه خبری و تحلیلی</title>
-
 <style>
-:root {
-  --gold:#d8b15a;
-  --gold-light:#f5dc9a;
-  --black:#101010;
-  --panel:#191919;
-  --red:#c92727;
-  --muted:#b8b8b8;
+:root{
+--gold:#dfba68;
+--light:#ffe6a4;
+--black:#090909;
+--panel:#151515;
+--muted:#b9b5aa;
+--red:#bd2028;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:var(--black);
-  color:#f4f0e7;
-  font-family:Tahoma,Arial,sans-serif;
-  line-height:2;
+margin:0;background:var(--black);color:#f5f1e8;
+font-family:Tahoma,Arial,sans-serif;line-height:2;
 }
-a{color:inherit;text-decoration:none}
-.container{width:min(1100px,92%);margin:auto}
-
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
 header{
-  text-align:center;
-  padding:35px 15px 28px;
-  background:linear-gradient(145deg,#080808,#242016,#090909);
-  border-bottom:2px solid var(--gold);
+text-align:center;padding:35px 12px 28px;
+background:radial-gradient(ellipse at top,#45351b,#17130d 55%,#080808);
+border-bottom:2px solid var(--gold);
 }
-.crown{font-size:45px;color:var(--gold)}
-h1{
-  color:var(--gold-light);
-  font-size:clamp(25px,5vw,42px);
-  margin:5px 0;
-  text-shadow:0 2px 15px #8d6a25;
-}
-.tagline{margin:0;color:#eee;font-size:17px}
-.subtag{color:var(--muted);font-size:13px;margin:5px 0 0}
-
+.crown{font-size:45px}
+h1{font-size:clamp(25px,5vw,43px);color:var(--light);margin:0;text-shadow:0 0 18px #9a702c}
+.tagline{margin:0;color:#eee;font-size:16px}
+.subtag{font-size:12px;color:var(--muted);margin:3px}
 nav{
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#151515;
-  border-bottom:1px solid #6c5529;
+position:sticky;top:0;z-index:20;
+background:#111;border-bottom:1px solid #6b542b;
 }
-.nav-inner{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  padding:10px 0;
-}
-nav a{
-  padding:5px 13px;
-  color:var(--gold-light);
-  font-size:14px;
-}
-nav a:hover{background:#302717;border-radius:6px}
-
+.nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:8px 0}
+nav a{font-size:13px;color:var(--light);padding:6px 12px;border-radius:5px}
+nav a:hover{background:#392d18}
 .breaking{
-  overflow:hidden;
-  white-space:nowrap;
-  background:var(--red);
-  color:white;
-  font-weight:bold;
-  padding:8px 0;
+background:var(--red);overflow:hidden;white-space:nowrap;
+font-weight:bold;padding:7px 0;border-bottom:1px solid #e65a5a;
 }
-.breaking span{display:inline-block;padding-right:100%;animation:move 20s linear infinite}
-@keyframes move{
-  from{transform:translateX(0)}
-  to{transform:translateX(100%)}
-}
-
+.breaking span{display:inline-block;padding-right:100%;animation:news 22s linear infinite}
+@keyframes news{from{transform:translateX(0)}to{transform:translateX(100%)}}
 .hero{
-  text-align:center;
-  padding:65px 15px;
-  background:radial-gradient(ellipse at center,#352a17 0%,#17130e 45%,#101010 75%);
-  border-bottom:1px solid #554323;
+text-align:center;padding:75px 12px 65px;
+background:radial-gradient(ellipse at center,#332715,#17120c 45%,#090909 80%);
+border-bottom:1px solid #574323;
 }
-.hero h2{color:var(--gold-light);font-size:clamp(23px,4vw,34px)}
-.hero p{color:#ddd;max-width:720px;margin:12px auto}
-.gold-button{
-  display:inline-block;
-  margin-top:18px;
-  background:linear-gradient(135deg,#f3d58c,#a77b2d);
-  color:#17120a;
-  padding:9px 24px;
-  border-radius:5px;
-  font-weight:bold;
+.hero h2{color:var(--light);font-size:clamp(24px,4vw,36px);line-height:1.8}
+.hero p{color:#d0cbc0;max-width:720px;margin:auto}
+.button{
+display:inline-block;margin-top:22px;padding:9px 26px;
+border-radius:5px;background:linear-gradient(135deg,#f6dfa3,#b88a39);
+color:#17120a;font-weight:bold;
 }
-
-section{padding:42px 0}
+section{padding:48px 0}
 .section-title{
-  color:var(--gold-light);
-  text-align:center;
-  font-size:25px;
-  margin:0 0 25px;
+text-align:center;color:var(--light);font-size:25px;margin:0 0 30px;
 }
 .section-title:after{
-  content:"";
-  display:block;
-  width:75px;
-  height:2px;
-  background:var(--gold);
-  margin:8px auto;
+content:"";display:block;width:75px;height:2px;
+background:var(--gold);margin:8px auto;
 }
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:17px;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:18px}
 .card{
-  background:linear-gradient(145deg,#202020,#151515);
-  border:1px solid #594724;
-  border-radius:10px;
-  padding:22px;
-  transition:.2s;
+padding:22px;background:linear-gradient(145deg,#202020,#111);
+border:1px solid #594724;border-radius:10px;transition:.25s;
 }
 .card:hover{transform:translateY(-4px);border-color:var(--gold)}
-.card h3{color:var(--gold-light);margin-top:0;font-size:19px}
-.card p{color:#c9c9c9;font-size:14px}
-.card .symbol{font-size:25px;color:var(--gold)}
-
-.about{
-  background:#171717;
-  border-top:1px solid #49391e;
-  border-bottom:1px solid #49391e;
+.card h3{color:var(--light);font-size:18px;margin:4px 0}
+.card p{font-size:14px;color:#c5c1b8;margin:5px 0}
+.symbol{font-size:28px;color:var(--gold)}
+.intro{
+text-align:center;color:#c8c3b9;max-width:780px;margin:auto;
 }
-.about p{color:#d0d0d0;text-align:justify}
-
+.about{background:#151515;border-block:1px solid #49391e}
+.about p{text-align:justify;color:#d0ccc3}
 .contact{text-align:center}
-.contact a{color:var(--gold-light);font-weight:bold}
-
+.contact a{color:var(--light);font-weight:bold}
 footer{
-  text-align:center;
-  padding:25px 12px;
-  background:#080808;
-  border-top:2px solid var(--gold);
-  color:#aaa;
-  font-size:13px;
+text-align:center;padding:28px 12px;background:#050505;
+border-top:2px solid var(--gold);color:#aaa;font-size:13px;
 }
-footer strong{display:block;color:var(--gold-light);font-size:17px}
+footer strong{display:block;color:var(--light);font-size:19px}
+@media(max-width:600px){
+.hero{padding:48px 12px}
+section{padding:35px 0}
+nav a{padding:5px 8px;font-size:12px}
+}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="container">
-    <div class="crown" aria-hidden="true">👑</div>
-    <h1>خبرگزاری امپراطوری ایران</h1>
-    <p class="tagline">رسانه خبری و تحلیلی</p>
-    <p class="subtag">روایت تحولات ایران و جهان بر پایه واقعیت، سند و تحلیل</p>
-  </div>
+<div class="container">
+<div class="crown">👑</div>
+<h1>خبرگزاری امپراطوری ایران</h1>
+<p class="tagline">رسانه خبری و تحلیلی</p>
+<p class="subtag">روایت تحولات ایران و جهان بر پایه واقعیت، سند و تحلیل</p>
+</div>
 </header>
 
 <nav>
-  <div class="container nav-inner">
-    <a href="#home">خانه</a>
-    <a href="#iran">اخبار ایران</a>
-    <a href="#region">منطقه</a>
-    <a href="#world">جهان</a>
-    <a href="#analysis">تحلیل و دیدگاه</a>
-    <a href="#about">درباره ما</a>
-    <a href="#contact">ارتباط</a>
-  </div>
+<div class="container nav-inner">
+<a href="#home">خانه</a>
+<a href="#iran">اخبار ایران</a>
+<a href="#region">اخبار منطقه</a>
+<a href="#world">اخبار جهان</a>
+<a href="#analysis">تحلیل و دیدگاه</a>
+<a href="#about">درباره ما</a>
+<a href="#contact">ارتباط</a>
+</div>
 </nav>
 
 <div class="breaking">
-  <span>🔴 خبر فوری | آخرین تحولات ایران، منطقه و جهان را در خبرگزاری امپراطوری ایران دنبال کنید</span>
+<span>🔴 خبر فوری | آخرین تحولات ایران، منطقه و جهان؛ با خبرگزاری امپراطوری ایران همراه باشید 👑</span>
 </div>
 
 <main id="home">
-  <div class="hero">
-    <div class="container">
-      <h2>روایت دقیق تحولات؛ با تکیه بر واقعیت، سند و تحلیل</h2>
-      <p>پایگاه خبری و تحلیلی امپراطوری ایران؛ پیگیر رویدادهای مهم و اثرگذار ایران و جهان.</p>
-      <a class="gold-button" href="#iran">مشاهده بخش‌های خبری</a>
-    </div>
-  </div>
+<div class="hero">
+<div class="container">
+<h2>صدای خبر؛ روایت دقیق تحولات</h2>
+<p>پوشش رویدادهای مهم ایران و جهان، با تکیه بر منابع قابل شناسایی، اسناد و تحلیل مسئولانه.</p>
+<a class="button" href="#iran">ورود به بخش اخبار</a>
+</div>
+</div>
 
-  <section id="iran">
-    <div class="container">
-      <h2 class="section-title">اخبار ایران</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="symbol">🇮🇷</div>
-          <h3>تحولات داخلی</h3>
-          <p>پیگیری رویدادها، تصمیم‌ها و تحولات مهم کشور با استناد به منابع خبری.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">🏛️</div>
-          <h3>سیاست و دولت</h3>
-          <p>بررسی اخبار و مواضع رسمی مسئولان و نهادهای کشور.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">📊</div>
-          <h3>اقتصاد ایران</h3>
-          <p>رصد تحولات اقتصادی، صنعت، انرژی و بازارهای کشور.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section id="iran">
+<div class="container">
+<h2 class="section-title">اخبار ایران</h2>
+<div class="grid">
+<article class="card"><div class="symbol">🇮🇷</div><h3>تحولات داخلی</h3><p>رویدادها و تحولات مهم کشور و گزارش‌های خبری.</p></article>
+<article class="card"><div class="symbol">🏛️</div><h3>سیاست و دولت</h3><p>مواضع رسمی، تصمیم‌ها و تحولات سیاسی.</p></article>
+<article class="card"><div class="symbol">📊</div><h3>اقتصاد و انرژی</h3><p>اخبار اقتصادی، صنعت، انرژی و بازارها.</p></article>
+</div>
+</div>
+</section>
 
-  <section id="region">
-    <div class="container">
-      <h2 class="section-title">اخبار منطقه</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="symbol">🌍</div>
-          <h3>تحولات منطقه‌ای</h3>
-          <p>پیگیری تحولات سیاسی و امنیتی منطقه و پیامدهای آن.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">📰</div>
-          <h3>دیپلماسی و روابط خارجی</h3>
-          <p>پوشش مواضع، مذاکرات و تحولات دیپلماتیک منطقه.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section id="region">
+<div class="container">
+<h2 class="section-title">اخبار منطقه</h2>
+<div class="grid">
+<article class="card"><div class="symbol">🌍</div><h3>تحولات منطقه‌ای</h3><p>پیگیری تحولات سیاسی و امنیتی منطقه.</p></article>
+<article class="card"><div class="symbol">🤝</div><h3>دیپلماسی</h3><p>مذاکرات، روابط خارجی و مواضع دیپلماتیک.</p></article>
+</div>
+</div>
+</section>
 
-  <section id="world">
-    <div class="container">
-      <h2 class="section-title">اخبار جهان</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="symbol">🌐</div>
-          <h3>رویدادهای بین‌المللی</h3>
-          <p>پوشش رویدادهای مهم جهان و تحولات اثرگذار بر مناسبات بین‌المللی.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">📡</div>
-          <h3>رسانه‌های جهان</h3>
-          <p>بازتاب و بررسی گزارش‌های منتشرشده در رسانه‌های معتبر بین‌المللی.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section id="world">
+<div class="container">
+<h2 class="section-title">اخبار جهان</h2>
+<div class="grid">
+<article class="card"><div class="symbol">🌐</div><h3>رویدادهای بین‌المللی</h3><p>تحولات مهم و اثرگذار در جهان.</p></article>
+<article class="card"><div class="symbol">📡</div><h3>رسانه‌های جهان</h3><p>بازتاب گزارش‌ها و تحلیل رسانه‌های معتبر.</p></article>
+</div>
+</div>
+</section>
 
-  <section id="analysis">
-    <div class="container">
-      <h2 class="section-title">تحلیل و دیدگاه</h2>
-      <p style="text-align:center;color:#bbb">فراتر از تیتر خبر</p>
-      <div class="grid">
-        <article class="card">
-          <div class="symbol">⌘</div>
-          <h3>تحلیل سیاسی</h3>
-          <p>بررسی زمینه‌ها، بازیگران و پیامدهای رویدادهای سیاسی با تفکیک داده‌های خبری از ارزیابی تحلیلی.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">✧</div>
-          <h3>بررسی راهبردی</h3>
-          <p>نگاهی مستند به روندها و تحولات اثرگذار بر معادلات ایران، منطقه و جهان.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">▤</div>
-          <h3>منابع خبری</h3>
-          <p>توجه به منابع قابل شناسایی، اسناد و اظهارات رسمی؛ با تفکیک خبر تأییدشده از گزارش‌های تأییدنشده.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section id="analysis">
+<div class="container">
+<h2 class="section-title">تحلیل و دیدگاه</h2>
+<p class="intro">فراتر از تیتر خبر؛ بررسی زمینه‌ها، بازیگران و پیامدهای تحولات.</p>
+<div class="grid">
+<article class="card"><div class="symbol">⌘</div><h3>تحلیل سیاسی</h3><p>بررسی مستند رویدادها با تفکیک خبر از ارزیابی تحلیلی.</p></article>
+<article class="card"><div class="symbol">✧</div><h3>بررسی راهبردی</h3><p>نگاهی تحلیلی به روندها و معادلات منطقه‌ای و جهانی.</p></article>
+<article class="card"><div class="symbol">▤</div><h3>منابع خبری</h3><p>توجه به اسناد، منابع قابل شناسایی و گزارش‌های تأییدنشده.</p></article>
+</div>
+</div>
+</section>
 
-  <section id="about" class="about">
-    <div class="container">
-      <h2 class="section-title">درباره خبرگزاری</h2>
-      <p>
-        خبرگزاری امپراطوری ایران یک پایگاه خبری و تحلیلی مستقل است که با هدف
-        پوشش تحولات ایران، منطقه و جهان فعالیت می‌کند. رویکرد این رسانه،
-        انتشار مسئولانه اطلاعات، توجه به اسناد و منابع خبری و تفکیک روشن
-        میان گزارش رویدادها و تحلیل آن‌هاست.
-      </p>
-    </div>
-  </section>
+<section id="about" class="about">
+<div class="container">
+<h2 class="section-title">درباره خبرگزاری</h2>
+<p>خبرگزاری امپراطوری ایران یک پایگاه خبری و تحلیلی مستقل است که با هدف پوشش تحولات ایران، منطقه و جهان فعالیت می‌کند. این رسانه بر انتشار مسئولانه اطلاعات، استناد به منابع خبری و تفکیک گزارش رویدادها از تحلیل آن‌ها تأکید دارد.</p>
+</div>
+</section>
 
-  <section id="contact" class="contact">
-    <div class="container">
-      <h2 class="section-title">ارتباط با ما</h2>
-      <p>برای دنبال‌کردن تازه‌ترین مطالب و ارتباط با رسانه:</p>
-      <p><a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener noreferrer">صفحه رسمی اینستاگرام @emperaturi_official</a></p>
-    </div>
-  </section>
+<section id="contact" class="contact">
+<div class="container">
+<h2 class="section-title">ارتباط با ما</h2>
+<p>برای دنبال‌کردن مطالب و ارتباط با رسانه:</p>
+<a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener noreferrer">@emperaturi_official</a>
+</div>
+</section>
 </main>
 
 <footer>
-  <strong>👑 خبرگزاری امپراطوری ایران</strong>
-  رسانه خبری و تحلیلی
-  <p>© تمامی حقوق این پایگاه محفوظ است.</p>
+<strong>👑 خبرگزاری امپراطوری ایران</strong>
+رسانه خبری و تحلیلی
+<p>© تمامی حقوق این پایگاه محفوظ است.</p>
 </footer>
-
 </body>
 </html>
-
