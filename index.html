@@ -191,21 +191,7 @@ nav a{padding:5px 8px;font-size:12px}
     👑 خبرگزاری امپراطوری ایران
     @emperaturi_official
   </span>
-</div>
 
-<script>
-(function () {
-  const bar = document.getElementById("breaking-news");
-  if (!bar) return;
-
-  const publishedAt = new Date("2026-12-27T13:02:00+03:30").getTime();
-  const expiry = publishedAt + 12 * 60 * 60 * 1000;
-
-  setTimeout(function () {
-    bar.style.display = "none";
-  }, expiry - Date.now());
-})();
-</script>
 
 <main id="home">
 <div class="hero">
@@ -280,6 +266,33 @@ nav a{padding:5px 8px;font-size:12px}
 رسانه خبری و تحلیلی
 <p>© تمامی حقوق این پایگاه محفوظ است.</p>
 </footer> 
-<script> ... </script>
+html
+<script>
+(function () {
+  const span = document.querySelector("#breaking-news span");
+  if (!span) return;
+
+  const speed = 45;
+
+  function updateNewsSpeed() {
+    const distance = span.scrollWidth + window.innerWidth;
+    span.style.setProperty("--news-duration", (distance / speed) + "s");
+  }
+
+  updateNewsSpeed();
+  window.addEventListener("resize", updateNewsSpeed);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateNewsSpeed);
+  }
+
+  new MutationObserver(updateNewsSpeed).observe(span, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+})();
+</script>
+
 </body>
  </html>
