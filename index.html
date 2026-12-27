@@ -51,21 +51,21 @@ nav a:hover{background:#392d18}
   border-bottom:1px solid #e65a5a;
   direction:ltr;
 }
-
 .breaking span{
   display:inline-block;
-  padding-right:100%;
+  white-space:nowrap;
+  direction:rtl;
   animation:news 45s linear infinite;
   will-change:transform;
-  white-space:nowrap;
 }
 
 @keyframes news{
-  from{transform:translateX(0)}
-  to{transform:translateX(100%)}
+  from{transform:translateX(-100%)}
+  to{transform:translateX(100vw)}
 }
 
 .hero{
+
 text-align:center;padding:75px 12px 65px;
 background:radial-gradient(ellipse at center,#332715,#17120c 45%,#090909 80%);
 border-bottom:1px solid #574323;
