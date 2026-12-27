@@ -55,7 +55,7 @@ nav a:hover{background:#392d18}
   display:inline-block;
   white-space:nowrap;
   direction:rtl;
-  animation:news 45s linear infinite;
+  animation:news var(--news-duration, 45s) linear infinite;
   will-change:transform;
 }
 
@@ -64,7 +64,7 @@ nav a:hover{background:#392d18}
   to{transform:translateX(100vw)}
 }
 
-.hero{
+.hero
 
 text-align:center;padding:75px 12px 65px;
 background:radial-gradient(ellipse at center,#332715,#17120c 45%,#090909 80%);
