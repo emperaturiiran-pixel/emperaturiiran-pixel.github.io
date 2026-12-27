@@ -41,17 +41,29 @@ background:#111;border-bottom:1px solid #6b542b;
 .nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:8px 0}
 nav a{font-size:13px;color:var(--light);padding:6px 12px;border-radius:5px}
 nav a:hover{background:#392d18}
+
 .breaking{
-background:var(--red);overflow:hidden;white-space:nowrap;
-font-weight:bold;padding:7px 0;border-bottom:1px solid #e65a5a;
+  background:var(--red);
+  overflow:hidden;
+  white-space:nowrap;
+  font-weight:bold;
+  padding:7px 0;
+  border-bottom:1px solid #e65a5a;
+  direction:ltr;
 }
+
 .breaking span{
   display:inline-block;
-  padding-right:100%;
-  animation:news 22s linear infinite;
+  padding-left:100%;
+  animation:news 45s linear infinite;
   will-change:transform;
+  white-space:nowrap;
 }
-@keyframes news{from{transform:translateX(0)}to{transform:translateX(100%)}}
+
+@keyframes news{
+  from{transform:translateX(0)}
+  to{transform:translateX(-100%)}
+}
 .hero{
 text-align:center;padding:75px 12px 65px;
 background:radial-gradient(ellipse at center,#332715,#17120c 45%,#090909 80%);
