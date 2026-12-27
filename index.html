@@ -118,13 +118,30 @@ nav a{padding:5px 8px;font-size:12px}
 </div>
 </nav>
 
-<div class="breaking">
-<span>      انفجار و آتش‌سوزی در یک نفتکش در خلیج فارس
-سازمان عملیات تجارت دریایی انگلیس (UKMTO) اعلام کرد یک نفتکش در فاصله ۶۹ مایل دریایی شمال‌شرقی جبیل عربستان، هدف اصابت یک پرتابه ناشناس قرار گرفته و دچار آتش‌سوزی شده است.
-🔹 علت و منشأ پرتابه هنوز مشخص نشده است.
-👑 خبرگزاری امپراطوری ایران
-@emperaturi_official   </span>
+
+<div class="breaking" id="breaking-news">
+  <span>
+    🔴 خبر فوری | انفجار و آتش‌سوزی در یک نفتکش در خلیج فارس
+    سازمان عملیات تجارت دریایی انگلیس (UKMTO) اعلام کرد یک نفتکش در فاصله ۶۹ مایل دریایی شمال‌شرقی جبیل عربستان، هدف اصابت یک پرتابه ناشناس قرار گرفته و دچار آتش‌سوزی شده است.
+    🔹 علت و منشأ پرتابه هنوز مشخص نشده است.
+    👑 خبرگزاری امپراطوری ایران
+    @emperaturi_official
+  </span>
 </div>
+
+<script>
+(function () {
+  const bar = document.getElementById("breaking-news");
+  if (!bar) return;
+
+  const publishedAt = new Date("2026-12-27T13:02:00+03:30").getTime();
+  const expiry = publishedAt + 12 * 60 * 60 * 1000;
+
+  setTimeout(function () {
+    bar.style.display = "none";
+  }, expiry - Date.now());
+})();
+</script>
 
 <main id="home">
 <div class="hero">
