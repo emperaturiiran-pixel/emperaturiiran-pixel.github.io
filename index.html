@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -56,7 +55,7 @@ header{
   font-size:14px;
 }
 
-/* منوی اصلی */
+/* منو */
 nav{
   position:sticky;
   top:0;
@@ -73,10 +72,7 @@ nav{
   overflow-x:auto;
   white-space:nowrap;
 }
-.nav-inner a{
-  color:#ddd;
-  font-size:13px;
-}
+.nav-inner a{color:#ddd;font-size:13px}
 .nav-inner a:hover{color:var(--gold-light)}
 
 /* نوار خبر فوری */
@@ -132,6 +128,8 @@ nav{
   color:#ffe3a0;
   margin-left:10px;
 }
+
+/* حرکت واقعی از چپ به راست */
 @keyframes tickerRight{
   from{transform:translateX(-50%)}
   to{transform:translateX(0)}
@@ -140,7 +138,7 @@ nav{
   animation-play-state:paused;
 }
 
-/* محتوای صفحه */
+/* بخش خبرها */
 main{padding:25px 0 45px}
 .section{margin:30px 0}
 .section-title{
@@ -175,6 +173,7 @@ main{padding:25px 0 45px}
   margin:0 0 12px;
   color:#d0cbc2;
   font-size:13px;
+  white-space:pre-line;
 }
 .news-meta{
   padding-top:9px;
@@ -353,33 +352,109 @@ function updateIranClock(){
 updateIranClock();
 setInterval(updateIranClock,1000);
 
-/* فهرست خبرها
-   دسته‌ها:
-   politics = سیاسی
-   economy = اقتصاد
-   region = منطقه
-   world = جهان
-   analysis = تحلیل
+/* =========================================
+   ثبت خبرها
+   فقط متن کامل هر خبر را در یک جفت بک‌تیک بنویس.
+   بین خبرها ویرگول بگذار.
 
-   breaking: true یعنی نمایش در نوار خبر فوری
-*/
-const news = [
+   نمونه:
+   const newsPosts = [
+     `🔴 تیتر خبر
 
-  /*
-  نمونه افزودن خبر:
+     🔹 متن خبر
 
-  {
-    title:"عنوان خبر",
-    summary:"متن کوتاه خبر",
-    category:"politics",
-    source:"نام منبع",
-    breaking:true
-  }
+     📌 توضیحات تکمیلی
 
-  */
+     👑 خبرگزاری امپراطوری ایران
+     @emperaturi_official`,
+
+     `🔴 تیتر خبر دوم
+
+     🔹 متن خبر دوم`
+   ];
+========================================= */
+
+const newsPosts = [
+
+  // متن کامل خبرها را در این قسمت قرار بده.
+
 ];
 
-/* دسته‌بندی خودکار */
+/* تشخیص خودکار دسته خبر */
+function detectCategory(text){
+  const t = text.toLowerCase();
+
+  const economyWords = [
+    "اقتصاد","اقتصادی","نفت","گاز","بورس","بازار",
+    "قیمت","تورم","مالیات","صادرات","واردات",
+    "بانک","ارز","دلار","تولید","بودجه","معیشت"
+  ];
+
+  const regionWords = [
+    "عراق","سوریه","لبنان","یمن","عربستان",
+    "کوبا","فلسطین","غزه","ترکیه","پاکستان",
+    "افغانستان","خلیج فارس","منطقه","حماس"
+  ];
+
+  const worldWords = [
+    "آمریکا","ایالات متحده","روسیه","چین",
+    "اروپا","فرانسه","آلمان","انگلیس",
+    "بریتانیا","سازمان ملل","جهان","بین‌الملل"
+  ];
+
+  const analysisWords = [
+    "تحلیل","یادداشت","دیدگاه","بررسی تحلیلی"
+  ];
+
+  if(analysisWords.some(word=>t.includes(word)))
+    return "analysis";
+
+  if(economyWords.some(word=>t.includes(word)))
+    return "economy";
+
+  if(regionWords.some(word=>t.includes(word)))
+    return "region";
+
+  if(worldWords.some(word=>t.includes(word)))
+    return "world";
+
+  return "politics";
+}
+
+/* تبدیل متن کامل به خبر */
+const news = newsPosts
+  .map(raw=>{
+    const text = String(raw || "").trim();
+    if(!text) return null;
+
+    const lines = text
+      .split(/\r?\n/)
+      .map(line=>line.trim())
+      .filter(Boolean);
+
+    const title = (lines[0] || "خبر")
+      .replace(/^[🔴🟠⚡️📢🎥]+\s*/u,"");
+
+    const sourceLine = lines.find(line=>
+      /^(منبع|منابع خبری|منابع):/u.test(line)
+    );
+
+    const breaking =
+      /^(🔴|⚡️|خبر فوری)/u.test(lines[0] || "");
+
+    return {
+      title:title,
+      summary:lines.slice(1).join("\n") || text,
+      category:detectCategory(text),
+      source:sourceLine
+        ? sourceLine.replace(/^(منبع|منابع خبری|منابع):\s*/u,"")
+        : "در متن ارسالی ذکر نشده",
+      breaking:breaking
+    };
+  })
+  .filter(Boolean);
+
+/* بخش‌های دسته‌بندی */
 const categoryElements = {
   politics:document.getElementById("politicsNews"),
   economy:document.getElementById("economyNews"),
@@ -388,6 +463,7 @@ const categoryElements = {
   analysis:document.getElementById("analysisNews")
 };
 
+/* ساخت کارت خبر */
 function createNewsCard(item){
   const card = document.createElement("article");
   card.className = "news-card";
@@ -400,26 +476,28 @@ function createNewsCard(item){
 
   const meta = document.createElement("div");
   meta.className = "news-meta";
-  meta.textContent = item.source
-    ? "منبع: " + item.source
-    : "خبرگزاری امپراطوری ایران";
+  meta.textContent = "منبع: " + item.source;
 
   card.append(title,summary,meta);
   return card;
 }
 
+/* نمایش خبر در دسته مناسب */
 function renderNews(){
   Object.values(categoryElements).forEach(element=>{
     element.innerHTML = "";
   });
 
   Object.entries(categoryElements).forEach(([category,container])=>{
-    const items = news.filter(item=>item.category===category);
+    const items = news.filter(item=>
+      item.category === category
+    );
 
-    if(items.length===0){
+    if(items.length === 0){
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = "هنوز خبری در این بخش منتشر نشده است.";
+      empty.textContent =
+        "هنوز خبری در این بخش منتشر نشده است.";
       container.appendChild(empty);
       return;
     }
@@ -430,13 +508,17 @@ function renderNews(){
   });
 }
 
-/* نوار خبر فوری: ورود از چپ و حرکت به راست */
+/* =========================================
+   نوار خبر فوری
+   حرکت از چپ به راست، پیوسته و با سرعت ثابت
+========================================= */
+
 const tickerTrack = document.getElementById("tickerTrack");
 const tickerOne = document.getElementById("tickerOne");
 const tickerTwo = document.getElementById("tickerTwo");
 const tickerWindow = document.getElementById("tickerWindow");
 
-const tickerSpeed = 65; // پیکسل در ثانیه
+const tickerSpeed = 65; // سرعت ثابت بر حسب پیکسل در ثانیه
 
 function makeTickerItem(text){
   const item = document.createElement("span");
@@ -448,19 +530,25 @@ function makeTickerItem(text){
 function renderBreakingNews(){
   tickerOne.innerHTML = "";
 
-  const breakingItems = news.filter(item=>item.breaking===true);
+  const breakingItems = news.filter(item=>
+    item.breaking === true
+  );
 
-  if(breakingItems.length===0){
+  if(breakingItems.length === 0){
     tickerOne.appendChild(
-      makeTickerItem("خبر فوری | آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.")
+      makeTickerItem(
+        "خبر فوری | آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید."
+      )
     );
   }else{
     breakingItems.forEach(item=>{
-      tickerOne.appendChild(makeTickerItem(item.title));
+      tickerOne.appendChild(
+        makeTickerItem(item.title)
+      );
     });
   }
 
-  /* تکرار محتوا برای جلوگیری از خالی ماندن نوار */
+  /* پرکردن مسیر برای حرکت بدون فضای خالی */
   const originalItems = Array.from(tickerOne.children);
 
   while(tickerOne.scrollWidth < tickerWindow.clientWidth * 1.5){
@@ -469,32 +557,35 @@ function renderBreakingNews(){
     });
   }
 
-  /* دو گروه کاملاً یکسان */
+  /* کپی دقیق گروه اول برای اتصال بی‌وقفه */
   tickerTwo.innerHTML = tickerOne.innerHTML;
 
   updateTickerSpeed();
 }
 
+/* حفظ سرعت ثابت با توجه به طول مسیر */
 function updateTickerSpeed(){
   const groupWidth = tickerOne.getBoundingClientRect().width;
 
-  if(groupWidth>0){
+  if(groupWidth > 0){
     tickerTrack.style.animationDuration =
-      (groupWidth/tickerSpeed) + "s";
+      (groupWidth / tickerSpeed) + "s";
   }
 }
 
-/* با تغییر اندازه صفحه، نوار دوباره اندازه‌گیری می‌شود */
+/* تغییر اندازه صفحه فقط سرعت را تنظیم می‌کند
+   و محتوای نوار را دوباره نمی‌سازد. */
 if("ResizeObserver" in window){
   const tickerObserver = new ResizeObserver(()=>{
-    renderBreakingNews();
+    updateTickerSpeed();
   });
+
   tickerObserver.observe(tickerWindow);
 }else{
-  window.addEventListener("resize",renderBreakingNews);
+  window.addEventListener("resize",updateTickerSpeed);
 }
 
-/* نمایش اولیه */
+/* اجرای اولیه */
 renderNews();
 renderBreakingNews();
 
@@ -502,5 +593,3 @@ renderBreakingNews();
 
 </body>
 </html>
-
-
