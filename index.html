@@ -83,18 +83,28 @@ header{
  display:flex;align-items:center;
 }
 .ticker-track{
- display:flex;width:max-content;
- animation:tickerRight 28s linear infinite;
+ display:flex;
+ width:max-content;
+ animation:tickerRight 56s linear infinite;
 }
+
 .ticker-group{
- display:flex;flex-shrink:0;
- align-items:center;white-space:nowrap;
+ display:flex;
+ flex-shrink:0;
+ align-items:center;
+ white-space:nowrap;
  direction:rtl;
 }
-.ticker-group span{padding:0 35px;font-size:13px}
+
+.ticker-group span{
+ padding:0 35px;
+ font-size:13px;
+}
+
 @keyframes tickerRight{
  from{transform:translateX(-50%)}
  to{transform:translateX(0)}
+}
 }
 .ticker-window:hover .ticker-track{
  animation-play-state:paused;
