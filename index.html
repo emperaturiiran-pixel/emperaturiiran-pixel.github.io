@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -17,35 +16,25 @@ body{
 }
 a{color:inherit;text-decoration:none}
 header{
- text-align:center;padding:25px 12px 18px;
+ text-align:center;padding:27px 12px 20px;
  border-bottom:1px solid #b68b35;
  background:linear-gradient(135deg,#111,#201707)
 }
-.logo{font-size:27px;color:#e5bd65;font-weight:bold}
-.subtitle{font-size:12px;color:#bbb}
-.clock{font-size:13px;color:#e5bd65;margin-top:8px}
-nav{
- display:flex;justify-content:center;flex-wrap:wrap;
- gap:8px;padding:12px;background:#111;
- border-bottom:1px solid #292929
-}
-nav button{
- background:#191919;color:#e5bd65;
- border:1px solid #806127;border-radius:6px;
- padding:7px 12px;cursor:pointer;font-family:inherit
-}
-nav button.active{background:#b68b35;color:#090909}
+.logo{font-size:clamp(22px,5vw,32px);color:#e5bd65;font-weight:bold}
+.subtitle{font-size:13px;color:#bbb;margin-top:8px}
+.clock{font-size:13px;color:#e5bd65;margin-top:10px}
+
 .breaking{
  background:#a40000;color:white;overflow:hidden;
  white-space:nowrap;display:flex;align-items:center;
- height:43px;border-bottom:2px solid #e5bd65
+ height:46px;border-bottom:2px solid #e5bd65
 }
 .breaking-label{
- background:#710000;padding:0 13px;
- height:100%;display:flex;align-items:center;
- font-weight:bold;z-index:2
+ background:#710000;padding:0 14px;height:100%;
+ display:flex;align-items:center;font-weight:bold;
+ z-index:2;flex-shrink:0
 }
-.ticker-window{overflow:hidden;flex:1}
+.ticker-window{overflow:hidden;flex:1;min-width:0}
 .ticker-track{
  display:flex;width:max-content;
  animation:tickerRight 65s linear infinite
@@ -59,37 +48,72 @@ nav button.active{background:#b68b35;color:#090909}
  from{transform:translateX(-50%)}
  to{transform:translateX(0)}
 }
-.ticker-window:hover .ticker-track{animation-play-state:paused}
-.container{max-width:1050px;margin:auto;padding:18px 13px}
+.ticker-window:hover .ticker-track{
+ animation-play-state:paused
+}
+
+nav{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:8px;padding:13px;background:#111;
+ border-bottom:1px solid #292929
+}
+nav button{
+ background:#191919;color:#e5bd65;
+ border:1px solid #806127;border-radius:7px;
+ padding:8px 14px;cursor:pointer;font-family:inherit;
+ font-size:14px
+}
+nav button.active{background:#b68b35;color:#090909}
+
+.container{max-width:1050px;margin:auto;padding:20px 14px}
+.search{
+ width:100%;padding:14px;border-radius:8px;
+ border:1px solid #806127;background:#141414;
+ color:white;font-family:inherit;margin:8px 0 15px;
+ font-size:14px
+}
 .section-title{
  color:#e5bd65;border-right:4px solid #b68b35;
- padding-right:10px;font-size:19px;margin:15px 0
+ padding-right:11px;font-size:21px;margin:25px 0 15px
 }
-.search{
- width:100%;padding:12px;border-radius:7px;
- border:1px solid #806127;background:#141414;
- color:white;font-family:inherit;margin:8px 0 15px
-}
-.news-grid{display:grid;grid-template-columns:1fr;gap:13px}
+.news-grid{display:grid;grid-template-columns:1fr;gap:14px}
 .news-card{
  background:#141414;border:1px solid #302719;
- border-radius:9px;padding:15px;
+ border-radius:11px;padding:17px;
  box-shadow:0 4px 15px #0005
 }
-.news-card h3{margin:0 0 8px;color:#e8c778;font-size:17px}
-.news-card p{margin:5px 0;color:#ddd;font-size:14px}
-.meta{font-size:11px;color:#aaa;margin-top:10px}
+.news-card h3{
+ margin:9px 0;color:#e8c778;font-size:17px;
+ line-height:2
+}
+.news-card p{
+ margin:7px 0;color:#ddd;font-size:14px;
+ white-space:pre-line
+}
+.meta{font-size:11px;color:#aaa;margin-top:12px}
 .tag{
  display:inline-block;color:#e5bd65;
- border:1px solid #806127;border-radius:4px;
- padding:0 8px;font-size:11px;margin-left:5px
+ border:1px solid #806127;border-radius:5px;
+ padding:1px 9px;font-size:11px;margin-left:5px
+}
+.breaking-tag{color:#ff8585;border-color:#a40000}
+.empty{color:#999;text-align:center;padding:28px}
+.stats{
+ display:flex;justify-content:space-between;
+ flex-wrap:wrap;gap:8px;color:#aaa;font-size:12px;
+ margin:10px 0
+}
+.about{
+ background:#111;border:1px solid #302719;
+ border-radius:10px;padding:18px;margin-top:35px;
+ color:#ccc;font-size:13px
 }
 footer{
  text-align:center;border-top:1px solid #806127;
- margin-top:35px;padding:22px;color:#e5bd65;
- font-size:13px
+ margin-top:35px;padding:23px;color:#e5bd65;
+ font-size:13px;background:#101010
 }
-.empty{color:#999;text-align:center;padding:25px}
+footer a{color:#e5bd65;text-decoration:underline}
 @media(min-width:700px){
  .news-grid{grid-template-columns:1fr 1fr}
 }
@@ -100,10 +124,13 @@ footer{
 
 <header>
  <div class="logo">👑 خبرگزاری امپراطوری ایران</div>
- <div class="subtitle">رسانه خبری و تحلیلی | روایت تحولات ایران و جهان بر پایه واقعیت، سند و تحلیل</div>
+ <div class="subtitle">
+ رسانه خبری و تحلیلی | روایت تحولات ایران و جهان بر پایه واقعیت، سند و تحلیل
+ </div>
  <div class="clock" id="clock">در حال دریافت تاریخ و ساعت...</div>
 </header>
 
+<!-- نوار خبر فوری -->
 <div class="breaking">
  <div class="breaking-label">🔴 خبر فوری</div>
  <div class="ticker-window">
@@ -114,6 +141,7 @@ footer{
  </div>
 </div>
 
+<!-- دسته بندی اخبار -->
 <nav>
  <button class="active" onclick="showCategory('all',this)">همه اخبار</button>
  <button onclick="showCategory('politics',this)">سیاسی</button>
@@ -124,64 +152,85 @@ footer{
 </nav>
 
 <main class="container">
- <input class="search" id="searchBox" placeholder="🔎 جست‌وجو در اخبار..." oninput="renderNews()">
+
+ <input
+  class="search"
+  id="searchBox"
+  placeholder="🔎 جست‌وجو در اخبار..."
+  oninput="renderNews()"
+ >
+
+ <div class="stats">
+  <span id="newsCount">تعداد اخبار: ۰</span>
+  <span>خبرگزاری امپراطوری ایران 👑</span>
+ </div>
+
  <h2 class="section-title" id="sectionTitle">آخرین اخبار</h2>
+
  <div class="news-grid" id="newsContainer"></div>
+
+ <section class="about">
+  <h3 style="color:#e5bd65;margin-top:0">درباره خبرگزاری</h3>
+  خبرگزاری امپراطوری ایران، رسانه خبری و تحلیلی برای پوشش تحولات ایران، منطقه و جهان با تأکید بر واقعیت، سند و اطلاع‌رسانی مسئولانه.
+ </section>
+
 </main>
 
 <footer>
  👑 خبرگزاری امپراطوری ایران<br>
  @emperaturi_official<br>
- <a href="https://www.instagram.com/emperaturi_official/" target="_blank">صفحه رسمی اینستاگرام</a>
+ <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener">
+ صفحه رسمی اینستاگرام
+ </a>
 </footer>
 
 <script>
 
 /* ==================================================
-   👑 کادر مخصوص ثبت خبر
+   👑 کادر طلایی مخصوص ثبت خبر
    فقط خبرهای جدید را در همین قسمت وارد کن.
+
+   title: عنوان خبر
+   summary: متن خبر
+   category: auto برای دسته بندی خودکار
+   source: منبع خبر
+   breaking: true برای خبر فوری / false برای خبر عادی
+
    خبر جدید را بالای خبرهای قبلی قرار بده.
-   category را روی auto بگذار تا خودکار دسته‌بندی شود.
-   breaking را برای خبر فوری true قرار بده.
    ================================================== */
 
-const news = [🔴 ۸۸ نفر بدون حضور در محل کار، از یک شرکت دولتی حقوق می‌گرفتند!
-
-🔹 رئیس سازمان بازرسی همچنین از استخدام ۱۴۰۰ نفر بدون مجوز در یک شرکت دولتی طی چهار سال خبر داد.
-
-📌 مطالبه مردم: شفافیت در پرداخت‌ها و برخورد با تخلفات؛ منابع عمومی نباید هزینه بی‌انضباطی اداری شود.
-
-👑 خبرگزاری امپراطوری ایران
-@emperaturi_official
+const news = [
 
   {
-    title: "🔴 عنوان خبر را اینجا بنویس",
-    summary: "متن خبر را اینجا قرار بده.",
+    title: "🔴 ۸۸ نفر بدون حضور در محل کار، از یک شرکت دولتی حقوق می‌گرفتند",
+    summary: "رئیس سازمان بازرسی همچنین از استخدام ۱۴۰۰ نفر بدون مجوز در یک شرکت دولتی طی چهار سال خبر داد. مطالبه مردم: شفافیت در پرداخت‌ها و برخورد با تخلفات.",
     category: "auto",
-    source: "نام منبع خبری",
-    breaking: true
-  },
-
-  /*
-  نمونه خبر بعدی:
-
-  {
-    title: "عنوان خبر دوم",
-    summary: "متن خبر دوم",
-    category: "auto",
-    source: "نام منبع",
-    breaking: false
+    source: "اظهارات رئیس سازمان بازرسی",
+    breaking: true,
+    date: "۱۴۰۵/۱۰/۰۷"
   }
 
-  برای افزودن خبر، علامت‌های توضیحی بالا را حذف کن
-  و خبر جدید را به ابتدای فهرست اضافه کن.
+  /*
+  الگوی افزودن خبر بعدی:
+
+  ,
+  {
+    title: "عنوان خبر جدید",
+    summary: "متن کامل خبر را اینجا قرار بده",
+    category: "auto",
+    source: "نام منبع خبری",
+    breaking: false,
+    date: "تاریخ خبر"
+  }
+
+  فقط خبر را در همین کادر اضافه کن.
+  به کدهای پایین دست نزن.
   */
 
 ];
 
 /* ==================================================
    پایان کادر ثبت خبر
-   از این قسمت به بعد نیازی به تغییر نیست.
    ================================================== */
 
 const categoryNames = {
@@ -195,24 +244,25 @@ const categoryNames = {
 let currentCategory = "all";
 
 function detectCategory(item){
- if(item.category && item.category !== "auto") return item.category;
+ if(item.category && item.category !== "auto"){
+  return item.category;
+ }
 
- const t = (item.title+" "+item.summary).toLowerCase();
-
- const has = words => words.some(w=>t.includes(w));
+ const t=(item.title+" "+item.summary).toLowerCase();
+ const has=words=>words.some(w=>t.includes(w));
 
  if(has(["تحلیل","یادداشت","دیدگاه","بررسی"])) return "analysis";
 
  if(has([
-  "نفت","گاز","بورس","تورم","بانک","بودجه","مالیات",
-  "صادرات","واردات","ارز","دلار","معیشت","حقوق",
-  "اقتصاد","تولید","بازار","قیمت"
+  "نفت","گاز","بورس","تورم","بانک","بودجه",
+  "مالیات","صادرات","واردات","ارز","دلار",
+  "معیشت","حقوق","اقتصاد","تولید","بازار","قیمت"
  ])) return "economy";
 
  if(has([
-  "عراق","سوریه","لبنان","یمن","عربستان","فلسطین",
-  "غزه","کوبا","ونزوئلا","خلیج فارس","ترکیه",
-  "پاکستان","افغانستان","منطقه"
+  "عراق","سوریه","لبنان","یمن","عربستان",
+  "فلسطین","غزه","کوبا","ونزوئلا","خلیج فارس",
+  "ترکیه","پاکستان","افغانستان","منطقه"
  ])) return "region";
 
  if(has([
@@ -225,89 +275,139 @@ function detectCategory(item){
 }
 
 function isBreaking(item){
- return item.breaking === true || item.title.trim().startsWith("🔴");
+ return item.breaking===true ||
+ String(item.title||"").trim().startsWith("🔴");
 }
 
 function safeText(value){
- return String(value ?? "").replace(/[&<>"']/g, ch => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#039;"
+ return String(value??"").replace(/[&<>"']/g,ch=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
  }[ch]));
 }
 
 function renderNews(){
- const container = document.getElementById("newsContainer");
- const search = document.getElementById("searchBox").value.trim().toLowerCase();
 
- const filtered = news.filter(item=>{
-  const category = detectCategory(item);
-  const matchesCategory = currentCategory === "all" || category === currentCategory;
-  const text = (item.title+" "+item.summary+" "+item.source).toLowerCase();
+ const container=document.getElementById("newsContainer");
+ const search=document.getElementById("searchBox").value.trim().toLowerCase();
+
+ const filtered=news.filter(item=>{
+  const category=detectCategory(item);
+  const matchesCategory=
+   currentCategory==="all" || category===currentCategory;
+
+  const text=(
+   item.title+" "+
+   item.summary+" "+
+   (item.source||"")
+  ).toLowerCase();
+
   return matchesCategory && text.includes(search);
  });
 
- if(filtered.length === 0){
-  container.innerHTML = '<div class="empty">خبری برای نمایش وجود ندارد.</div>';
+ document.getElementById("newsCount").textContent=
+  "تعداد اخبار نمایش داده شده: "+filtered.length;
+
+ if(filtered.length===0){
+  container.innerHTML=
+   '<div class="empty">خبری برای نمایش وجود ندارد.</div>';
   return;
  }
 
- container.innerHTML = filtered.map(item=>{
-  const category = detectCategory(item);
+ container.innerHTML=filtered.map(item=>{
+  const category=detectCategory(item);
+
   return `
    <article class="news-card">
-    <span class="tag">${safeText(categoryNames[category] || "خبر")}</span>
-    ${isBreaking(item) ? '<span class="tag">خبر فوری</span>' : ''}
+
+    <span class="tag">
+     ${safeText(categoryNames[category]||"خبر")}
+    </span>
+
+    ${isBreaking(item)
+     ? '<span class="tag breaking-tag">خبر فوری</span>'
+     : ''
+    }
+
     <h3>${safeText(item.title)}</h3>
+
     <p>${safeText(item.summary)}</p>
-    <div class="meta">منبع: ${safeText(item.source || "اعلام نشده")}</div>
+
+    <div class="meta">
+     منبع: ${safeText(item.source||"اعلام نشده")}
+     ${item.date ? " | تاریخ: "+safeText(item.date) : ""}
+    </div>
+
    </article>
   `;
  }).join("");
 }
 
 function renderBreakingNews(){
- const breaking = news.filter(isBreaking);
- const text = breaking.length
+
+ const breaking=news.filter(isBreaking);
+
+ const text=breaking.length
   ? breaking.map(item=>safeText(item.title)).join("　 ◆　 ")
   : "آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.";
 
- const group = `<span>${text}</span>`;
- document.getElementById("tickerOne").innerHTML = group;
- document.getElementById("tickerTwo").innerHTML = group;
+ const group=`<span>${text}</span>`;
+
+ document.getElementById("tickerOne").innerHTML=group;
+ document.getElementById("tickerTwo").innerHTML=group;
 }
 
 function showCategory(category,button){
- currentCategory = category;
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+ currentCategory=category;
+
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
  button.classList.add("active");
- document.getElementById("sectionTitle").textContent =
-  category === "all" ? "آخرین اخبار" : "اخبار "+categoryNames[category];
+
+ document.getElementById("sectionTitle").textContent=
+  category==="all"
+  ? "آخرین اخبار"
+  : "اخبار "+categoryNames[category];
+
  renderNews();
 }
 
 function updateClock(){
- const now = new Date();
- const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+
+ const now=new Date();
+
+ const date=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
   timeZone:"Asia/Tehran",
-  year:"numeric",month:"long",day:"numeric",
+  year:"numeric",
+  month:"long",
+  day:"numeric",
   weekday:"long"
  }).format(now);
 
- const time = new Intl.DateTimeFormat("fa-IR",{
+ const time=new Intl.DateTimeFormat("fa-IR",{
   timeZone:"Asia/Tehran",
-  hour:"2-digit",minute:"2-digit",second:"2-digit",
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
   hourCycle:"h23"
  }).format(now);
 
- document.getElementById("clock").textContent = date+" | ساعت تهران: "+time;
+ document.getElementById("clock").textContent=
+  date+" | ساعت تهران: "+time;
 }
 
 updateClock();
 setInterval(updateClock,1000);
+
 renderNews();
 renderBreakingNews();
 
 </script>
 </body>
-
-
+</html>
