@@ -82,10 +82,13 @@ header{
  flex:1;overflow:hidden;min-width:0;
  display:flex;align-items:center;
 }
+
 .ticker-track{
  display:flex;
  width:max-content;
- animation:tickerRight 56s linear infinite;
+ direction:ltr;
+ animation:tickerRight 28s linear infinite;
+ will-change:transform;
 }
 
 .ticker-group{
@@ -104,6 +107,7 @@ header{
 @keyframes tickerRight{
  from{transform:translateX(-50%)}
  to{transform:translateX(0)}
+}
 }
 }
 .ticker-window:hover .ticker-track{
