@@ -1,4 +1,4 @@
-
+html
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -6,258 +6,225 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="خبرگزاری امپراطوری ایران؛ پوشش مستند اخبار ایران، منطقه و جهان و تحلیل تحولات سیاسی.">
+<meta name="description" content="خبرگزاری امپراطوری ایران؛ پایگاه خبری و تحلیلی ایران، منطقه و جهان.">
 <title>خبرگزاری امپراطوری ایران | پایگاه خبری و تحلیلی</title>
 
 <style>
 :root{
-  --gold:#dfba68;
-  --light:#ffe6a4;
-  --black:#090909;
+  --bg:#090909;
   --panel:#151515;
-  --muted:#b9b5aa;
-  --red:#bd2028;
+  --gold:#d6ad55;
+  --gold-light:#f5dda0;
+  --text:#f5f1e8;
+  --muted:#aaa39a;
+  --red:#c51f2b;
+  --border:rgba(214,173,85,.25);
 }
-
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
   margin:0;
-  background:var(--black);
-  color:#f5f1e8;
+  background:var(--bg);
+  color:var(--text);
   font-family:Tahoma,Arial,sans-serif;
-  line-height:2;
+  line-height:1.9;
 }
-
 a{text-decoration:none;color:inherit}
-
-.container{
-  width:min(1120px,92%);
-  margin:auto;
-}
+.container{width:min(1100px,92%);margin:auto}
 
 /* سربرگ */
-
 header{
-  text-align:center;
-  padding:35px 12px 28px;
-  background:radial-gradient(ellipse at top,#45351b,#17130d 55%,#080808);
-  border-bottom:2px solid var(--gold);
+  padding:24px 0;
+  background:linear-gradient(135deg,#211a0d,#080808 75%);
+  border-bottom:1px solid var(--border);
 }
-
-.crown{font-size:45px}
-
-h1{
-  font-size:clamp(25px,5vw,43px);
-  color:var(--light);
+.brand{text-align:center}
+.brand h1{
   margin:0;
-  text-shadow:0 0 18px #9a702c;
+  color:var(--gold-light);
+  font-size:clamp(23px,5vw,36px);
+  font-weight:900;
+}
+.brand p{
+  color:var(--muted);
+  margin:8px 0 0;
+  font-size:13px;
+}
+.clock{
+  margin-top:12px;
+  color:var(--gold-light);
+  font-size:14px;
 }
 
-.tagline{margin:0;color:#eee;font-size:16px}
-.subtag{font-size:12px;color:var(--muted);margin:3px}
-
-/* منو */
-
+/* منوی اصلی */
 nav{
   position:sticky;
   top:0;
-  z-index:20;
+  z-index:50;
   background:#111;
-  border-bottom:1px solid #6b542b;
+  border-bottom:1px solid var(--border);
 }
-
 .nav-inner{
   display:flex;
+  align-items:center;
   justify-content:center;
-  flex-wrap:wrap;
-  gap:5px;
-  padding:8px 0;
+  gap:22px;
+  padding:11px 5px;
+  overflow-x:auto;
+  white-space:nowrap;
 }
-
-nav a{
+.nav-inner a{
+  color:#ddd;
   font-size:13px;
-  color:var(--light);
-  padding:6px 12px;
-  border-radius:5px;
 }
+.nav-inner a:hover{color:var(--gold-light)}
 
-nav a:hover{background:#392d18}
-
-/* نوار خبر فوری بی‌نهایت */
-
+/* نوار خبر فوری */
 .breaking{
-  background:var(--red);
-  overflow:hidden;
-  white-space:nowrap;
-  font-weight:bold;
-  padding:9px 0;
-  border-bottom:1px solid #e65a5a;
-  direction:ltr;
-  position:relative;
-}
-
-.breaking-track{
   display:flex;
-  width:max-content;
-  direction:ltr;
-  will-change:transform;
-  animation:infiniteNews var(--news-duration,120s) linear infinite;
+  align-items:center;
+  min-height:46px;
+  background:var(--red);
+  border-bottom:2px solid #86131c;
+  overflow:hidden;
 }
-
-.breaking-group{
+.breaking-label{
   flex:0 0 auto;
-  width:max-content;
-  direction:rtl;
-  white-space:nowrap;
-  padding-left:90px;
+  z-index:2;
+  padding:8px 14px;
+  background:#8e111b;
+  color:white;
+  font-size:13px;
+  font-weight:bold;
 }
-
-.breaking:hover .breaking-track{
+.ticker-window{
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+}
+.ticker-track{
+  display:flex;
+  flex-direction:row;
+  direction:ltr;
+  width:max-content;
+  will-change:transform;
+  animation:tickerRight 20s linear infinite;
+}
+.ticker-group{
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:row;
+  direction:rtl;
+  align-items:center;
+  width:max-content;
+}
+.ticker-item{
+  display:inline-block;
+  flex:0 0 auto;
+  padding:7px 25px;
+  color:#fff;
+  font-size:13px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+.ticker-item::before{
+  content:"◆";
+  color:#ffe3a0;
+  margin-left:10px;
+}
+@keyframes tickerRight{
+  from{transform:translateX(-50%)}
+  to{transform:translateX(0)}
+}
+.breaking:hover .ticker-track{
   animation-play-state:paused;
 }
 
-@keyframes infiniteNews{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
-
-/* بخش اصلی */
-
-.hero{
-  text-align:center;
-  padding:75px 12px 65px;
-  background:radial-gradient(ellipse at center,#332715,#17120c 45%,#090909 80%);
-  border-bottom:1px solid #574323;
-}
-
-.hero h2{
-  color:var(--light);
-  font-size:clamp(24px,4vw,36px);
-  line-height:1.8;
-}
-
-.hero p{
-  color:#d0cbc0;
-  max-width:720px;
-  margin:auto;
-}
-
-.button{
-  display:inline-block;
-  margin-top:22px;
-  padding:9px 26px;
-  border-radius:5px;
-  background:linear-gradient(135deg,#f6dfa3,#b88a39);
-  color:#17120a;
-  font-weight:bold;
-}
-
-/* کارت‌ها و بخش‌ها */
-
-section{padding:48px 0}
-
+/* محتوای صفحه */
+main{padding:25px 0 45px}
+.section{margin:30px 0}
 .section-title{
-  text-align:center;
-  color:var(--light);
-  font-size:25px;
-  margin:0 0 30px;
+  margin:0 0 16px;
+  padding-right:12px;
+  border-right:4px solid var(--gold);
+  color:var(--gold-light);
+  font-size:20px;
 }
-
-.section-title:after{
-  content:"";
-  display:block;
-  width:75px;
-  height:2px;
-  background:var(--gold);
-  margin:8px auto;
-}
-
-.grid{
+.news-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(225px,1fr));
-  gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:15px;
 }
-
-.card{
-  padding:22px;
-  background:linear-gradient(145deg,#202020,#111);
-  border:1px solid #594724;
-  border-radius:10px;
-  transition:.25s;
+.news-card{
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:linear-gradient(145deg,#1b1b1b,#101010);
+  transition:.2s;
 }
-
-.card:hover{
-  transform:translateY(-4px);
+.news-card:hover{
+  transform:translateY(-3px);
   border-color:var(--gold);
 }
-
-.card h3{
-  color:var(--light);
-  font-size:18px;
-  margin:4px 0;
+.news-card h3{
+  margin:0 0 9px;
+  color:var(--gold-light);
+  font-size:16px;
 }
-
-.card p{
-  font-size:14px;
-  color:#c5c1b8;
-  margin:5px 0;
-}
-
-.symbol{
-  font-size:28px;
-  color:var(--gold);
-}
-
-.intro{
-  text-align:center;
-  color:#c8c3b9;
-  max-width:780px;
-  margin:auto;
-}
-
-.about{
-  background:#151515;
-  border-block:1px solid #49391e;
-}
-
-.about p{
-  text-align:justify;
-  color:#d0ccc3;
-}
-
-.contact{text-align:center}
-
-.contact a{
-  color:var(--light);
-  font-weight:bold;
-}
-
-/* پاورقی */
-
-footer{
-  text-align:center;
-  padding:28px 12px;
-  background:#050505;
-  border-top:2px solid var(--gold);
-  color:#aaa;
+.news-card p{
+  margin:0 0 12px;
+  color:#d0cbc2;
   font-size:13px;
 }
-
-footer strong{
-  display:block;
-  color:var(--light);
-  font-size:19px;
+.news-meta{
+  padding-top:9px;
+  border-top:1px solid #333;
+  color:var(--muted);
+  font-size:11px;
+}
+.empty{
+  padding:15px;
+  border:1px dashed #51452c;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  background:#111;
 }
 
-/* موبایل */
+/* درباره رسانه */
+.about{
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(135deg,#1a160e,#101010);
+}
+.about h2{color:var(--gold-light);margin-top:0}
+.about p{color:#ccc;font-size:14px}
+
+/* پاورقی */
+footer{
+  padding:25px 0;
+  background:#050505;
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+footer strong{color:var(--gold-light)}
+.social-link{
+  display:inline-block;
+  margin-top:8px;
+  color:var(--gold-light);
+}
 
 @media(max-width:600px){
-  .hero{padding:48px 12px}
-  section{padding:35px 0}
-  nav a{padding:5px 8px;font-size:12px}
+  .nav-inner{
+    justify-content:flex-start;
+    padding-right:15px;
+  }
+  .news-grid{grid-template-columns:1fr}
+  .section-title{font-size:18px}
+  .ticker-item{font-size:12px;padding:7px 18px}
 }
 </style>
 </head>
@@ -265,18 +232,22 @@ footer strong{
 <body>
 
 <header>
-  <div class="container">
-    <div class="crown">👑</div>
-    <h1>خبرگزاری امپراطوری ایران</h1>
-    <p class="tagline">رسانه خبری و تحلیلی</p>
-    <p class="subtag">روایت تحولات ایران و جهان بر پایه واقعیت، سند و تحلیل</p>
+  <div class="container brand">
+    <h1>👑 خبرگزاری امپراطوری ایران</h1>
+    <p>رسانه خبری و تحلیلی | روایت تحولات ایران و جهان بر پایه واقعیت، سند و تحلیل</p>
+    <div class="clock">
+      <span id="persianDate">در حال دریافت تاریخ...</span>
+      <span> | </span>
+      <span id="iranTime">--:--:--</span>
+    </div>
   </div>
 </header>
 
 <nav>
   <div class="container nav-inner">
-    <a href="#home">خانه</a>
-    <a href="#iran">اخبار ایران</a>
+    <a href="#home">صفحه اصلی</a>
+    <a href="#politics">اخبار سیاسی</a>
+    <a href="#economy">اقتصاد و انرژی</a>
     <a href="#region">اخبار منطقه</a>
     <a href="#world">اخبار جهان</a>
     <a href="#analysis">تحلیل و دیدگاه</a>
@@ -285,273 +256,251 @@ footer strong{
   </div>
 </nav>
 
-<!-- نوار خبر فوری -->
-<div class="breaking" id="breaking-news">
-  <div class="breaking-track">
-    <div class="breaking-group" id="news-content">
-
-      🔴 رئیس کمیسیون امنیت ملی مجلس خطاب به مردم کوبا: نترسید و شجاعانه به میدان بیایید!
-      🔹 ابراهیم عزیزی: آمریکایی‌ها ضعیف‌تر از ادعاهایشان هستند.
-      📌 استقلال و حق تعیین سرنوشت، حق ملت‌هاست.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 سردار محبی: ۹ دی آغاز زنجیره شکست‌های آمریکا بود!
-      🔹 محبی: این روند با رویدادهای بعدی و جنگ رمضان ادامه یافت.
-      📌 همبستگی ملی در کنار حل مشکلات اقتصادی و بهبود زندگی مردم معنا پیدا می‌کند.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 سخنگوی سپاه: آمریکا به‌دنبال غارت کشورهاست!
-      کوبا و ونزوئلا هم شعار «مرگ بر آمریکا» نمی‌دهند؛ پس چرا استقلال و منابع این کشورها باید هدف فشار قرار گیرد؟
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 اژه‌ای: ملت ایران اجازه تحقق اهداف دشمن را نمی‌دهد!
-      🔹 رئیس قوه قضائیه: ملت ایران با هوشیاری و شناخت توطئه‌ها، اجازه نخواهد داد اهداف شوم دشمن محقق شود.
-      📌 وحدت ملی در کنار عدالت، پاسخگویی و توجه به مطالبات مردم معنا پیدا می‌کند.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 بقائی: مردم ایران حمله در میانه مذاکرات را فراموش نکرده‌اند!
-      🔹 سخنگوی وزارت خارجه: انتشار خبر پیام ونس با هدف زمینه‌سازی برای متهم‌کردن ایران صورت گرفته است.
-      مذاکره با ادعا سنجیده نمی‌شود؛ معیار، رفتار و تعهد عملی طرف‌هاست.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 وزیر اقتصاد: تولید مالیات سنگین می‌دهد؛ بخش‌های رانتی فرار مالیاتی دارند!
-      🔹 مدنی‌زاده: فشار مالیاتی بر تولید، در کنار فرار بخش‌های رانتی از مالیات، موجب تضعیف تولید و انباشت ثروت می‌شود.
-      📌 سؤال مهم: چرا تولیدکننده باید هزینه بدهد، اما برخورداران از رانت پاسخگو نباشند؟
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 وزیر اقتصاد: اداره شورایی، پاسخگویی را از بین می‌برد!
-      🔹 مدنی‌زاده: تناسب‌نداشتن اختیارات و مسئولیت‌ها، از مشکلات اصلی حکمرانی اقتصادی است و باید اصلاح شود.
-      📌 سؤال مردم: چه کسی مسئول گرانی‌ها و مشکلات اقتصادی است؟
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 اژه‌ای: هجمه به ولایت فقیه، تکرار تفکرات فتنه ۸۸ است
-      🔹 رئیس قوه قضائیه با انتقاد از حملات به جایگاه ولایت فقیه، بر هوشیاری مردم و صیانت از ارکان نظام تأکید کرد.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🇮🇷 تهران و بغداد؛ پیوندی فراتر از همسایگی
-      🔹 ولایتی در دیدار سفیر عراق تأکید کرد پیوند تاریخی دو ملت ایران و عراق با دخالت قدرت‌های فرامنطقه‌ای گسستنی نیست.
-      🔹 سفیر عراق نیز بر اهمیت روابط راهبردی و حسن همجواری با ایران تأکید کرد.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 تغییر مسیر صادرات نفت امپراطوری ایران!
-      رئیس سازمان برنامه‌وبودجه: صادرات نفت خام به سمت صادرات فرآورده‌های نفتی تغییر کرده است.
-      🔹 هدف: کاهش وابستگی به واسطه‌ها و تخفیف‌های فروش نفت و افزایش ارزش افزوده.
-      ❓ آیا این راهبرد می‌تواند درآمد نفتی کشور را پایدارتر کند؟
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 خبر خوش برای معلمان؛ معافیت مالیاتی و رفاهیات ۴ برابری!
-      رئیس سازمان برنامه و بودجه:
-      🔹 معلمان به‌طور کامل از مالیات حقوق معاف می‌شوند.
-      🔹 رفاهیات ماهانه از یک میلیون به ۴ میلیون تومان افزایش می‌یابد.
-      ❓ آیا این حمایت‌ها می‌تواند بخشی از فشار معیشتی فرهنگیان را کاهش دهد؟
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 توقیف ۹ ملک و ۴ کیلو طلا!
-      دادستان کل کشور:
-      در یکی از پرونده‌های مرتبط با معاندان خارج‌نشین، ۹ ملک و ۴ کیلوگرم طلا در یک استان توقیف شده است.
-      🔹 تعیین تکلیف نهایی اموال در چارچوب روند قضایی انجام می‌شود.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 حداقل حقوق کارمندان؛ ۳۲ میلیون و ۴۰۰ هزار تومان!
-      🔹 حداقل حقوق کارکنان دولت در سال ۱۴۰۶: ۳۲ میلیون و ۴۰۰ هزار تومان
-      🔹 حداقل حقوق بازنشستگان: ۲۹ میلیون و ۲۰۰ هزار تومان
-      🔹 این ارقام هنوز نیازمند تصویب نهایی بودجه است.
-      ❓ آیا این میزان افزایش، پاسخگوی هزینه‌های زندگی مردم خواهد بود؟
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 ریال دیجیتال؛ راهکار مقابله با اختلال در پرداخت‌ها؟
-      دستیار رئیس‌کل بانک مرکزی: ریال دیجیتال می‌تواند تاب‌آوری و امنیت نظام پرداخت را در برابر حملات احتمالی تقویت کند.
-      🔹 هدف: تداوم پرداخت‌های مردم حتی در شرایط اختلال.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 ایران: آمریکا و غرب شریک جرم ترورهای اسرائیل‌اند
-      🔹 وزارت امور خارجه حمله منتسب به رژیم صهیونیستی به جنوب بیروت را به‌شدت محکوم کرد.
-      🔹 این وزارتخانه، آمریکا و دیگر حامیان تسلیحاتی و سیاسی اسرائیل را در قبال اقدامات این رژیم مسئول دانست و خواستار پاسخ‌گویی آنان شد.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 زمان امتحانات جاماندگان اعلام شد!
-      🔹 آغاز امتحانات: ۲۶ دی‌ماه
-      🔹 پایان امتحانات: ۸ بهمن‌ماه
-      🔹 ویژه جاماندگان بزرگسال و ایثارگرِ آزمون نهایی سال گذشته
-      📌 داوطلبان، برنامه رسمی امتحانات را بررسی کنند.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 کشف ۶۳۶ تُن پیاز احتکاری در اصفهان
-      🔹 فرمانده انتظامی اصفهان اعلام کرد در جریان بازرسی از دو انبار، ۶۳۶ تُن پیاز احتکارشده به ارزش ۱۵۴ میلیارد تومان کشف شده است.
-      🔹 در این پرونده، دو متهم دستگیر شده‌اند.
-      📌 نکته مهم: کشف این حجم از کالای احتکارشده، بار دیگر موضوع نظارت بر انبارها، شفافیت زنجیره توزیع و مقابله با اخلال در بازار محصولات غذایی را مطرح می‌کند.
-      منبع: اظهارات فرمانده انتظامی اصفهان
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🚨 خبر فوری | انفجار دو نفتکش در محدوده تنگه هرمز
-      📅 جمعه ۴ دی ۱۴۰۵ | 🕚 ساعت انتشار گزارش: ۱۱:۳۰
-      روابط عمومی نیروی دریایی سپاه اعلام کرد دو فروند نفتکش متخلف که در مأموریت انتقال و قاچاق نفت خام به روش کشتی‌به‌کشتی (STS) فعالیت داشتند، بر اثر برخورد با مین‌های دریایی دچار انفجار و آتش‌سوزی شدند.
-      🔹 نفتکش نخست در آب‌های شمال جزیره غنم دچار انفجار شد.
-      🔹 نفتکش دوم در محدوده شرقی تنگه هرمز دچار انفجار و آتش‌سوزی شد.
-      🔹 طبق اعلام نیروی دریایی سپاه، این دو شناور در عملیات انتقال نفت به روش کشتی‌به‌کشتی مشارکت داشتند.
-      منبع: روابط عمومی نیروی دریایی سپاه | خبرگزاری تسنیم
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🔴 خبر فوری | انفجار و آتش‌سوزی در یک نفتکش در خلیج فارس
-      سازمان عملیات تجارت دریایی انگلیس (UKMTO) اعلام کرد یک نفتکش در فاصله ۶۹ مایل دریایی شمال‌شرقی جبیل عربستان، هدف اصابت یک پرتابه ناشناس قرار گرفته و دچار آتش‌سوزی شده است.
-      🔹 علت و منشأ پرتابه هنوز مشخص نشده است.
-      👑 خبرگزاری امپراطوری ایران @emperaturi_official
-
-      &nbsp;&nbsp;&nbsp; 🌐 https://emperaturiiran-pixel.github.io/
-
+<div class="breaking">
+  <div class="breaking-label">🔴 خبر فوری</div>
+  <div class="ticker-window" id="tickerWindow">
+    <div class="ticker-track" id="tickerTrack">
+      <div class="ticker-group" id="tickerOne"></div>
+      <div class="ticker-group" id="tickerTwo"></div>
     </div>
   </div>
 </div>
 
-<main id="home">
+<main class="container" id="home">
 
-  <div class="hero">
-    <div class="container">
-      <h2>صدای خبر؛ روایت دقیق تحولات</h2>
-      <p>پوشش رویدادهای مهم ایران و جهان، با تکیه بر منابع قابل شناسایی، اسناد و تحلیل مسئولانه.</p>
-      <a class="button" href="#iran">ورود به بخش اخبار</a>
-    </div>
-  </div>
-
-  <section id="iran">
-    <div class="container">
-      <h2 class="section-title">اخبار ایران</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="symbol">🇮🇷</div>
-          <h3>تحولات داخلی</h3>
-          <p>رویدادها و تحولات مهم کشور و گزارش‌های خبری.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">🏛️</div>
-          <h3>سیاست و دولت</h3>
-          <p>مواضع رسمی، تصمیم‌ها و تحولات سیاسی.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">📊</div>
-          <h3>اقتصاد و انرژی</h3>
-          <p>اخبار اقتصادی، صنعت، انرژی و بازارها.</p>
-        </article>
-      </div>
-    </div>
+  <section class="section" id="politics">
+    <h2 class="section-title">🇮🇷 اخبار سیاسی</h2>
+    <div class="news-grid" id="politicsNews"></div>
   </section>
 
-  <section id="region">
-    <div class="container">
-      <h2 class="section-title">اخبار منطقه</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="symbol">🌍</div>
-          <h3>تحولات منطقه‌ای</h3>
-          <p>پیگیری تحولات سیاسی و امنیتی منطقه.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">🤝</div>
-          <h3>دیپلماسی</h3>
-          <p>مذاکرات، روابط خارجی و مواضع دیپلماتیک.</p>
-        </article>
-      </div>
-    </div>
+  <section class="section" id="economy">
+    <h2 class="section-title">💰 اقتصاد و انرژی</h2>
+    <div class="news-grid" id="economyNews"></div>
   </section>
 
-  <section id="world">
-    <div class="container">
-      <h2 class="section-title">اخبار جهان</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="symbol">🌐</div>
-          <h3>رویدادهای بین‌المللی</h3>
-          <p>تحولات مهم و اثرگذار در جهان.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">📡</div>
-          <h3>رسانه‌های جهان</h3>
-          <p>بازتاب گزارش‌ها و تحلیل رسانه‌های معتبر.</p>
-        </article>
-      </div>
-    </div>
+  <section class="section" id="region">
+    <h2 class="section-title">🌍 اخبار منطقه</h2>
+    <div class="news-grid" id="regionNews"></div>
   </section>
 
-  <section id="analysis">
-    <div class="container">
-      <h2 class="section-title">تحلیل و دیدگاه</h2>
-      <p class="intro">فراتر از تیتر خبر؛ بررسی زمینه‌ها، بازیگران و پیامدهای تحولات.</p>
-      <div class="grid">
-        <article class="card">
-          <div class="symbol">⌘</div>
-          <h3>تحلیل سیاسی</h3>
-          <p>بررسی مستند رویدادها با تفکیک خبر از ارزیابی تحلیلی.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">✧</div>
-          <h3>بررسی راهبردی</h3>
-          <p>نگاهی تحلیلی به روندها و معادلات منطقه‌ای و جهانی.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">▤</div>
-          <h3>منابع خبری</h3>
-          <p>توجه به اسناد، منابع قابل شناسایی و گزارش‌های تأییدنشده.</p>
-        </article>
-      </div>
-    </div>
+  <section class="section" id="world">
+    <h2 class="section-title">🌐 اخبار جهان</h2>
+    <div class="news-grid" id="worldNews"></div>
   </section>
 
-  <section id="about" class="about">
-    <div class="container">
-      <h2 class="section-title">درباره خبرگزاری</h2>
-      <p>خبرگزاری امپراطوری ایران یک پایگاه خبری و تحلیلی مستقل است که با هدف پوشش تحولات ایران، منطقه و جهان فعالیت می‌کند. این رسانه بر انتشار مسئولانه اطلاعات، استناد به منابع خبری و تفکیک گزارش رویدادها از تحلیل آن‌ها تأکید دارد.</p>
-    </div>
+  <section class="section" id="analysis">
+    <h2 class="section-title">📊 تحلیل و دیدگاه</h2>
+    <div class="news-grid" id="analysisNews"></div>
   </section>
 
-  <section id="contact" class="contact">
-    <div class="container">
-      <h2 class="section-title">ارتباط با ما</h2>
-      <p>برای دنبال‌کردن مطالب و ارتباط با رسانه:</p>
-      <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener noreferrer">@emperaturi_official</a>
+  <section class="section about" id="about">
+    <h2>درباره خبرگزاری امپراطوری ایران</h2>
+    <p>
+      خبرگزاری امپراطوری ایران رسانه‌ای خبری و تحلیلی برای بازتاب تحولات
+      ایران، منطقه و جهان است. تلاش ما ارائه اخبار با تکیه بر منابع،
+      تفکیک خبر از تحلیل و توجه به واقعیت‌هاست.
+    </p>
+  </section>
+
+  <section class="section" id="contact">
+    <h2 class="section-title">ارتباط با ما</h2>
+    <div class="news-card">
+      <p>برای دنبال‌کردن تازه‌ترین اخبار و مطالب رسانه، صفحه رسمی ما را دنبال کنید.</p>
+      <a class="social-link"
+         href="https://www.instagram.com/emperaturi_official/"
+         target="_blank" rel="noopener">
+        اینستاگرام خبرگزاری امپراطوری ایران
+      </a>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <strong>👑 خبرگزاری امپراطوری ایران</strong>
-  رسانه خبری و تحلیلی
-  <p>© تمامی حقوق این پایگاه محفوظ است.</p>
+  <div class="container">
+    <strong>👑 خبرگزاری امپراطوری ایران</strong>
+    <br>
+    @emperaturi_official
+    <br>
+    تمامی حقوق این پایگاه خبری محفوظ است.
+  </div>
 </footer>
 
 <script>
-(function(){
-  const track = document.querySelector(".breaking-track");
-  const original = document.querySelector("#news-content");
+/* ساعت و تاریخ شمسی تهران */
+function updateIranClock(){
+  const now = new Date();
 
-  if(!track || !original) return;
+  document.getElementById("persianDate").textContent =
+    new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+      timeZone:"Asia/Tehran",
+      weekday:"long",
+      year:"numeric",
+      month:"long",
+      day:"numeric"
+    }).format(now);
 
-  // ساخت نسخه دوم برای حرکت کاملاً پیوسته
-  const duplicate = original.cloneNode(true);
-  duplicate.removeAttribute("id");
-  duplicate.setAttribute("aria-hidden","true");
-  track.appendChild(duplicate);
+  document.getElementById("iranTime").textContent =
+    new Intl.DateTimeFormat("fa-IR",{
+      timeZone:"Asia/Tehran",
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit",
+      hour12:false
+    }).format(now);
+}
 
-  // تنظیم سرعت بر اساس طول واقعی خبرها
-  const speed = 65; // پیکسل در ثانیه
+updateIranClock();
+setInterval(updateIranClock,1000);
 
-  function updateNewsSpeed(){
-    const distance = original.getBoundingClientRect().width;
-    const duration = distance / speed;
-    track.style.setProperty("--news-duration", duration + "s");
+/* فهرست خبرها
+   دسته‌ها:
+   politics = سیاسی
+   economy = اقتصاد
+   region = منطقه
+   world = جهان
+   analysis = تحلیل
+
+   breaking: true یعنی نمایش در نوار خبر فوری
+*/
+const news = [
+
+  /*
+  نمونه افزودن خبر:
+
+  {
+    title:"عنوان خبر",
+    summary:"متن کوتاه خبر",
+    category:"politics",
+    source:"نام منبع",
+    breaking:true
   }
 
-  updateNewsSpeed();
+  */
+];
 
-  window.addEventListener("resize", updateNewsSpeed);
+/* دسته‌بندی خودکار */
+const categoryElements = {
+  politics:document.getElementById("politicsNews"),
+  economy:document.getElementById("economyNews"),
+  region:document.getElementById("regionNews"),
+  world:document.getElementById("worldNews"),
+  analysis:document.getElementById("analysisNews")
+};
 
-  if(document.fonts && document.fonts.ready){
-    document.fonts.ready.then(updateNewsSpeed);
+function createNewsCard(item){
+  const card = document.createElement("article");
+  card.className = "news-card";
+
+  const title = document.createElement("h3");
+  title.textContent = item.title || "بدون عنوان";
+
+  const summary = document.createElement("p");
+  summary.textContent = item.summary || "";
+
+  const meta = document.createElement("div");
+  meta.className = "news-meta";
+  meta.textContent = item.source
+    ? "منبع: " + item.source
+    : "خبرگزاری امپراطوری ایران";
+
+  card.append(title,summary,meta);
+  return card;
+}
+
+function renderNews(){
+  Object.values(categoryElements).forEach(element=>{
+    element.innerHTML = "";
+  });
+
+  Object.entries(categoryElements).forEach(([category,container])=>{
+    const items = news.filter(item=>item.category===category);
+
+    if(items.length===0){
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "هنوز خبری در این بخش منتشر نشده است.";
+      container.appendChild(empty);
+      return;
+    }
+
+    items.forEach(item=>{
+      container.appendChild(createNewsCard(item));
+    });
+  });
+}
+
+/* نوار خبر فوری: ورود از چپ و حرکت به راست */
+const tickerTrack = document.getElementById("tickerTrack");
+const tickerOne = document.getElementById("tickerOne");
+const tickerTwo = document.getElementById("tickerTwo");
+const tickerWindow = document.getElementById("tickerWindow");
+
+const tickerSpeed = 65; // پیکسل در ثانیه
+
+function makeTickerItem(text){
+  const item = document.createElement("span");
+  item.className = "ticker-item";
+  item.textContent = text;
+  return item;
+}
+
+function renderBreakingNews(){
+  tickerOne.innerHTML = "";
+
+  const breakingItems = news.filter(item=>item.breaking===true);
+
+  if(breakingItems.length===0){
+    tickerOne.appendChild(
+      makeTickerItem("خبر فوری | آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.")
+    );
+  }else{
+    breakingItems.forEach(item=>{
+      tickerOne.appendChild(makeTickerItem(item.title));
+    });
   }
-})();
+
+  /* تکرار محتوا برای جلوگیری از خالی ماندن نوار */
+  const originalItems = Array.from(tickerOne.children);
+
+  while(tickerOne.scrollWidth < tickerWindow.clientWidth * 1.5){
+    originalItems.forEach(item=>{
+      tickerOne.appendChild(item.cloneNode(true));
+    });
+  }
+
+  /* دو گروه کاملاً یکسان */
+  tickerTwo.innerHTML = tickerOne.innerHTML;
+
+  updateTickerSpeed();
+}
+
+function updateTickerSpeed(){
+  const groupWidth = tickerOne.getBoundingClientRect().width;
+
+  if(groupWidth>0){
+    tickerTrack.style.animationDuration =
+      (groupWidth/tickerSpeed) + "s";
+  }
+}
+
+/* با تغییر اندازه صفحه، نوار دوباره اندازه‌گیری می‌شود */
+if("ResizeObserver" in window){
+  const tickerObserver = new ResizeObserver(()=>{
+    renderBreakingNews();
+  });
+  tickerObserver.observe(tickerWindow);
+}else{
+  window.addEventListener("resize",renderBreakingNews);
+}
+
+/* نمایش اولیه */
+renderNews();
+renderBreakingNews();
+
 </script>
 
 </body>
 </html>
- [https://emperaturiiran-pixel.github.io/](https://emperaturiiran-pixel.github.io/?utm_source=chatgpt.com)
+```
 
