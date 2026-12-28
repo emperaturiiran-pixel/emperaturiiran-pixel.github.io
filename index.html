@@ -559,10 +559,19 @@ function renderBreakingNews(){
   ? breaking.map(item=>safeText(item.title)).join("　 ◆　 ")
   : "آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.";
 
- const group=`<span>${text}</span>`;
+ const one=document.getElementById("tickerOne");
+ const two=document.getElementById("tickerTwo");
 
- document.getElementById("tickerOne").innerHTML=group;
- document.getElementById("tickerTwo").innerHTML=group;
+ one.innerHTML=`<span>${text}</span>`;
+ two.innerHTML=`<span>${text}</span>`;
+
+ requestAnimationFrame(()=>{
+  const track=document.querySelector(".ticker-track");
+  const width=one.getBoundingClientRect().width;
+
+  two.style.width=width+"px";
+  track.style.width=(width*2)+"px";
+ });
 }
 
 
