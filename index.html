@@ -551,28 +551,40 @@ function renderNews(){
 }
 
 
-/* نوار خبر فوری */
+/* نوار خبر فوری - حرکت پیوسته بدون پرش */
 function renderBreakingNews(){
- const breaking=news.filter(isBreaking);
 
- const text=breaking.length
-  ? breaking.map(item=>safeText(item.title)).join("　 ◆　 ")
+ const breaking = news.filter(isBreaking);
+
+ const text = breaking.length
+  ? breaking.map(item => safeText(item.title)).join("　 ◆　 ")
   : "آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.";
 
- const one=document.getElementById("tickerOne");
- const two=document.getElementById("tickerTwo");
- const track=document.querySelector(".ticker-track");
+ const one = document.getElementById("tickerOne");
+ const two = document.getElementById("tickerTwo");
+ const track = document.querySelector(".ticker-track");
 
- one.innerHTML=`<span>${text}</span>`;
- two.innerHTML=`<span>${text}</span>`;
+ if(!one || !two || !track) return;
 
- requestAnimationFrame(()=>{
-  const width=one.scrollWidth;
+ one.innerHTML = `<span>${text}</span>`;
+ two.innerHTML = `<span>${text}</span>`;
 
-  one.style.width=width+"px";
-  two.style.width=width+"px";
-  track.style.width=(width*2)+"px";
+ requestAnimationFrame(() => {
+
+  const width = one.getBoundingClientRect().width;
+
+  one.style.flex = "0 0 " + width + "px";
+  two.style.flex = "0 0 " + width + "px";
+
+  track.style.width = (width * 2) + "px";
+
+  track.style.animation = "none";
+  track.offsetHeight;
+
+  track.style.animation = "tickerRight 28s linear infinite";
+
  });
+
 }
 
 
