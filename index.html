@@ -91,23 +91,38 @@ header{
  will-change:transform;
 }
 
+.ticker-track{
+ display:flex;
+ width:max-content;
+ direction:ltr;
+ animation:tickerRight 28s linear infinite;
+ will-change:transform;
+}
+
 .ticker-group{
  display:flex;
- flex-shrink:0;
+ flex:0 0 auto;
  align-items:center;
  white-space:nowrap;
  direction:rtl;
 }
 
 .ticker-group span{
+ display:block;
+ white-space:nowrap;
  padding:0 35px;
  font-size:13px;
 }
 
 @keyframes tickerRight{
- from{transform:translateX(-50%)}
- to{transform:translateX(0)}
+ from{
+  transform:translateX(-50%);
+ }
+ to{
+  transform:translateX(0);
+ }
 }
+
 
 
 .ticker-window:hover .ticker-track{
@@ -551,7 +566,7 @@ function renderNews(){
 }
 
 
-/* نوار خبر فوری - حرکت پیوسته بدون پرش */
+/* نوار خبر فوری - حرکت پیوسته */
 function renderBreakingNews(){
 
  const breaking = news.filter(isBreaking);
@@ -566,21 +581,22 @@ function renderBreakingNews(){
 
  if(!one || !two || !track) return;
 
- one.innerHTML = `<span>${text}</span>`;
- two.innerHTML = `<span>${text}</span>`;
+ const content = `<span>${text}</span>`;
+
+ one.innerHTML = content;
+ two.innerHTML = content;
 
  requestAnimationFrame(() => {
 
   const width = one.getBoundingClientRect().width;
 
-  one.style.flex = "0 0 " + width + "px";
-  two.style.flex = "0 0 " + width + "px";
+  one.style.width = width + "px";
+  two.style.width = width + "px";
 
   track.style.width = (width * 2) + "px";
 
   track.style.animation = "none";
-  track.offsetHeight;
-
+  void track.offsetWidth;
   track.style.animation = "tickerRight 28s linear infinite";
 
  });
