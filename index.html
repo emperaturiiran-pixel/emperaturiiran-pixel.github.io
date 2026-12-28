@@ -561,14 +561,15 @@ function renderBreakingNews(){
 
  const one=document.getElementById("tickerOne");
  const two=document.getElementById("tickerTwo");
+ const track=document.querySelector(".ticker-track");
 
  one.innerHTML=`<span>${text}</span>`;
  two.innerHTML=`<span>${text}</span>`;
 
  requestAnimationFrame(()=>{
-  const track=document.querySelector(".ticker-track");
-  const width=one.getBoundingClientRect().width;
+  const width=one.scrollWidth;
 
+  one.style.width=width+"px";
   two.style.width=width+"px";
   track.style.width=(width*2)+"px";
  });
