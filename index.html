@@ -402,11 +402,49 @@ function updateClock(){
   date+" | ساعت تهران: "+time;
 }
 
-updateClock();
-setInterval(updateClock,1000);
+function updateClock(){
+
+ const el = document.getElementById("clock");
+
+ try {
+  const now = new Date();
+
+  const date = new Intl.DateTimeFormat(
+   "fa-IR-u-ca-persian",
+   {
+    timeZone:"Asia/Tehran",
+    year:"numeric",
+    month:"long",
+    day:"numeric",
+    weekday:"long"
+   }
+  ).format(now);
+
+  const time = new Intl.DateTimeFormat(
+   "fa-IR",
+   {
+    timeZone:"Asia/Tehran",
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hourCycle:"h23"
+   }
+  ).format(now);
+
+  el.textContent = date + " | ساعت تهران: " + time;
+
+ } catch(error) {
+
+  el.textContent = new Date().toLocaleString("fa-IR");
+
+ }
+}
 
 renderNews();
 renderBreakingNews();
+updateClock();
+
+setInterval(updateClock,1000);
 
 </script>
 </body>
