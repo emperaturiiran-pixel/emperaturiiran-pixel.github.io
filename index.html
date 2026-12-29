@@ -32,7 +32,6 @@ a{color:inherit;text-decoration:none}
 button,input{font-family:inherit}
 .container{width:min(1180px,94%);margin:auto}
 
-/* سربرگ */
 .topline{
  height:5px;
  background:linear-gradient(90deg,#6e4b16,var(--gold2),#8d641e);
@@ -58,24 +57,14 @@ header{
  text-shadow:0 2px 18px #b68b3540;
  line-height:1.7;
 }
-.subtitle{
- color:#c6bda9;
- font-size:13px;
- margin-top:7px;
-}
-.clock{
- color:var(--gold);
- font-size:12px;
- margin-top:13px;
-}
+.subtitle{color:#c6bda9;font-size:13px;margin-top:7px}
+.clock{color:var(--gold);font-size:12px;margin-top:13px}
 .header-line{
- width:100px;
- height:2px;
- background:var(--gold);
+ width:100px;height:2px;background:var(--gold);
  margin:18px auto 0;
 }
 
-/* خبر فوری */
+/* نوار خبر فوری */
 .breaking{
  height:48px;
  display:flex;
@@ -90,9 +79,11 @@ header{
  padding:0 15px;
  display:flex;
  align-items:center;
+ justify-content:center;
  font-weight:bold;
  white-space:nowrap;
  z-index:2;
+ flex-shrink:0;
 }
 .ticker-window{
  flex:1;
@@ -103,9 +94,10 @@ header{
 }
 .ticker-track{
  display:flex;
+ flex:0 0 auto;
  width:max-content;
  direction:ltr;
- animation:tickerRight 20s linear infinite;
+ animation:tickerMove 30s linear infinite;
  will-change:transform;
 }
 .ticker-group{
@@ -121,11 +113,19 @@ header{
  padding:0 35px;
  font-size:13px;
 }
-@keyframes tickerRight{
- from{transform:translateX(-50%)}
- to{transform:translateX(0)}
+
+/* حرکت پیوسته از چپ به راست */
+@keyframes tickerMove{
+ 0%{
+  transform:translateX(-50%);
+ }
+ 100%{
+  transform:translateX(0);
+ }
 }
-.ticker-window:hover .ticker-track{
+
+.ticker-window:hover .ticker-track,
+.ticker-window:active .ticker-track{
  animation-play-state:paused;
 }
 
@@ -234,11 +234,7 @@ nav{
  margin:0;
  white-space:pre-line;
 }
-.featured-meta{
- color:#aaa;
- font-size:11px;
- margin-top:15px;
-}
+.featured-meta{color:#aaa;font-size:11px;margin-top:15px}
 
 /* کارت خبرها */
 .news-grid{
@@ -266,10 +262,7 @@ nav{
  border-radius:3px;
  margin-left:5px;
 }
-.tag.red{
- color:#ff9999;
- border-color:#8d2929;
-}
+.tag.red{color:#ff9999;border-color:#8d2929}
 .news-card h3{
  color:#e8d39e;
  font-size:16px;
@@ -307,11 +300,7 @@ nav{
  border-radius:8px;
  padding:20px;
 }
-.story-title{
- color:var(--gold2);
- font-size:18px;
- margin:0 0 12px;
-}
+.story-title{color:var(--gold2);font-size:18px;margin:0 0 12px}
 .story-text{
  background:#0b0b0b;
  border:1px solid #3c301d;
@@ -342,15 +331,8 @@ nav{
  border:1px solid #302719;
  border-radius:7px;
 }
-.about h3{
- color:var(--gold);
- margin:0 0 8px;
-}
-.about p{
- font-size:13px;
- color:#bbb;
- margin:0;
-}
+.about h3{color:var(--gold);margin:0 0 8px}
+.about p{font-size:13px;color:#bbb;margin:0}
 
 /* پاورقی */
 footer{
@@ -361,15 +343,8 @@ footer{
  color:var(--gold);
  font-size:13px;
 }
-footer a{
- color:var(--gold2);
- text-decoration:underline;
-}
-.footer-small{
- font-size:11px;
- color:#888;
- margin-top:8px;
-}
+footer a{color:var(--gold2);text-decoration:underline}
+.footer-small{font-size:11px;color:#888;margin-top:8px}
 
 @media(max-width:650px){
  .container{width:93%}
@@ -399,18 +374,16 @@ footer a{
  <div class="clock" id="clock">در حال دریافت ساعت تهران...</div>
 </header>
 
-<!-- نوار خبر فوری -->
 <div class="breaking">
  <div class="breaking-label">🔴 خبر فوری</div>
  <div class="ticker-window">
-  <div class="ticker-track">
+  <div class="ticker-track" id="tickerTrack">
    <div class="ticker-group" id="tickerOne"></div>
    <div class="ticker-group" id="tickerTwo"></div>
   </div>
  </div>
 </div>
 
-<!-- منوی دسته بندی -->
 <nav>
  <div class="nav-inner">
   <button class="nav-btn active" onclick="showCategory('all',this)">همه اخبار</button>
@@ -442,7 +415,6 @@ footer a{
 
  <div class="news-grid" id="newsContainer"></div>
 
- <!-- کادر استوری کوتاه -->
  <section class="story-box">
   <h3 class="story-title">▰ استوری کوتاه خبرگزاری</h3>
   <div class="story-text" id="storyText"></div>
@@ -468,27 +440,33 @@ footer a{
 </footer>
 
 <script>
+"use strict";
 
-/* =====================================================
-   👑 کادر طلایی ثبت خبر
-   فقط خبرهای جدید را در ابتدای آرایه اضافه کن.
+/* استوری اصلی */
+const storyNews = {
+ title:"🔴 محسنی‌اژه‌ای: با دریافت‌کنندگان ارز که کالا وارد نکرده‌اند، قاطعانه برخورد کنید!",
+ summary:"💰 منابع ارزی کشور باید در خدمت مردم و اقتصاد باشد.",
+ category:"economy",
+ source:"اظهارات محسنی‌اژه‌ای",
+ breaking:true
+};
 
-   title: عنوان خبر
-   summary: متن خبر
-   category: auto یا politics یا economy یا region یا world یا analysis
-   source: منبع خبر
-   date: تاریخ انتشار (اختیاری)
-   breaking: true خبر فوری / false خبر عادی
+const shortStory =
+`${storyNews.title}
 
-   خبر جدید را بالای خبرهای قبلی قرار بده.
-   بین خبرها کامای انگلیسی , فراموش نشود.
-   ===================================================== */
+${storyNews.summary}
 
+👑 خبرگزاری امپراطوری ایران
+@emperaturi_official`;
+
+/* خبرها */
 const news = [
+
+ storyNews,
 
  {
   title:"🔴 عراقچی: آمریکا تهدیدی برای صلح و امنیت بین‌المللی است",
-  summary:"🇮🇷 عراقچی: امپراطوری ایران نخستین کشوری بود که حمله نامشروع آمریکا به کوبا را محکوم کرد. 🔹 وی تأکید کرد هیچ کشوری نباید خود را فراتر از قوانین بین‌المللی و مصون از پاسخگویی بداند.",
+  summary:"🇮🇷 عراقچی تأکید کرد هیچ کشوری نباید خود را فراتر از قوانین بین‌المللی و مصون از پاسخگویی بداند. 🔹 موضع ایران درباره حمله به کوبا نیز در اظهارات منتشرشده مطرح شده است.",
   category:"world",
   source:"ایرنا، ایسنا، مهر",
   breaking:true
@@ -528,19 +506,6 @@ const news = [
 
 ];
 
-/* =====================================================
-   👑 کادر مخصوص استوری کوتاه
-   ===================================================== */
-
-const shortStory = `🔴 عارف: آیا کوبا هم اورانیوم غنی می‌کرد؟
-
-🇮🇷 آمریکا ایران را دست‌کم گرفت؛ اما ایستادگی ملت، محاسبات واشنگتن را برهم زد.
-
-💪 ملت ایران از پس ساختن فردایی قوی، مستقل و مقتدر برمی‌آید.
-
-👑 خبرگزاری امپراطوری ایران
-@emperaturi_official`;
-
 const categoryNames = {
  politics:"سیاسی",
  economy:"اقتصاد",
@@ -551,7 +516,7 @@ const categoryNames = {
 
 let currentCategory="all";
 
-/* یکسان‌سازی حروف فارسی برای جست‌وجو */
+/* یکسان‌سازی حروف فارسی */
 function normalizePersian(text){
  return String(text??"")
   .replace(/ي/g,"ی")
@@ -565,7 +530,7 @@ function normalizePersian(text){
   .trim();
 }
 
-/* تشخیص خودکار دسته خبر */
+/* تشخیص دسته خبر */
 function detectCategory(item){
 
  if(item.category && item.category!=="auto"){
@@ -598,7 +563,7 @@ function detectCategory(item){
  return "politics";
 }
 
-/* ایمن‌سازی متن خبر */
+/* ایمن‌سازی متن */
 function safeText(value){
  return String(value??"").replace(/[&<>"']/g,ch=>({
   "&":"&amp;",
@@ -615,7 +580,7 @@ function isBreaking(item){
  String(item.title||"").trim().startsWith("🔴");
 }
 
-/* ساخت اطلاعات منبع و تاریخ */
+/* منبع و تاریخ */
 function makeMeta(item){
  let result="منبع: "+safeText(item.source||"اعلام نشده");
 
@@ -631,10 +596,9 @@ function renderNews(){
 
  const container=document.getElementById("newsContainer");
  const featured=document.getElementById("featuredNews");
+ const searchBox=document.getElementById("searchBox");
 
- const search=normalizePersian(
-  document.getElementById("searchBox").value
- );
+ const search=normalizePersian(searchBox.value);
 
  const filtered=news.filter(item=>{
 
@@ -651,12 +615,9 @@ function renderNews(){
  });
 
  if(filtered.length===0){
-
   featured.innerHTML="";
-
   container.innerHTML=
    '<div class="empty">خبری برای نمایش وجود ندارد.</div>';
-
   return;
  }
 
@@ -678,10 +639,8 @@ function renderNews(){
  const rest=filtered.slice(1);
 
  if(rest.length===0){
-
   container.innerHTML=
    '<div class="empty">خبر دیگری در این بخش ثبت نشده است.</div>';
-
   return;
  }
 
@@ -714,7 +673,7 @@ function renderBreakingNews(){
 
  const one=document.getElementById("tickerOne");
  const two=document.getElementById("tickerTwo");
- const track=document.querySelector(".ticker-track");
+ const track=document.getElementById("tickerTrack");
 
  if(!one||!two||!track) return;
 
@@ -723,22 +682,10 @@ function renderBreakingNews(){
  one.innerHTML=content;
  two.innerHTML=content;
 
- requestAnimationFrame(()=>{
-
-  const width=one.getBoundingClientRect().width;
-
-  if(width<=0) return;
-
-  one.style.width=width+"px";
-  two.style.width=width+"px";
-
-  track.style.width=(width*2)+"px";
-
-  track.style.animation="none";
-  void track.offsetWidth;
-  track.style.animation="tickerRight 20s linear infinite";
-
- });
+ /* پس از قرار گرفتن متن‌ها، انیمیشن از ابتدا فعال می‌شود */
+ track.style.animation="none";
+ void track.offsetWidth;
+ track.style.animation="tickerMove 30s linear infinite";
 
 }
 
