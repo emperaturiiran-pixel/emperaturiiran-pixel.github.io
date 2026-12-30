@@ -26,7 +26,7 @@ header{text-align:center;padding:25px 10px 20px;background:linear-gradient(#1713
 .breaking{height:46px;display:flex;background:#8d0000;border-bottom:2px solid var(--gold);overflow:hidden}
 .breaking-label{flex-shrink:0;background:#590000;padding:0 13px;display:flex;align-items:center;font-weight:bold;font-size:12px;border-left:1px solid #bd7777;z-index:1}
 .ticker-window{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;direction:ltr}
-.ticker-track{display:flex;width:max-content;direction:ltr;animation:moveNews 45s linear infinite}
+.ticker-track{display:flex;width:max-content;direction:ltr;animation:moveNews 60s linear infinite}
 .ticker-group{display:flex;flex:0 0 auto;align-items:center;white-space:nowrap;direction:rtl}
 .ticker-group span{padding:0 22px;font-size:12px;line-height:44px}
 @keyframes moveNews{from{transform:translateX(-50%)}to{transform:translateX(0)}}
@@ -65,12 +65,22 @@ nav{background:#111;border-bottom:1px solid var(--border)}
 footer{border-top:1px solid #725727;background:#0d0d0d;text-align:center;padding:22px 10px;color:var(--gold);font-size:13px}
 footer a{color:var(--light);text-decoration:underline}
 .footer-small{font-size:11px;color:#888;margin-top:7px}
-@media(max-width:650px){.news-grid{grid-template-columns:1fr}.nav-inner{justify-content:flex-start}.breaking{height:44px}.ticker-group span{line-height:42px;padding:0 16px}.logo{font-size:24px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none}}
+@media(max-width:650px){
+ .news-grid{grid-template-columns:1fr}
+ .nav-inner{justify-content:flex-start}
+ .breaking{height:44px}
+ .ticker-group span{line-height:42px;padding:0 16px}
+ .logo{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .ticker-track{animation:none}
+}
 </style>
 </head>
 <body>
 <div class="topline"></div>
+
 <header>
  <div class="header-mark">IRANIAN IMPERIAL NEWS AGENCY</div>
  <div class="logo">👑 خبرگزاری امپراطوری ایران</div>
@@ -89,31 +99,39 @@ footer a{color:var(--light);text-decoration:underline}
  </div>
 </div>
 
-<nav><div class="nav-inner">
- <button class="nav-btn active" onclick="showCategory('all',this)">همه اخبار</button>
- <button class="nav-btn" onclick="showCategory('politics',this)">سیاسی</button>
- <button class="nav-btn" onclick="showCategory('economy',this)">اقتصاد</button>
- <button class="nav-btn" onclick="showCategory('region',this)">منطقه</button>
- <button class="nav-btn" onclick="showCategory('world',this)">جهان</button>
- <button class="nav-btn" onclick="showCategory('analysis',this)">تحلیل</button>
-</div></nav>
+<nav>
+ <div class="nav-inner">
+  <button class="nav-btn active" onclick="showCategory('all',this)">همه اخبار</button>
+  <button class="nav-btn" onclick="showCategory('politics',this)">سیاسی</button>
+  <button class="nav-btn" onclick="showCategory('economy',this)">اقتصاد</button>
+  <button class="nav-btn" onclick="showCategory('region',this)">منطقه</button>
+  <button class="nav-btn" onclick="showCategory('world',this)">جهان</button>
+  <button class="nav-btn" onclick="showCategory('analysis',this)">تحلیل</button>
+ </div>
+</nav>
 
-<div class="quick-access"><div class="quick-inner">
- <a href="#latest">📰 آخرین اخبار</a>
- <a href="#featuredNews">🔴 خبر شاخص</a>
- <a href="#searchBox">🔍 جست‌وجو</a>
- <a href="#newsContainer">🌍 تازه‌ترین خبرها</a>
- <a href="#storySection">📲 استوری</a>
- <a href="#aboutSection">👑 درباره ما</a>
- <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener">📸 اینستاگرام</a>
-</div></div>
+<div class="quick-access">
+ <div class="quick-inner">
+  <a href="#latest">📰 آخرین اخبار</a>
+  <a href="#featuredNews">🔴 خبر شاخص</a>
+  <a href="#searchBox">🔍 جست‌وجو</a>
+  <a href="#newsContainer">🌍 تازه‌ترین خبرها</a>
+  <a href="#storySection">📲 استوری</a>
+  <a href="#aboutSection">👑 درباره ما</a>
+  <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener">📸 اینستاگرام</a>
+ </div>
+</div>
 
 <main class="container">
  <div class="search-wrap">
   <input class="search" id="searchBox" placeholder="🔎 جست‌وجو در عنوان، متن و منبع خبر..." oninput="renderNews()">
  </div>
- <div class="section-heading" id="latest"><h2 id="sectionTitle">آخرین اخبار</h2></div>
+
+ <div class="section-heading" id="latest">
+  <h2 id="sectionTitle">آخرین اخبار</h2>
+ </div>
  <div id="featuredNews"></div>
+
  <div class="section-heading"><h2>تازه‌ترین خبرها</h2></div>
  <div class="news-grid" id="newsContainer"></div>
 
@@ -156,15 +174,9 @@ const shortStory=`🔴 اژه‌ای: همکاری دستگاه‌ها و همر
 👑 خبرگزاری امپراطوری ایران
 @emperaturi_official`;
 
-/* ادامه کد در قسمت دوم */
-</script>
-</body>
-</html>
-
-/* فهرست کامل خبرها */
+/* فهرست خبرها؛ ادامه در قسمت دوم */
 const news=[
  storyNews,
-
  {
   title:"🔴 اژه‌ای: همکاری دستگاه‌ها و همراهی مردم باید به فرهنگ عمومی تبدیل شود!",
   summary:"رئیس قوه قضاییه بر صداقت مسئولان، پرهیز از وعده‌های غیرعملی و تلاش جدی برای حل مشکلات مردم تأکید کرد.",
@@ -176,16 +188,16 @@ const news=[
 
  /* ده خبر مهم جهان */
  {
-  title:"🔴 تنش آمریکا و کوبا؛ واشنگتن از ادامه گفت‌وگوها خبر داد",
-  summary:"پس از حمله نظامی آمریکا به کوبا، دونالد ترامپ از تماس‌های مستمر با مقام‌های کوبایی سخن گفت؛ هاوانا نیز بر حفظ حاکمیت ملی تأکید کرده است.",
+  title:"🔴 روسیه و اوکراین در آستانه تکمیل مبادله بزرگ اسرا",
+  summary:"روسیه و اوکراین روند مبادله ۱۴۰۰ اسیر جنگی را در دو مرحله آغاز کرده‌اند؛ این مبادله از نتایج محدود تلاش‌های دیپلماتیک برای کاهش تنش‌هاست.",
   category:"world",
-  source:"آسوشیتدپرس، بی‌بی‌سی",
+  source:"رویترز، آسوشیتدپرس",
   date:"۳۰ دسامبر ۲۰۲۶",
   breaking:true
  },
  {
   title:"🔴 چین خواستار بازگشت آمریکا به مسیر مذاکره با کوبا شد",
-  summary:"چین با حمایت از استقلال و خودمختاری کوبا، نسبت به پیامدهای استفاده از زور و تشدید تنش‌ها هشدار داد.",
+  summary:"پکن با تأکید بر استقلال و خودمختاری کوبا، نسبت به پیامدهای استفاده از زور و تشدید تنش‌ها هشدار داد.",
   category:"world",
   source:"رویترز",
   date:"۳۰ دسامبر ۲۰۲۶",
@@ -193,39 +205,39 @@ const news=[
  },
  {
   title:"🔴 رهبر کره شمالی حمله آمریکا به کوبا را محکوم کرد",
-  summary:"کیم جونگ اون ضمن انتقاد از اقدام نظامی آمریکا، بر ادامه تقویت توان هسته‌ای کره شمالی تأکید کرد.",
+  summary:"کیم جونگ اون اقدام نظامی آمریکا علیه کوبا را محکوم کرد و گسترش توان هسته‌ای کشورش را عاملی برای حفاظت از امنیت ملی دانست.",
   category:"world",
   source:"آسوشیتدپرس",
   date:"۳۰ دسامبر ۲۰۲۶",
   breaking:true
  },
  {
-  title:"🔴 اوکراین از توافق برای دریافت سامانه‌های رهگیری پدافندی خبر داد",
-  summary:"وزیر خارجه اوکراین اعلام کرد توافقی برای تأمین رهگیرهای جدید پدافند هوایی حاصل شده است.",
+  title:"🔴 اوکراین از توافق برای دریافت رهگیرهای جدید پدافندی خبر داد",
+  summary:"وزیر خارجه اوکراین اعلام کرد توافقی برای تأمین رهگیرهای جدید سامانه‌های پدافند هوایی حاصل شده است.",
   category:"world",
   source:"رویترز",
   date:"۳۰ دسامبر ۲۰۲۶",
   breaking:true
  },
  {
-  title:"🔴 گزارش‌ها از حملات موشکی روسیه به کی‌یف و زاپوریژیا",
-  summary:"گزارش‌های منتشرشده از حملات تازه روسیه به شهرهای اوکراین حکایت دارند؛ مقام‌های اوکراینی از خسارات و تلفات در زاپوریژیا خبر داده‌اند.",
+  title:"🔴 حملات موشکی روسیه به کی‌یف هم‌زمان با تلاش برای آتش‌بس",
+  summary:"گزارش‌ها از حملات موشکی و پهپادی روسیه به زیرساخت‌های اوکراین و اختلال در برق و خدمات شهری حکایت دارد.",
+  category:"world",
+  source:"آسوشیتدپرس، خبرگزاری فرانسه",
+  date:"۳۰ دسامبر ۲۰۲۶",
+  breaking:true
+ },
+ {
+  title:"🔴 سئول: سرقت رمزارزها از سوی هکرهای کره شمالی به رکورد رسید",
+  summary:"برآورد نهاد اطلاعاتی کره جنوبی نشان می‌دهد سرقت رمزارز منتسب به هکرهای کره شمالی در سال ۲۰۲۶ به سطح بی‌سابقه‌ای رسیده است.",
   category:"world",
   source:"خبرگزاری فرانسه",
   date:"۳۰ دسامبر ۲۰۲۶",
   breaking:true
  },
  {
-  title:"🔴 کره جنوبی: سرقت رمزارزها از سوی هکرهای کره شمالی به رکورد رسید",
-  summary:"نهاد اطلاعاتی کره جنوبی برآورد کرده است سرقت رمزارز از سوی هکرهای منتسب به کره شمالی در سال ۲۰۲۶ به حدود ۷ میلیارد دلار رسیده است.",
-  category:"world",
-  source:"خبرگزاری فرانسه، بی‌بی‌سی",
-  date:"۳۰ دسامبر ۲۰۲۶",
-  breaking:true
- },
- {
   title:"🔴 مدیران شرکت‌های بزرگ هوش مصنوعی به کنگره آمریکا فراخوانده شدند",
-  summary:"گزارش‌ها از برنامه حضور مدیران شرکت‌های بزرگ هوش مصنوعی در کنگره آمریکا برای پاسخ‌گویی درباره مقررات و نظارت بر این فناوری حکایت دارد.",
+  summary:"گزارش رویترز از برنامه حضور مدیران شرکت‌های بزرگ فناوری و هوش مصنوعی در کنگره آمریکا برای پاسخ‌گویی درباره مقررات این حوزه حکایت دارد.",
   category:"world",
   source:"رویترز",
   date:"۳۰ دسامبر ۲۰۲۶",
@@ -243,13 +255,13 @@ const news=[
   title:"🔴 گوگل از سرقت کد دو مدل هوش مصنوعی جمینای خبر داد",
   summary:"گوگل اعلام کرده مهاجمان در یک رخنه امنیتی به کدهای دو مدل هوش مصنوعی جمینای دسترسی پیدا کرده‌اند.",
   category:"world",
-  source:"رویترز، بی‌بی‌سی",
+  source:"رویترز",
   date:"۳۰ دسامبر ۲۰۲۶",
   breaking:true
  },
  {
   title:"🔴 پارلمان کره جنوبی مأموریت دریایی نزدیک تنگه هرمز را گسترش داد",
-  summary:"گزارش‌ها از تصویب گسترش مأموریت دریایی کره جنوبی در نزدیکی تنگه هرمز حکایت دارند؛ این تصمیم با واکنش ایران روبه‌رو شده است.",
+  summary:"پارلمان کره جنوبی با گسترش مأموریت دریایی این کشور در آب‌های نزدیک تنگه هرمز موافقت کرده است؛ این تصمیم با واکنش ایران روبه‌رو شده است.",
   category:"world",
   source:"رویترز",
   date:"۳۰ دسامبر ۲۰۲۶",
@@ -291,7 +303,7 @@ function detectCategory(item){
 
  if(["نفت","گاز","بورس","تورم","بانک","بودجه","مالیات","صادرات","واردات","ارز","دلار","معیشت","حقوق","اقتصاد","تولید","بازار","قیمت"].some(x=>t.includes(x)))return "economy";
 
- if(["آمریکا","ایالات متحده","روسیه","چین","اروپا","سازمان ملل","کاخ سفید","انگلیس","فرانسه","آلمان","ژاپن","جهان","کره شمالی","اسپیس‌ایکس","گوگل"].some(x=>t.includes(x)))return "world";
+ if(["آمریکا","ایالات متحده","روسیه","چین","اروپا","سازمان ملل","کاخ سفید","انگلیس","فرانسه","آلمان","ژاپن","جهان","کره شمالی","اسپیس‌ایکس","گوگل","اوکراین"].some(x=>t.includes(x)))return "world";
 
  if(["عراق","سوریه","لبنان","یمن","عربستان","فلسطین","غزه","کوبا","ونزوئلا","خلیج فارس","ترکیه","پاکستان","افغانستان","منطقه"].some(x=>t.includes(x)))return "region";
 
@@ -373,7 +385,7 @@ function renderNews(){
  :'<div class="empty">خبر دیگری در این بخش ثبت نشده است.</div>';
 }
 
-/* نوار خبر فوری */
+/* نوار خبر فوری؛ حرکت پیوسته چپ به راست */
 function renderBreakingNews(){
  const one=document.getElementById("tickerOne");
  const two=document.getElementById("tickerTwo");
@@ -401,7 +413,7 @@ function renderBreakingNews(){
 
  track.style.animation="none";
  void track.offsetWidth;
- track.style.animation="moveNews 45s linear infinite";
+ track.style.animation="moveNews 60s linear infinite";
 }
 
 /* دسته‌بندی */
