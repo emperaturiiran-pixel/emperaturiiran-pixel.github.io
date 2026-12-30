@@ -1,23 +1,456 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="خبرگزاری امپراطوری ایران؛ پایگاه خبری و تحلیلی اخبار ایران، منطقه و جهان">
+<meta name="robots" content="index, follow">
+<title>خبرگزاری امپراطوری ایران | پایگاه خبری و تحلیلی</title>
+
+<style>
+:root{
+ --bg:#090909;
+ --panel:#141414;
+ --gold:#d8b15e;
+ --gold2:#f0d99b;
+ --red:#a90000;
+ --muted:#aaa;
+ --border:#49391e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--bg);
+ color:#eee;
+ font-family:Tahoma,Arial,sans-serif;
+ line-height:2;
+}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+.container{width:min(1180px,94%);margin:auto}
+
+.topline{
+ height:5px;
+ background:linear-gradient(90deg,#6e4b16,var(--gold2),#8d641e);
+}
+header{
+ background:radial-gradient(ellipse at top,#352610 0%,#17120a 42%,#090909 100%);
+ border-bottom:1px solid var(--border);
+ text-align:center;
+ padding:35px 12px 25px;
+ position:relative;
+ overflow:hidden;
+}
+.header-mark{
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:4px;
+ margin-bottom:8px;
+}
+.logo{
+ color:var(--gold2);
+ font-size:clamp(25px,5vw,43px);
+ font-weight:bold;
+ text-shadow:0 2px 18px #b68b3540;
+ line-height:1.7;
+}
+.subtitle{color:#c6bda9;font-size:13px;margin-top:7px}
+.clock{color:var(--gold);font-size:12px;margin-top:13px}
+.header-line{
+ width:100px;height:2px;background:var(--gold);
+ margin:18px auto 0;
+}
+
+/* نوار خبر فوری */
+.breaking{
+ height:48px;
+ display:flex;
+ align-items:stretch;
+ background:#8d0000;
+ color:white;
+ border-bottom:2px solid var(--gold);
+ overflow:hidden;
+}
+.breaking-label{
+ background:#590000;
+ padding:0 15px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-weight:bold;
+ white-space:nowrap;
+ z-index:2;
+ flex-shrink:0;
+}
+.ticker-window{
+ flex:1;
+ overflow:hidden;
+ min-width:0;
+ display:flex;
+ align-items:center;
+}
+.ticker-track{
+ display:flex;
+ flex:0 0 auto;
+ width:max-content;
+ direction:ltr;
+ animation:tickerMove 30s linear infinite;
+ will-change:transform;
+}
+.ticker-group{
+ display:flex;
+ flex:0 0 auto;
+ align-items:center;
+ white-space:nowrap;
+ direction:rtl;
+}
+.ticker-group span{
+ display:block;
+ white-space:nowrap;
+ padding:0 35px;
+ font-size:13px;
+}
+@keyframes tickerMove{
+ 0%{transform:translateX(-50%)}
+ 100%{transform:translateX(0)}
+}
+.ticker-window:hover .ticker-track,
+.ticker-window:active .ticker-track{
+ animation-play-state:paused;
+}
+
+/* منو */
+nav{
+ background:#111;
+ position:sticky;
+ top:0;
+ z-index:10;
+ border-bottom:1px solid #29231a;
+}
+.nav-inner{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+ padding:12px 5px;
+}
+.nav-btn{
+ background:#171717;
+ color:#d9bd7a;
+ border:1px solid #57421f;
+ border-radius:5px;
+ padding:7px 15px;
+ cursor:pointer;
+ font-size:13px;
+ transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active{
+ background:var(--gold);
+ color:#100d08;
+ border-color:var(--gold);
+}
+
+/* عنوان بخش */
+.section-heading{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin:30px 0 17px;
+}
+.section-heading h2{
+ font-size:19px;
+ color:var(--gold2);
+ margin:0;
+ white-space:nowrap;
+}
+.section-heading:after{
+ content:"";
+ height:1px;
+ flex:1;
+ background:linear-gradient(to left,var(--border),transparent);
+}
+
+/* جست‌وجو */
+.search-wrap{margin:22px 0 12px}
+.search{
+ width:100%;
+ padding:13px 16px;
+ background:#111;
+ color:#fff;
+ border:1px solid var(--border);
+ border-radius:6px;
+ font-size:14px;
+ outline:none;
+}
+.search:focus{border-color:var(--gold)}
+
+/* خبر شاخص */
+.featured{
+ background:linear-gradient(120deg,#211a0d,#111 65%);
+ border:1px solid #80612b;
+ border-radius:9px;
+ padding:23px;
+ margin-top:22px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 10px 35px #0008;
+}
+.featured:before{
+ content:"";
+ position:absolute;
+ right:0;
+ top:0;
+ width:4px;
+ height:100%;
+ background:var(--gold);
+}
+.featured-label{
+ color:var(--gold);
+ font-size:12px;
+ border:1px solid #80612b;
+ display:inline-block;
+ padding:2px 10px;
+}
+.featured h2{
+ color:var(--gold2);
+ font-size:clamp(19px,3vw,27px);
+ line-height:1.9;
+ margin:12px 0;
+}
+.featured p{
+ color:#ddd;
+ font-size:14px;
+ margin:0;
+ white-space:pre-line;
+}
+.featured-meta{color:#aaa;font-size:11px;margin-top:15px}
+
+/* کارت خبرها */
+.news-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+.news-card{
+ background:linear-gradient(145deg,#191919,#111);
+ border:1px solid #332a1b;
+ border-radius:7px;
+ padding:17px;
+ transition:.2s;
+}
+.news-card:hover{
+ border-color:#9c7836;
+ transform:translateY(-2px);
+}
+.tag{
+ display:inline-block;
+ font-size:10px;
+ padding:1px 9px;
+ border:1px solid #725727;
+ color:var(--gold);
+ border-radius:3px;
+ margin-left:5px;
+}
+.tag.red{color:#ff9999;border-color:#8d2929}
+.news-card h3{
+ color:#e8d39e;
+ font-size:16px;
+ line-height:2;
+ margin:9px 0;
+}
+.news-card p{
+ color:#d0d0d0;
+ font-size:13px;
+ white-space:pre-line;
+ margin:5px 0;
+}
+.meta{
+ color:#999;
+ font-size:11px;
+ border-top:1px solid #30291d;
+ margin-top:13px;
+ padding-top:9px;
+}
+.empty{
+ color:#aaa;
+ text-align:center;
+ padding:30px;
+ background:#111;
+ border:1px solid #302719;
+ border-radius:7px;
+ grid-column:1/-1;
+}
+
+/* استوری */
+.story-box{
+ margin-top:35px;
+ background:linear-gradient(145deg,#211a0d,#111);
+ border:1px solid #8a682e;
+ border-radius:8px;
+ padding:20px;
+}
+.story-title{color:var(--gold2);font-size:18px;margin:0 0 12px}
+.story-text{
+ background:#0b0b0b;
+ border:1px solid #3c301d;
+ padding:15px;
+ border-radius:5px;
+ color:#eee;
+ font-size:13px;
+ white-space:pre-line;
+ line-height:2.2;
+}
+.copy-btn{
+ background:var(--gold);
+ color:#15110a;
+ border:0;
+ border-radius:5px;
+ padding:9px 18px;
+ margin-top:12px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.copy-btn:hover{background:var(--gold2)}
+
+/* درباره */
+.about{
+ margin:35px 0 25px;
+ padding:22px;
+ background:#111;
+ border:1px solid #302719;
+ border-radius:7px;
+}
+.about h3{color:var(--gold);margin:0 0 8px}
+.about p{font-size:13px;color:#bbb;margin:0}
+
+/* پاورقی */
+footer{
+ border-top:1px solid #725727;
+ background:#0d0d0d;
+ text-align:center;
+ padding:25px 10px;
+ color:var(--gold);
+ font-size:13px;
+}
+footer a{color:var(--gold2);text-decoration:underline}
+.footer-small{font-size:11px;color:#888;margin-top:8px}
+
+@media(max-width:650px){
+ .container{width:93%}
+ header{padding:25px 10px 20px}
+ .subtitle{font-size:11px}
+ .nav-inner{gap:6px}
+ .nav-btn{padding:6px 10px;font-size:11px}
+ .news-grid{grid-template-columns:1fr}
+ .featured{padding:18px}
+ .featured h2{font-size:20px}
+ .breaking{height:44px}
+ .ticker-group span{font-size:12px;padding:0 23px}
+}
+</style>
+</head>
+
+<body>
+<div class="topline"></div>
+
+<header>
+ <div class="header-mark">IRANIAN IMPERIAL NEWS AGENCY</div>
+ <div class="logo">👑 خبرگزاری امپراطوری ایران</div>
+ <div class="subtitle">
+ رسانه خبری و تحلیلی | روایت تحولات ایران و جهان بر پایه واقعیت، سند و تحلیل
+ </div>
+ <div class="header-line"></div>
+ <div class="clock" id="clock">در حال دریافت ساعت تهران...</div>
+</header>
+
+<div class="breaking">
+ <div class="breaking-label">🔴 خبر فوری</div>
+ <div class="ticker-window" id="tickerWindow">
+  <div class="ticker-track" id="tickerTrack">
+   <div class="ticker-group" id="tickerOne"></div>
+   <div class="ticker-group" id="tickerTwo"></div>
+  </div>
+ </div>
+</div>
+
+<nav>
+ <div class="nav-inner">
+  <button class="nav-btn active" onclick="showCategory('all',this)">همه اخبار</button>
+  <button class="nav-btn" onclick="showCategory('politics',this)">سیاسی</button>
+  <button class="nav-btn" onclick="showCategory('economy',this)">اقتصاد</button>
+  <button class="nav-btn" onclick="showCategory('region',this)">منطقه</button>
+  <button class="nav-btn" onclick="showCategory('world',this)">جهان</button>
+  <button class="nav-btn" onclick="showCategory('analysis',this)">تحلیل</button>
+ </div>
+</nav>
+
+<main class="container">
+
+ <div class="search-wrap">
+  <input class="search" id="searchBox"
+   placeholder="🔎 جست‌وجو در عنوان، متن و منبع خبر..."
+   oninput="renderNews()">
+ </div>
+
+ <div class="section-heading">
+  <h2 id="sectionTitle">آخرین اخبار</h2>
+ </div>
+
+ <div id="featuredNews"></div>
+
+ <div class="section-heading">
+  <h2>تازه‌ترین خبرها</h2>
+ </div>
+
+ <div class="news-grid" id="newsContainer"></div>
+
+ <section class="story-box">
+  <h3 class="story-title">▰ استوری کوتاه خبرگزاری</h3>
+  <div class="story-text" id="storyText"></div>
+  <button class="copy-btn" onclick="copyStory()">کپی متن استوری</button>
+ </section>
+
+ <section class="about">
+  <h3>درباره خبرگزاری امپراطوری ایران</h3>
+  <p>
+   رسانه خبری و تحلیلی برای پوشش تحولات ایران، منطقه و جهان؛
+   با تأکید بر اطلاع‌رسانی مسئولانه، واقعیت، سند و تحلیل.
+  </p>
+ </section>
+</main>
+
+<footer>
+ 👑 خبرگزاری امپراطوری ایران<br>
+ @emperaturi_official<br>
+ <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener">
+ صفحه رسمی اینستاگرام
+ </a>
+ <div class="footer-small">پایگاه خبری و تحلیلی امپراطوری ایران</div>
+</footer>
+
 <script>
 "use strict";
 
 /* خبر شاخص و استوری اصلی */
-const shortStory = `🔴 جلیلی: التیام ملی در گرو انتقامی متناسب با جنایات علیه ملت ایران است!
+const storyNews = {
+ title:"🔴 جلیلی: التیام ملی در گرو انتقامی متناسب با جنایات علیه ملت ایران است",
+ summary:"سعید جلیلی در مراسم بزرگداشت علامه مصباح یزدی بر ضرورت پاسخ متناسب به جنایات صورت‌گرفته علیه ملت ایران تأکید کرد و التیام ملی را در گرو تحقق این مطالبه دانست.",
+ category:"politics",
+ source:"اظهارات سعید جلیلی در مراسم بزرگداشت علامه مصباح یزدی",
+ breaking:true
+};
+
+const shortStory =
+`${storyNews.title}!
 
 🔹 پاسخ متناسب به جنایات؛ مطالبه‌ای که جلیلی بر آن تأکید کرد.
 
 👑 خبرگزاری امپراطوری ایران
 @emperaturi_official`;
-
-/* خبر شاخص سایت */
-const storyNews = {
- title: "🔴 جلیلی: التیام ملی در گرو انتقامی متناسب با جنایات علیه ملت ایران است",
- summary: "سعید جلیلی در مراسم بزرگداشت علامه مصباح یزدی بر ضرورت پاسخ متناسب به جنایات صورت‌گرفته علیه ملت ایران تأکید کرد و التیام ملی را در گرو تحقق این مطالبه دانست.",
- category: "politics",
- source: "اظهارات سعید جلیلی در مراسم بزرگداشت علامه مصباح یزدی",
- breaking: true
-};
 
 /* خبرها */
 const news = [
@@ -39,7 +472,7 @@ const news = [
  {
   title:"🔴 رئیس‌جمهور کوبا: با تهدید تسلیم نمی‌شویم!",
   summary:"میگل دیاز کانل، رئیس‌جمهور کوبا، تأکید کرد کوبا از حق دفاع از خود و حاکمیت ملی عقب‌نشینی نمی‌کند.",
-  category:"world",
+  category:"region",
   source:"رویترز و آسوشیتدپرس",
   breaking:true
  },
@@ -268,15 +701,9 @@ function renderBreakingNews(){
 
  two.innerHTML = one.innerHTML;
 
- const distance = one.getBoundingClientRect().width;
- const duration = Math.max(12,distance / 65);
-
- track.style.setProperty("--ticker-duration",duration + "s");
  track.style.animation = "none";
-
  void track.offsetWidth;
-
- track.style.animation = "";
+ track.style.animation = "tickerMove 30s linear infinite";
 }
 
 /* تنظیم دوباره نوار هنگام تغییر اندازه صفحه */
@@ -345,10 +772,11 @@ function updateClock(){
 }
 
 /* نمایش استوری */
-const storyTextElement = document.getElementById("storyText");
-
-if(storyTextElement){
- storyTextElement.textContent = shortStory;
+function displayStory(){
+ const storyTextElement = document.getElementById("storyText");
+ if(storyTextElement){
+  storyTextElement.textContent = shortStory;
+ }
 }
 
 /* کپی متن استوری */
@@ -395,9 +823,19 @@ function fallbackCopy(text){
 }
 
 /* اجرای اولیه سایت */
-renderNews();
-renderBreakingNews();
-updateClock();
+function initSite(){
+ renderNews();
+ renderBreakingNews();
+ updateClock();
+ displayStory();
+ setInterval(updateClock,1000);
+}
 
-setInterval(updateClock,1000);
+if(document.readyState === "loading"){
+ document.addEventListener("DOMContentLoaded",initSite,{once:true});
+}else{
+ initSite();
+}
 </script>
+</body>
+</html>
