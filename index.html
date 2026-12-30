@@ -26,13 +26,10 @@ header{text-align:center;padding:25px 10px 20px;background:linear-gradient(#1713
 .breaking{height:46px;display:flex;background:#8d0000;border-bottom:2px solid var(--gold);overflow:hidden}
 .breaking-label{flex-shrink:0;background:#590000;padding:0 13px;display:flex;align-items:center;font-weight:bold;font-size:12px;border-left:1px solid #bd7777;z-index:1}
 .ticker-window{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;direction:ltr}
-.ticker-track{display:flex;width:max-content;direction:ltr;animation:moveNews 35s linear infinite}
+.ticker-track{display:flex;width:max-content;direction:ltr;animation:moveNews 45s linear infinite}
 .ticker-group{display:flex;flex:0 0 auto;align-items:center;white-space:nowrap;direction:rtl}
 .ticker-group span{padding:0 22px;font-size:12px;line-height:44px}
-@keyframes moveNews{
-from{transform:translateX(-50%)}
-to{transform:translateX(0)}
-}
+@keyframes moveNews{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .ticker-window:hover .ticker-track{animation-play-state:paused}
 nav{background:#111;border-bottom:1px solid var(--border)}
 .nav-inner{width:94%;max-width:1180px;margin:auto;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:10px 0}
@@ -81,6 +78,7 @@ footer a{color:var(--light);text-decoration:underline}
  <div class="header-line"></div>
  <div class="clock" id="clock">در حال دریافت ساعت تهران...</div>
 </header>
+
 <div class="breaking">
  <div class="breaking-label">🔴 خبر فوری</div>
  <div class="ticker-window" id="tickerWindow">
@@ -90,6 +88,7 @@ footer a{color:var(--light);text-decoration:underline}
   </div>
  </div>
 </div>
+
 <nav><div class="nav-inner">
  <button class="nav-btn active" onclick="showCategory('all',this)">همه اخبار</button>
  <button class="nav-btn" onclick="showCategory('politics',this)">سیاسی</button>
@@ -98,6 +97,7 @@ footer a{color:var(--light);text-decoration:underline}
  <button class="nav-btn" onclick="showCategory('world',this)">جهان</button>
  <button class="nav-btn" onclick="showCategory('analysis',this)">تحلیل</button>
 </div></nav>
+
 <div class="quick-access"><div class="quick-inner">
  <a href="#latest">📰 آخرین اخبار</a>
  <a href="#featuredNews">🔴 خبر شاخص</a>
@@ -107,125 +107,213 @@ footer a{color:var(--light);text-decoration:underline}
  <a href="#aboutSection">👑 درباره ما</a>
  <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener">📸 اینستاگرام</a>
 </div></div>
+
 <main class="container">
- <div class="search-wrap"><input class="search" id="searchBox" placeholder="🔎 جست‌وجو در عنوان، متن و منبع خبر..." oninput="renderNews()"></div>
+ <div class="search-wrap">
+  <input class="search" id="searchBox" placeholder="🔎 جست‌وجو در عنوان، متن و منبع خبر..." oninput="renderNews()">
+ </div>
  <div class="section-heading" id="latest"><h2 id="sectionTitle">آخرین اخبار</h2></div>
  <div id="featuredNews"></div>
  <div class="section-heading"><h2>تازه‌ترین خبرها</h2></div>
  <div class="news-grid" id="newsContainer"></div>
+
  <section class="story-box" id="storySection">
   <h3 class="story-title">▰ استوری کوتاه خبرگزاری</h3>
   <div class="story-text" id="storyText"></div>
   <button class="copy-btn" onclick="copyStory()">کپی متن استوری</button>
  </section>
+
  <section class="about" id="aboutSection">
   <h3>درباره خبرگزاری امپراطوری ایران</h3>
   <p>رسانه خبری و تحلیلی برای پوشش تحولات ایران، منطقه و جهان؛ با تأکید بر اطلاع‌رسانی مسئولانه، واقعیت، سند و تحلیل.</p>
  </section>
 </main>
+
 <footer>
  👑 خبرگزاری امپراطوری ایران<br>
  @emperaturi_official<br>
  <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener">صفحه رسمی اینستاگرام</a>
  <div class="footer-small">پایگاه خبری و تحلیلی امپراطوری ایران</div>
 </footer>
-<script>
 
+<script>
 "use strict";
 
 /* خبر شاخص */
 const storyNews={
  title:"🔴 جلیلی: التیام ملی در گرو انتقامی متناسب با جنایات علیه ملت ایران است",
- summary:"سعید جلیلی در مراسم بزرگداشت علامه مصباح یزدی بر ضرورت پاسخ متناسب به جنایات صورت‌گرفته علیه ملت ایران تأکید کرد و التیام ملی را در گرو تحقق این مطالبه دانست.",
+ summary:"سعید جلیلی در مراسم بزرگداشت علامه مصباح یزدی بر ضرورت پاسخ متناسب به جنایات صورت‌گرفته علیه ملت ایران تأکید کرد.",
  category:"politics",
  source:"اظهارات سعید جلیلی در مراسم بزرگداشت علامه مصباح یزدی",
  breaking:true
 };
 
 /* متن استوری */
-const shortStory=`🔴 افزایش آمار اعلامی تلفات حمله به بندر مخا؛ روایت‌ها درباره هدف حمله متفاوت است
-
-🔹 وزارت بهداشت وابسته به حوثی‌ها اعلام کرده شمار کشته‌شدگان حمله هوایی به شهر بندری مخا در یمن به ۳۷ نفر رسیده و ۱۲ نفر نیز زخمی شده‌اند.
-
-🔹 در مقابل، مقام دولت مورد حمایت عربستان گفته هدف حمله مواضع نیروهای مسلح حوثی بوده و غیرنظامیان هدف قرار نگرفته‌اند.
-
-🔹 رویترز و آسوشیتدپرس تأکید کرده‌اند که آمار تلفات و جزئیات حمله را مستقلاً تأیید نکرده‌اند.
-
-📌 سؤال اصلی: با ادامه درگیری‌ها در یمن، چه سازوکاری می‌تواند از آسیب‌دیدن غیرنظامیان و تشدید بحران انسانی جلوگیری کند؟
-
-منابع: رویترز، آسوشیتدپرس | ۲۹ دسامبر ۲۰۲۶
-
-👑 خبرگزاری امپراطوری ایران
-@emperaturi_official`;
-
- const news=[
- storyNews,
- {
-  title:`🔴 اژه‌ای: همکاری دستگاه‌ها و همراهی مردم باید به فرهنگ عمومی تبدیل شود!
+const shortStory=`🔴 اژه‌ای: همکاری دستگاه‌ها و همراهی مردم باید به فرهنگ عمومی تبدیل شود!
 
 🔹 رئیس قوه قضاییه بر صداقت مسئولان، پرهیز از وعده‌های غیرعملی و تلاش جدی برای حل مشکلات مردم تأکید کرد.
 
 👑 خبرگزاری امپراطوری ایران
-@emperaturi_official`
+@emperaturi_official`;
+
+/* ادامه کد در قسمت دوم */
+</script>
+</body>
+</html>
+
+/* فهرست کامل خبرها */
+const news=[
+ storyNews,
+
+ {
+  title:"🔴 اژه‌ای: همکاری دستگاه‌ها و همراهی مردم باید به فرهنگ عمومی تبدیل شود!",
+  summary:"رئیس قوه قضاییه بر صداقت مسئولان، پرهیز از وعده‌های غیرعملی و تلاش جدی برای حل مشکلات مردم تأکید کرد.",
+  category:"politics",
+  source:"شفقنا، به نقل از مرکز رسانه قوه قضاییه",
+  date:"۹ دی ۱۴۰۵",
+  breaking:true
  },
-];
-  title:"🔴 اعتراض علیه حمله آمریکا به کوبا مقابل کاخ سفید",
-  summary:"🇺🇸 فعالان ضدجنگ در اعتراض به سیاست‌های دونالد ترامپ و حمله نظامی آمریکا به کوبا، خواستار تجمع مقابل کاخ سفید شدند. 📌 مخالفت با جنگ و حمایت از حق حاکمیت ملت‌ها.",
+
+ /* ده خبر مهم جهان */
+ {
+  title:"🔴 تنش آمریکا و کوبا؛ واشنگتن از ادامه گفت‌وگوها خبر داد",
+  summary:"پس از حمله نظامی آمریکا به کوبا، دونالد ترامپ از تماس‌های مستمر با مقام‌های کوبایی سخن گفت؛ هاوانا نیز بر حفظ حاکمیت ملی تأکید کرده است.",
   category:"world",
-  source:"واشنگتن اینفورمر",
+  source:"آسوشیتدپرس، بی‌بی‌سی",
+  date:"۳۰ دسامبر ۲۰۲۶",
   breaking:true
  },
  {
-  title:"🔴 رئیس‌جمهور کوبا: با تهدید تسلیم نمی‌شویم!",
-  summary:"میگل دیاز کانل، رئیس‌جمهور کوبا، تأکید کرد کوبا از حق دفاع از خود و حاکمیت ملی عقب‌نشینی نمی‌کند.",
-  category:"region",source:"رویترز و آسوشیتدپرس",breaking:true
+  title:"🔴 چین خواستار بازگشت آمریکا به مسیر مذاکره با کوبا شد",
+  summary:"چین با حمایت از استقلال و خودمختاری کوبا، نسبت به پیامدهای استفاده از زور و تشدید تنش‌ها هشدار داد.",
+  category:"world",
+  source:"رویترز",
+  date:"۳۰ دسامبر ۲۰۲۶",
+  breaking:true
  },
  {
-  title:"🔴 رئیس سازمان بازرسی: کالاهای اساسی تا پایان سال تأمین شده‌اند",
-  summary:"رئیس سازمان بازرسی اعلام کرد کالاهای اساسی تا پایان سال تأمین شده‌اند و مشکل خاصی در این زمینه وجود ندارد.",
-  category:"economy",source:"اظهارات رئیس سازمان بازرسی",breaking:true
+  title:"🔴 رهبر کره شمالی حمله آمریکا به کوبا را محکوم کرد",
+  summary:"کیم جونگ اون ضمن انتقاد از اقدام نظامی آمریکا، بر ادامه تقویت توان هسته‌ای کره شمالی تأکید کرد.",
+  category:"world",
+  source:"آسوشیتدپرس",
+  date:"۳۰ دسامبر ۲۰۲۶",
+  breaking:true
  },
  {
-  title:"🔴 ۸۸ نفر بدون حضور در محل کار از یک شرکت دولتی حقوق می‌گرفتند",
-  summary:"رئیس سازمان بازرسی همچنین از استخدام ۱۴۰۰ نفر بدون مجوز در یک شرکت دولتی طی چهار سال خبر داد.",
-  category:"economy",source:"اظهارات رئیس سازمان بازرسی",breaking:true
+  title:"🔴 اوکراین از توافق برای دریافت سامانه‌های رهگیری پدافندی خبر داد",
+  summary:"وزیر خارجه اوکراین اعلام کرد توافقی برای تأمین رهگیرهای جدید پدافند هوایی حاصل شده است.",
+  category:"world",
+  source:"رویترز",
+  date:"۳۰ دسامبر ۲۰۲۶",
+  breaking:true
+ },
+ {
+  title:"🔴 گزارش‌ها از حملات موشکی روسیه به کی‌یف و زاپوریژیا",
+  summary:"گزارش‌های منتشرشده از حملات تازه روسیه به شهرهای اوکراین حکایت دارند؛ مقام‌های اوکراینی از خسارات و تلفات در زاپوریژیا خبر داده‌اند.",
+  category:"world",
+  source:"خبرگزاری فرانسه",
+  date:"۳۰ دسامبر ۲۰۲۶",
+  breaking:true
+ },
+ {
+  title:"🔴 کره جنوبی: سرقت رمزارزها از سوی هکرهای کره شمالی به رکورد رسید",
+  summary:"نهاد اطلاعاتی کره جنوبی برآورد کرده است سرقت رمزارز از سوی هکرهای منتسب به کره شمالی در سال ۲۰۲۶ به حدود ۷ میلیارد دلار رسیده است.",
+  category:"world",
+  source:"خبرگزاری فرانسه، بی‌بی‌سی",
+  date:"۳۰ دسامبر ۲۰۲۶",
+  breaking:true
+ },
+ {
+  title:"🔴 مدیران شرکت‌های بزرگ هوش مصنوعی به کنگره آمریکا فراخوانده شدند",
+  summary:"گزارش‌ها از برنامه حضور مدیران شرکت‌های بزرگ هوش مصنوعی در کنگره آمریکا برای پاسخ‌گویی درباره مقررات و نظارت بر این فناوری حکایت دارد.",
+  category:"world",
+  source:"رویترز",
+  date:"۳۰ دسامبر ۲۰۲۶",
+  breaking:true
+ },
+ {
+  title:"🔴 اسپیس‌ایکس برای شبکه ماهواره‌ای اطراف ماه درخواست مجوز کرد",
+  summary:"شرکت اسپیس‌ایکس برای دریافت مجوز راه‌اندازی شبکه ماهواره‌ای موسوم به Lunarlink در اطراف ماه اقدام کرده است.",
+  category:"world",
+  source:"رویترز",
+  date:"۳۰ دسامبر ۲۰۲۶",
+  breaking:true
+ },
+ {
+  title:"🔴 گوگل از سرقت کد دو مدل هوش مصنوعی جمینای خبر داد",
+  summary:"گوگل اعلام کرده مهاجمان در یک رخنه امنیتی به کدهای دو مدل هوش مصنوعی جمینای دسترسی پیدا کرده‌اند.",
+  category:"world",
+  source:"رویترز، بی‌بی‌سی",
+  date:"۳۰ دسامبر ۲۰۲۶",
+  breaking:true
+ },
+ {
+  title:"🔴 پارلمان کره جنوبی مأموریت دریایی نزدیک تنگه هرمز را گسترش داد",
+  summary:"گزارش‌ها از تصویب گسترش مأموریت دریایی کره جنوبی در نزدیکی تنگه هرمز حکایت دارند؛ این تصمیم با واکنش ایران روبه‌رو شده است.",
+  category:"world",
+  source:"رویترز",
+  date:"۳۰ دسامبر ۲۰۲۶",
+  breaking:true
  }
 ];
 
-
 const categoryNames={
- politics:"سیاسی",economy:"اقتصاد",region:"منطقه",
- world:"جهان",analysis:"تحلیل"
+ politics:"سیاسی",
+ economy:"اقتصاد",
+ region:"منطقه",
+ world:"جهان",
+ analysis:"تحلیل"
 };
+
 let currentCategory="all";
 
 /* یکسان‌سازی فارسی */
 function normalizePersian(value){
- return String(value||"").replace(/ي/g,"ی").replace(/ك/g,"ک")
- .replace(/[ۀة]/g,"ه").replace(/[\u064B-\u065F\u0670]/g,"")
- .replace(/\u200c/g," ").replace(/\s+/g," ").toLowerCase().trim();
+ return String(value||"")
+ .replace(/ي/g,"ی")
+ .replace(/ك/g,"ک")
+ .replace(/[ۀة]/g,"ه")
+ .replace(/[\u064B-\u065F\u0670]/g,"")
+ .replace(/\u200c/g," ")
+ .replace(/\s+/g," ")
+ .toLowerCase().trim();
 }
 
 /* دسته‌بندی خبر */
 function detectCategory(item){
- if(item.category&&categoryNames[item.category])return item.category;
+ if(item.category&&categoryNames[item.category]){
+  return item.category;
+ }
+
  const t=normalizePersian((item.title||"")+" "+(item.summary||""));
+
  if(["تحلیل","یادداشت","دیدگاه","بررسی"].some(x=>t.includes(x)))return "analysis";
+
  if(["نفت","گاز","بورس","تورم","بانک","بودجه","مالیات","صادرات","واردات","ارز","دلار","معیشت","حقوق","اقتصاد","تولید","بازار","قیمت"].some(x=>t.includes(x)))return "economy";
- if(["آمریکا","ایالات متحده","روسیه","چین","اروپا","سازمان ملل","کاخ سفید","انگلیس","فرانسه","آلمان","ژاپن","جهان"].some(x=>t.includes(x)))return "world";
+
+ if(["آمریکا","ایالات متحده","روسیه","چین","اروپا","سازمان ملل","کاخ سفید","انگلیس","فرانسه","آلمان","ژاپن","جهان","کره شمالی","اسپیس‌ایکس","گوگل"].some(x=>t.includes(x)))return "world";
+
  if(["عراق","سوریه","لبنان","یمن","عربستان","فلسطین","غزه","کوبا","ونزوئلا","خلیج فارس","ترکیه","پاکستان","افغانستان","منطقه"].some(x=>t.includes(x)))return "region";
+
  return "politics";
 }
 
 /* امن‌سازی متن */
 function safeText(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
  }[c]));
 }
+
 function isBreaking(item){
- return item.breaking===true||String(item.title||"").trim().startsWith("🔴");
+ return item.breaking===true||
+ String(item.title||"").trim().startsWith("🔴");
 }
+
 function makeMeta(item){
  return "منبع: "+safeText(item.source||"اعلام نشده")+
  (item.date?" | تاریخ انتشار: "+safeText(item.date):"");
@@ -236,11 +324,21 @@ function renderNews(){
  const container=document.getElementById("newsContainer");
  const featured=document.getElementById("featuredNews");
  const search=normalizePersian(document.getElementById("searchBox").value);
+
  if(!container||!featured)return;
 
  const filtered=news.filter(item=>{
-  const text=normalizePersian((item.title||"")+" "+(item.summary||"")+" "+(item.source||""));
-  return (currentCategory==="all"||detectCategory(item)===currentCategory)&&text.includes(search);
+  const text=normalizePersian(
+   (item.title||"")+" "+
+   (item.summary||"")+" "+
+   (item.source||"")
+  );
+
+  return (
+   (currentCategory==="all"||
+   detectCategory(item)===currentCategory)&&
+   text.includes(search)
+  );
  });
 
  if(!filtered.length){
@@ -250,16 +348,20 @@ function renderNews(){
  }
 
  const first=filtered[0];
+
  featured.innerHTML=`
  <article class="featured">
   <span class="featured-label">خبر منتخب</span>
   ${isBreaking(first)?'<span class="tag red">خبر فوری</span>':""}
   <h2>${safeText(first.title)}</h2>
   <p>${safeText(first.summary)}</p>
-  <div class="featured-meta">${categoryNames[detectCategory(first)]} | ${makeMeta(first)}</div>
+  <div class="featured-meta">
+   ${categoryNames[detectCategory(first)]} | ${makeMeta(first)}
+  </div>
  </article>`;
 
  const rest=filtered.slice(1);
+
  container.innerHTML=rest.length?rest.map(item=>`
  <article class="news-card">
   <span class="tag">${categoryNames[detectCategory(item)]}</span>
@@ -267,24 +369,28 @@ function renderNews(){
   <h3>${safeText(item.title)}</h3>
   <p>${safeText(item.summary)}</p>
   <div class="meta">${makeMeta(item)}</div>
- </article>`).join(""):'<div class="empty">خبر دیگری در این بخش ثبت نشده است.</div>';
+ </article>`).join("")
+ :'<div class="empty">خبر دیگری در این بخش ثبت نشده است.</div>';
 }
 
-/* نوار خبر فوری؛ دو نسخه هم‌اندازه برای حرکت پیوسته */
+/* نوار خبر فوری */
 function renderBreakingNews(){
  const one=document.getElementById("tickerOne");
  const two=document.getElementById("tickerTwo");
  const track=document.getElementById("tickerTrack");
  const windowBox=document.getElementById("tickerWindow");
+
  if(!one||!two||!track||!windowBox)return;
 
  const items=news.filter(isBreaking);
+
  const message=items.length
   ?items.map(x=>x.title).join("　 ◆　 ")
   :"آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.";
 
  one.textContent="";
  two.textContent="";
+
  const span=document.createElement("span");
  span.textContent=message;
  one.appendChild(span);
@@ -295,17 +401,26 @@ function renderBreakingNews(){
 
  track.style.animation="none";
  void track.offsetWidth;
- track.style.animation="moveNews 35s linear infinite";
+ track.style.animation="moveNews 45s linear infinite";
 }
 
 /* دسته‌بندی */
 function showCategory(category,button){
- if(category!=="all"&&!categoryNames[category])category="all";
+ if(category!=="all"&&!categoryNames[category]){
+  category="all";
+ }
+
  currentCategory=category;
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+
+ document.querySelectorAll(".nav-btn").forEach(b=>{
+  b.classList.remove("active");
+ });
+
  if(button)button.classList.add("active");
+
  document.getElementById("sectionTitle").textContent=
   category==="all"?"آخرین اخبار":"اخبار "+categoryNames[category];
+
  renderNews();
 }
 
@@ -313,22 +428,38 @@ function showCategory(category,button){
 function updateClock(){
  const el=document.getElementById("clock");
  if(!el)return;
+
  try{
   const now=new Date();
+
   const date=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
-   timeZone:"Asia/Tehran",year:"numeric",month:"long",day:"numeric",weekday:"long"
+   timeZone:"Asia/Tehran",
+   year:"numeric",
+   month:"long",
+   day:"numeric",
+   weekday:"long"
   }).format(now);
+
   const time=new Intl.DateTimeFormat("fa-IR",{
-   timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
+   timeZone:"Asia/Tehran",
+   hour:"2-digit",
+   minute:"2-digit",
+   second:"2-digit",
+   hourCycle:"h23"
   }).format(now);
+
   el.textContent=date+" | ساعت تهران: "+time;
- }catch(e){el.textContent="خبرگزاری امپراطوری ایران";}
+ }catch(e){
+  el.textContent="خبرگزاری امپراطوری ایران";
+ }
 }
 
 /* استوری و کپی */
 function displayStory(){
- document.getElementById("storyText").textContent=shortStory;
+ const el=document.getElementById("storyText");
+ if(el)el.textContent=shortStory;
 }
+
 function fallbackCopy(value){
  const area=document.createElement("textarea");
  area.value=value;
@@ -336,17 +467,26 @@ function fallbackCopy(value){
  area.style.opacity="0";
  document.body.appendChild(area);
  area.select();
- try{document.execCommand("copy");alert("متن استوری کپی شد.");}
- catch(e){alert("کپی انجام نشد؛ متن را انتخاب و کپی کنید.");}
+
+ try{
+  document.execCommand("copy");
+  alert("متن استوری کپی شد.");
+ }catch(e){
+  alert("کپی انجام نشد؛ متن را انتخاب و کپی کنید.");
+ }
+
  area.remove();
 }
+
 function copyStory(){
  if(navigator.clipboard&&window.isSecureContext){
   navigator.clipboard.writeText(shortStory).then(
    ()=>alert("متن استوری کپی شد."),
    ()=>fallbackCopy(shortStory)
   );
- }else fallbackCopy(shortStory);
+ }else{
+  fallbackCopy(shortStory);
+ }
 }
 
 /* راه‌اندازی سایت */
@@ -357,11 +497,13 @@ function initSite(){
  displayStory();
  setInterval(updateClock,1000);
 }
+
 if(document.readyState==="loading"){
  document.addEventListener("DOMContentLoaded",initSite);
 }else{
  initSite();
 }
+
 window.addEventListener("resize",renderBreakingNews);
 </script>
 </body>
