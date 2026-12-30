@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -117,8 +118,6 @@ header{
  padding:0 23px;
  font-size:13px;
 }
-
-/* دو نسخه هم‌اندازه از متن؛ جابه‌جایی دقیقاً به اندازه یک نسخه */
 @keyframes tickerMove{
  0%{transform:translateX(-50%)}
  100%{transform:translateX(0)}
@@ -444,6 +443,7 @@ footer a{color:var(--gold2);text-decoration:underline}
 
 <script>
 "use strict";
+
 /* خبر شاخص و استوری اصلی */
 const storyNews = {
  title: "🔴 شریعتمداری: نقشه راه جنگ مشخص است!",
@@ -481,12 +481,12 @@ const news = [
  {
   title:"🔴 رئیس‌جمهور کوبا: با تهدید تسلیم نمی‌شویم!",
   summary:"میگل دیاز کانل، رئیس‌جمهور کوبا، تأکید کرد کوبا از حق دفاع از خود و حاکمیت ملی عقب‌نشینی نمی‌کند.",
-  category:"region",
+  category:"world",
   source:"رویترز و آسوشیتدپرس",
   breaking:true
  },
  {
-  title:"🔴 توقف صادرات گوجه‌فرنگی برای تنظیم بازار",
+  title:"🔴 رئیس سازمان بازرسی: کالاهای اساسی تا پایان سال تأمین شده‌اند",
   summary:"رئیس سازمان بازرسی اعلام کرد کالاهای اساسی تا پایان سال تأمین شده‌اند و مشکل خاصی در این زمینه وجود ندارد.",
   category:"economy",
   source:"اظهارات رئیس سازمان بازرسی",
@@ -576,7 +576,7 @@ function isBreaking(item){
  return item.breaking===true || String(item.title??"").trim().startsWith("🔴");
 }
 
-/* منبع و تاریخ؛ منبع نامشخص جعل نمی‌شود */
+/* منبع و تاریخ */
 function makeMeta(item){
  let result="منبع: "+safeText(item.source||"اعلام نشده");
  if(item.date) result+=" | تاریخ انتشار: "+safeText(item.date);
@@ -643,7 +643,7 @@ function renderNews(){
  }).join("");
 }
 
-/* نوار خبر فوری: سرعت بر اساس طول واقعی متن تنظیم می‌شود */
+/* نوار خبر فوری */
 function renderBreakingNews(){
  const one=document.getElementById("tickerOne");
  const two=document.getElementById("tickerTwo");
@@ -656,30 +656,26 @@ function renderBreakingNews(){
   ? breaking.map(item=>String(item.title??"")).join("　 ◆　 ")
   : "آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.";
 
- /* ابتدا یک نسخه از متن را می‌سازیم و عرض واقعی آن را می‌سنجیم */
  one.innerHTML=`<span>${safeText(baseText)}</span>`;
  let baseWidth=one.getBoundingClientRect().width;
- if(!baseWidth) baseWidth= Math.max(300,baseText.length*8);
+ if(!baseWidth) baseWidth=Math.max(300,baseText.length*8);
 
- /* برای جلوگیری از خالی‌شدن نوار در متن‌های کوتاه، محتوا تکرار می‌شود */
  const windowWidth=tickerWindow.getBoundingClientRect().width || 320;
  const repeatCount=Math.min(12,Math.max(1,Math.ceil(windowWidth/baseWidth)+1));
+
  one.innerHTML="";
  for(let i=0;i<repeatCount;i++){
   const span=document.createElement("span");
-  span.textContent=baseText;
-  if(i>0) span.textContent="　 ◆　 "+baseText;
+  span.textContent=i===0?baseText:"　 ◆　 "+baseText;
   one.appendChild(span);
  }
 
- /* گروه دوم دقیقاً کپی گروه اول است؛ بنابراین مرز حرکت بدون پرش خواهد بود */
  two.innerHTML=one.innerHTML;
 
  const distance=one.getBoundingClientRect().width;
  const duration=Math.max(12,distance/65);
  track.style.setProperty("--ticker-duration",duration+"s");
 
- /* بازنشانی انیمیشن پس از تغییر محتوا یا اندازه صفحه */
  track.style.animation="none";
  void track.offsetWidth;
  track.style.animation="";
@@ -716,6 +712,7 @@ function updateClock(){
 
  try{
   const now=new Date();
+
   const date=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
    timeZone:"Asia/Tehran",
    year:"numeric",
@@ -745,6 +742,7 @@ if(storyTextElement) storyTextElement.textContent=shortStory;
 /* کپی متن استوری */
 function copyStory(){
  const text=shortStory;
+
  if(navigator.clipboard && window.isSecureContext){
   navigator.clipboard.writeText(text).then(()=>{
    alert("متن استوری کپی شد.");
