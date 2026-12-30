@@ -9,67 +9,164 @@
 <meta name="robots" content="index, follow">
 <title>خبرگزاری امپراطوری ایران | پایگاه خبری و تحلیلی</title>
 <style>
-:root{--bg:#090909;--panel:#141414;--gold:#d8b15e;--light:#f0d99b;--red:#a90000;--border:#49391e}
+:root{
+ --bg:#090909;
+ --panel:#141414;
+ --gold:#d8b15e;
+ --light:#f0d99b;
+ --red:#a90000;
+ --border:#49391e;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:#eee;font-family:Tahoma,Arial,sans-serif;line-height:2}
+body{
+ margin:0;background:var(--bg);color:#eee;
+ font-family:Tahoma,Arial,sans-serif;line-height:2
+}
 a{color:inherit;text-decoration:none}
 button,input{font-family:inherit}
 .container{width:94%;max-width:1180px;margin:auto}
 .topline{height:5px;background:linear-gradient(90deg,#6e4b16,var(--light),#6e4b16)}
-header{text-align:center;padding:25px 10px 20px;background:linear-gradient(#17130c,#090909);border-bottom:1px solid #5b451e}
+header{
+ text-align:center;padding:25px 10px 20px;
+ background:linear-gradient(#17130c,#090909);
+ border-bottom:1px solid #5b451e
+}
 .header-mark{font-size:10px;letter-spacing:3px;color:#a88a50}
 .logo{font-size:clamp(23px,5vw,36px);font-weight:bold;color:var(--light);margin:8px 0}
 .subtitle{font-size:12px;color:#bbb}
 .header-line{width:100px;height:2px;background:var(--gold);margin:14px auto}
 .clock{font-size:11px;color:#aaa}
-.breaking{height:46px;display:flex;background:#8d0000;border-bottom:2px solid var(--gold);overflow:hidden}
-.breaking-label{flex-shrink:0;background:#590000;padding:0 13px;display:flex;align-items:center;font-weight:bold;font-size:12px;border-left:1px solid #bd7777;z-index:1}
-.ticker-window{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;direction:ltr}
-.ticker-track{display:flex;width:max-content;direction:ltr;animation:moveNews 60s linear infinite}
-.ticker-group{display:flex;flex:0 0 auto;align-items:center;white-space:nowrap;direction:rtl}
-.ticker-group span{padding:0 22px;font-size:12px;line-height:44px}
-@keyframes moveNews{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* نوار خبر فوری */
+.breaking{
+ height:46px;display:flex;background:#8d0000;
+ border-bottom:2px solid var(--gold);overflow:hidden;direction:rtl
+}
+.breaking-label{
+ flex-shrink:0;background:#590000;padding:0 13px;
+ display:flex;align-items:center;justify-content:center;
+ font-weight:bold;font-size:12px;
+ border-left:1px solid #bd7777;z-index:2;white-space:nowrap
+}
+.ticker-window{
+ flex:1;min-width:0;overflow:hidden;
+ display:flex;align-items:center;direction:ltr
+}
+.ticker-track{
+ display:flex;flex:0 0 auto;width:max-content;
+ direction:ltr;will-change:transform;
+ animation:moveNews 60s linear infinite
+}
+.ticker-group{
+ display:flex;flex:0 0 auto;align-items:center;
+ white-space:nowrap;direction:rtl
+}
+.ticker-group span{
+ display:block;flex:0 0 auto;padding:0 22px;
+ font-size:12px;line-height:44px;white-space:nowrap
+}
+@keyframes moveNews{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
 .ticker-window:hover .ticker-track{animation-play-state:paused}
+
 nav{background:#111;border-bottom:1px solid var(--border)}
-.nav-inner{width:94%;max-width:1180px;margin:auto;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:10px 0}
-.nav-btn{background:#1b1b1b;color:#ddd;border:1px solid #40331c;border-radius:5px;padding:7px 13px;cursor:pointer;font-size:12px}
+.nav-inner{
+ width:94%;max-width:1180px;margin:auto;
+ display:flex;gap:7px;justify-content:center;
+ flex-wrap:wrap;padding:10px 0
+}
+.nav-btn{
+ background:#1b1b1b;color:#ddd;border:1px solid #40331c;
+ border-radius:5px;padding:7px 13px;cursor:pointer;font-size:12px
+}
 .nav-btn.active,.nav-btn:hover{background:var(--gold);color:#111}
+
 .quick-access{background:#101010;border-bottom:1px solid var(--border);padding:9px 0}
-.quick-inner{width:94%;max-width:1180px;margin:auto;display:flex;gap:8px;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
-.quick-inner a{flex-shrink:0;background:#211a0d;color:#e8d39e;border:1px solid #57421f;border-radius:5px;padding:5px 11px;font-size:11px}
+.quick-inner{
+ width:94%;max-width:1180px;margin:auto;
+ display:flex;gap:8px;overflow-x:auto;white-space:nowrap;padding-bottom:4px
+}
+.quick-inner a{
+ flex-shrink:0;background:#211a0d;color:#e8d39e;
+ border:1px solid #57421f;border-radius:5px;padding:5px 11px;font-size:11px
+}
 .search-wrap{margin:22px 0 15px}
-.search{width:100%;background:#151515;color:#fff;border:1px solid #57421f;border-radius:6px;padding:12px;font-size:13px;outline:none}
+.search{
+ width:100%;background:#151515;color:#fff;border:1px solid #57421f;
+ border-radius:6px;padding:12px;font-size:13px;outline:none
+}
 .search:focus{border-color:var(--gold)}
-.section-heading{border-right:4px solid var(--gold);padding:2px 12px;margin:25px 0 15px}
+.section-heading{
+ border-right:4px solid var(--gold);
+ padding:2px 12px;margin:25px 0 15px
+}
 .section-heading h2{font-size:18px;color:var(--light);margin:0}
-.featured{background:linear-gradient(145deg,#211a0d,#111);border:1px solid #80612b;border-radius:8px;padding:20px;margin-bottom:20px}
-.featured-label{display:inline-block;color:var(--gold);border:1px solid #80612b;padding:1px 9px;font-size:11px}
-.featured h2{color:var(--light);font-size:clamp(19px,3vw,26px);line-height:1.9;margin:12px 0}
+.featured{
+ background:linear-gradient(145deg,#211a0d,#111);
+ border:1px solid #80612b;border-radius:8px;padding:20px;margin-bottom:20px
+}
+.featured-label{
+ display:inline-block;color:var(--gold);
+ border:1px solid #80612b;padding:1px 9px;font-size:11px
+}
+.featured h2{
+ color:var(--light);font-size:clamp(19px,3vw,26px);
+ line-height:1.9;margin:12px 0
+}
 .featured p,.news-card p{color:#ddd;font-size:13px;margin:5px 0;white-space:pre-line}
 .featured-meta,.meta{color:#aaa;font-size:11px;margin-top:12px}
 .news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.news-card{background:linear-gradient(145deg,#191919,#111);border:1px solid #332a1b;border-radius:7px;padding:15px}
+.news-card{
+ background:linear-gradient(145deg,#191919,#111);
+ border:1px solid #332a1b;border-radius:7px;padding:15px
+}
 .news-card h3{color:#e8d39e;font-size:15px;line-height:2;margin:8px 0}
 .meta{border-top:1px solid #30291d;padding-top:8px}
-.tag{display:inline-block;font-size:10px;padding:1px 8px;border:1px solid #725727;color:var(--gold);border-radius:3px;margin-left:4px}
+.tag{
+ display:inline-block;font-size:10px;padding:1px 8px;
+ border:1px solid #725727;color:var(--gold);
+ border-radius:3px;margin-left:4px
+}
 .tag.red{color:#ff9999;border-color:#8d2929}
-.empty{color:#aaa;text-align:center;padding:25px;background:#111;border:1px solid #302719;border-radius:7px;grid-column:1/-1}
-.story-box{margin-top:30px;background:linear-gradient(145deg,#211a0d,#111);border:1px solid #8a682e;border-radius:8px;padding:18px}
+.empty{
+ color:#aaa;text-align:center;padding:25px;background:#111;
+ border:1px solid #302719;border-radius:7px;grid-column:1/-1
+}
+.story-box{
+ margin-top:30px;background:linear-gradient(145deg,#211a0d,#111);
+ border:1px solid #8a682e;border-radius:8px;padding:18px
+}
 .story-title{color:var(--light);font-size:17px;margin:0 0 10px}
-.story-text{background:#0b0b0b;border:1px solid #3c301d;padding:14px;border-radius:5px;font-size:13px;white-space:pre-line;line-height:2.2}
-.copy-btn{background:var(--gold);color:#15110a;border:0;border-radius:5px;padding:8px 17px;margin-top:12px;font-weight:bold;cursor:pointer}
-.about{margin:30px 0 25px;padding:20px;background:#111;border:1px solid #302719;border-radius:7px}
+.story-text{
+ background:#0b0b0b;border:1px solid #3c301d;
+ padding:14px;border-radius:5px;font-size:13px;
+ white-space:pre-line;line-height:2.2
+}
+.copy-btn{
+ background:var(--gold);color:#15110a;border:0;
+ border-radius:5px;padding:8px 17px;margin-top:12px;
+ font-weight:bold;cursor:pointer
+}
+.about{
+ margin:30px 0 25px;padding:20px;background:#111;
+ border:1px solid #302719;border-radius:7px
+}
 .about h3{color:var(--gold);margin:0 0 8px}
 .about p{font-size:13px;color:#bbb;margin:0}
-footer{border-top:1px solid #725727;background:#0d0d0d;text-align:center;padding:22px 10px;color:var(--gold);font-size:13px}
+footer{
+ border-top:1px solid #725727;background:#0d0d0d;
+ text-align:center;padding:22px 10px;color:var(--gold);font-size:13px
+}
 footer a{color:var(--light);text-decoration:underline}
 .footer-small{font-size:11px;color:#888;margin-top:7px}
 @media(max-width:650px){
  .news-grid{grid-template-columns:1fr}
  .nav-inner{justify-content:flex-start}
  .breaking{height:44px}
- .ticker-group span{line-height:42px;padding:0 16px}
+ .ticker-group span{line-height:42px;padding:0 16px;font-size:11px}
  .logo{font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -159,11 +256,12 @@ footer a{color:var(--light);text-decoration:underline}
 
 /* خبر شاخص */
 const storyNews={
- title:"🔴 جلیلی: التیام ملی در گرو انتقامی متناسب با جنایات علیه ملت ایران است",
+ title:"🔴 جلیلی: التیام ملی در گرو پاسخ متناسب به جنایات علیه ملت ایران است",
  summary:"سعید جلیلی در مراسم بزرگداشت علامه مصباح یزدی بر ضرورت پاسخ متناسب به جنایات صورت‌گرفته علیه ملت ایران تأکید کرد.",
  category:"politics",
  source:"اظهارات سعید جلیلی در مراسم بزرگداشت علامه مصباح یزدی",
- breaking:true
+ date:"۹ دی ۱۴۰۵",
+ breaking:false
 };
 
 /* متن استوری */
@@ -174,101 +272,126 @@ const shortStory=`🔴 اژه‌ای: همکاری دستگاه‌ها و همر
 👑 خبرگزاری امپراطوری ایران
 @emperaturi_official`;
 
-/* فهرست خبرها؛ ادامه در قسمت دوم */
+/* ۱۲ خبر منتخب ایران برای نوار خبر فوری */
+const breakingIran=[
+ "🔴 اعتراض بازنشستگان مخابرات در تهران، کردستان و کرمانشاه؛ مطالبه پرداخت مطالبات و بیمه تکمیلی",
+ "🔴 تجمع بازنشستگان در اهواز در اعتراض به وضعیت معیشتی و مطالبات پرداخت‌نشده",
+ "🔴 یک سال پس از اعتراضات بازار تهران؛ بحران اقتصادی همچنان در کانون توجه قرار دارد",
+ "🔴 گزارش EFE: تورم سالانه ایران در نوامبر به ۹۱ درصد رسید",
+ "🔴 گزارش EFE: افزایش ۱۱۴ درصدی قیمت مواد غذایی، فشار بر خانوارها را تشدید کرده است",
+ "🔴 گزارش EFE: ارزش ریال در بازار آزاد طی یک سال حدود ۱۰۳ درصد کاهش یافته است",
+ "🔴 بودجه پیشنهادی سال آینده؛ سهم ۱۲.۹ درصدی بخش دفاعی از بودجه عمومی",
+ "🔴 رویترز: بودجه پیشنهادی ایران با اتکا به فروش روزانه ۶۰۰ هزار بشکه نفت تنظیم شده است",
+ "🔴 پیش‌بینی افزایش ۴۹ درصدی درآمدهای مالیاتی در بودجه سال آینده",
+ "🔴 گزارش ISW: استقراض ۹ هزار تریلیون ریالی از بانک مرکزی در منابع بودجه پیش‌بینی شده است",
+ "🔴 قالیباف از تداوم هم‌زمان کمبود برق، گاز طبیعی و بنزین در کشور خبر داد",
+ "🔴 شرکت ملی صنایع پتروشیمی: حدود ۷۰ درصد ظرفیت آسیب‌دیده تولید پتروشیمی بازسازی شده است"
+];
+
+/* فهرست خبرهای سایت */
 const news=[
  storyNews,
  {
-  title:"🔴 اژه‌ای: همکاری دستگاه‌ها و همراهی مردم باید به فرهنگ عمومی تبدیل شود!",
-  summary:"رئیس قوه قضاییه بر صداقت مسئولان، پرهیز از وعده‌های غیرعملی و تلاش جدی برای حل مشکلات مردم تأکید کرد.",
+  title:"🔴 اعتراض بازنشستگان مخابرات در چند استان",
+  summary:"گزارش‌ها از تجمع بازنشستگان مخابرات در تهران، کردستان و کرمانشاه در مطالبه پرداخت مطالبات، بیمه تکمیلی و اجرای مقررات استخدامی حکایت دارد.",
+  category:"economy",
+  source:"شورای ملی مقاومت ایران؛ گزارش منتشرشده درباره تجمع‌ها",
+  date:"۷ دی ۱۴۰۵",
+  breaking:true
+ },
+ {
+  title:"🔴 بازنشستگان اهواز خواستار رسیدگی به مطالبات معیشتی شدند",
+  summary:"گزارش‌های منتشرشده از تجمع بازنشستگان در اهواز در اعتراض به وضعیت حقوق و مطالبات پرداخت‌نشده حکایت دارد.",
+  category:"economy",
+  source:"شورای ملی مقاومت ایران",
+  date:"۷ دی ۱۴۰۵",
+  breaking:true
+ },
+ {
+  title:"🔴 گزارش EFE از تشدید بحران اقتصادی ایران در سالگرد اعتراضات بازار",
+  summary:"خبرگزاری EFE در گزارشی از کاهش ارزش ریال، افزایش تورم و دشوارتر شدن شرایط زندگی خانوارهای ایرانی در یک سال گذشته خبر داده است.",
+  category:"economy",
+  source:"خبرگزاری EFE",
+  date:"۷ دی ۱۴۰۵",
+  breaking:true
+ },
+ {
+  title:"🔴 تورم سالانه ایران در نوامبر به ۹۱ درصد رسید",
+  summary:"بر اساس داده‌های نقل‌شده از مرکز آمار ایران در گزارش EFE، تورم سالانه از ۵۲.۶ درصد در زمان آغاز اعتراضات بازار به حدود ۹۱ درصد رسیده است.",
+  category:"economy",
+  source:"مرکز آمار ایران؛ به نقل از خبرگزاری EFE",
+  date:"۷ دی ۱۴۰۵",
+  breaking:true
+ },
+ {
+  title:"🔴 افزایش ۱۱۴ درصدی قیمت مواد غذایی در گزارش اقتصادی EFE",
+  summary:"گزارش خبرگزاری EFE با استناد به آمار رسمی ایران از افزایش شدید قیمت مواد غذایی و کاهش قدرت خرید خانوارها حکایت دارد.",
+  category:"economy",
+  source:"خبرگزاری EFE؛ داده‌های مرکز آمار ایران",
+  date:"۷ دی ۱۴۰۵",
+  breaking:true
+ },
+ {
+  title:"🔴 کاهش حدود ۱۰۳ درصدی ارزش ریال در بازار آزاد طی یک سال",
+  summary:"خبرگزاری EFE گزارش داده است که نرخ دلار در بازار آزاد از حدود یک میلیون و ۴۲۰ هزار ریال به حدود دو میلیون و ۸۹۰ هزار ریال رسیده است.",
+  category:"economy",
+  source:"خبرگزاری EFE؛ نقل از فعالان بازار ارز",
+  date:"۷ دی ۱۴۰۵",
+  breaking:true
+ },
+ {
+  title:"🔴 سهم ۱۲.۹ درصدی بخش دفاعی در بودجه پیشنهادی ایران",
+  summary:"بر اساس گزارش رویترز، دولت در لایحه بودجه سال آینده ۱۲.۹ درصد از بودجه عمومی را به بخش دفاعی اختصاص داده است.",
   category:"politics",
-  source:"شفقنا، به نقل از مرکز رسانه قوه قضاییه",
-  date:"۹ دی ۱۴۰۵",
-  breaking:true
- },
-
- /* ده خبر مهم جهان */
- {
-  title:"🔴 روسیه و اوکراین در آستانه تکمیل مبادله بزرگ اسرا",
-  summary:"روسیه و اوکراین روند مبادله ۱۴۰۰ اسیر جنگی را در دو مرحله آغاز کرده‌اند؛ این مبادله از نتایج محدود تلاش‌های دیپلماتیک برای کاهش تنش‌هاست.",
-  category:"world",
-  source:"رویترز، آسوشیتدپرس",
-  date:"۳۰ دسامبر ۲۰۲۶",
-  breaking:true
- },
- {
-  title:"🔴 چین خواستار بازگشت آمریکا به مسیر مذاکره با کوبا شد",
-  summary:"پکن با تأکید بر استقلال و خودمختاری کوبا، نسبت به پیامدهای استفاده از زور و تشدید تنش‌ها هشدار داد.",
-  category:"world",
   source:"رویترز",
-  date:"۳۰ دسامبر ۲۰۲۶",
+  date:"۶ دی ۱۴۰۵",
   breaking:true
  },
  {
-  title:"🔴 رهبر کره شمالی حمله آمریکا به کوبا را محکوم کرد",
-  summary:"کیم جونگ اون اقدام نظامی آمریکا علیه کوبا را محکوم کرد و گسترش توان هسته‌ای کشورش را عاملی برای حفاظت از امنیت ملی دانست.",
-  category:"world",
-  source:"آسوشیتدپرس",
-  date:"۳۰ دسامبر ۲۰۲۶",
-  breaking:true
- },
- {
-  title:"🔴 اوکراین از توافق برای دریافت رهگیرهای جدید پدافندی خبر داد",
-  summary:"وزیر خارجه اوکراین اعلام کرد توافقی برای تأمین رهگیرهای جدید سامانه‌های پدافند هوایی حاصل شده است.",
-  category:"world",
+  title:"🔴 بودجه پیشنهادی ایران بر مبنای فروش روزانه ۶۰۰ هزار بشکه نفت",
+  summary:"رویترز گزارش داده است که با وجود محدودیت‌های صادرات نفت، در برآورد درآمدی بودجه پیشنهادی فروش روزانه ۶۰۰ هزار بشکه نفت در نظر گرفته شده است.",
+  category:"economy",
   source:"رویترز",
-  date:"۳۰ دسامبر ۲۰۲۶",
+  date:"۶ دی ۱۴۰۵",
   breaking:true
  },
  {
-  title:"🔴 حملات موشکی روسیه به کی‌یف هم‌زمان با تلاش برای آتش‌بس",
-  summary:"گزارش‌ها از حملات موشکی و پهپادی روسیه به زیرساخت‌های اوکراین و اختلال در برق و خدمات شهری حکایت دارد.",
-  category:"world",
-  source:"آسوشیتدپرس، خبرگزاری فرانسه",
-  date:"۳۰ دسامبر ۲۰۲۶",
+  title:"🔴 پیش‌بینی افزایش ۴۹ درصدی درآمدهای مالیاتی در بودجه سال آینده",
+  summary:"بر اساس گزارش مؤسسه مطالعات جنگ، دولت ایران در لایحه بودجه سال آینده افزایش ۴۹ درصدی درآمدهای مالیاتی را پیش‌بینی کرده است.",
+  category:"economy",
+  source:"مؤسسه مطالعات جنگ (ISW)",
+  date:"۸ دی ۱۴۰۵",
   breaking:true
  },
  {
-  title:"🔴 سئول: سرقت رمزارزها از سوی هکرهای کره شمالی به رکورد رسید",
-  summary:"برآورد نهاد اطلاعاتی کره جنوبی نشان می‌دهد سرقت رمزارز منتسب به هکرهای کره شمالی در سال ۲۰۲۶ به سطح بی‌سابقه‌ای رسیده است.",
-  category:"world",
-  source:"خبرگزاری فرانسه",
-  date:"۳۰ دسامبر ۲۰۲۶",
+  title:"🔴 پیش‌بینی استقراض ۹ هزار تریلیون ریالی از بانک مرکزی",
+  summary:"گزارش تحلیلی ISW از پیش‌بینی استقراض گسترده از بانک مرکزی در منابع بودجه و احتمال افزایش فشارهای تورمی خبر می‌دهد.",
+  category:"economy",
+  source:"مؤسسه مطالعات جنگ (ISW)",
+  date:"۸ دی ۱۴۰۵",
   breaking:true
  },
  {
-  title:"🔴 مدیران شرکت‌های بزرگ هوش مصنوعی به کنگره آمریکا فراخوانده شدند",
-  summary:"گزارش رویترز از برنامه حضور مدیران شرکت‌های بزرگ فناوری و هوش مصنوعی در کنگره آمریکا برای پاسخ‌گویی درباره مقررات این حوزه حکایت دارد.",
-  category:"world",
-  source:"رویترز",
-  date:"۳۰ دسامبر ۲۰۲۶",
+  title:"🔴 قالیباف از کمبود هم‌زمان برق، گاز و بنزین خبر داد",
+  summary:"رئیس مجلس ایران وجود کمبودهای هم‌زمان در برق، گاز طبیعی و بنزین را مطرح کرد و آن را به مشکلات برنامه‌ریزی نسبت داد.",
+  category:"economy",
+  source:"مؤسسه مطالعات جنگ؛ به نقل از اظهارات محمدباقر قالیباف",
+  date:"۸ دی ۱۴۰۵",
   breaking:true
  },
  {
-  title:"🔴 اسپیس‌ایکس برای شبکه ماهواره‌ای اطراف ماه درخواست مجوز کرد",
-  summary:"شرکت اسپیس‌ایکس برای دریافت مجوز راه‌اندازی شبکه ماهواره‌ای موسوم به Lunarlink در اطراف ماه اقدام کرده است.",
-  category:"world",
-  source:"رویترز",
-  date:"۳۰ دسامبر ۲۰۲۶",
-  breaking:true
- },
- {
-  title:"🔴 گوگل از سرقت کد دو مدل هوش مصنوعی جمینای خبر داد",
-  summary:"گوگل اعلام کرده مهاجمان در یک رخنه امنیتی به کدهای دو مدل هوش مصنوعی جمینای دسترسی پیدا کرده‌اند.",
-  category:"world",
-  source:"رویترز",
-  date:"۳۰ دسامبر ۲۰۲۶",
-  breaking:true
- },
- {
-  title:"🔴 پارلمان کره جنوبی مأموریت دریایی نزدیک تنگه هرمز را گسترش داد",
-  summary:"پارلمان کره جنوبی با گسترش مأموریت دریایی این کشور در آب‌های نزدیک تنگه هرمز موافقت کرده است؛ این تصمیم با واکنش ایران روبه‌رو شده است.",
-  category:"world",
-  source:"رویترز",
-  date:"۳۰ دسامبر ۲۰۲۶",
+  title:"🔴 بازسازی حدود ۷۰ درصد ظرفیت آسیب‌دیده پتروشیمی",
+  summary:"مدیرعامل شرکت ملی صنایع پتروشیمی اعلام کرده است که حدود ۷۰ درصد از ظرفیت تولید آسیب‌دیده در جریان جنگ بازسازی شده است.",
+  category:"economy",
+  source:"مؤسسه مطالعات جنگ؛ به نقل از مدیرعامل شرکت ملی صنایع پتروشیمی",
+  date:"۸ دی ۱۴۰۵",
   breaking:true
  }
 ];
 
+/* ادامه کد در مرحله دوم */
+
+/* نام دسته‌بندی‌ها */
 const categoryNames={
  politics:"سیاسی",
  economy:"اقتصاد",
@@ -279,7 +402,7 @@ const categoryNames={
 
 let currentCategory="all";
 
-/* یکسان‌سازی فارسی */
+/* یکسان‌سازی حروف فارسی برای جست‌وجو */
 function normalizePersian(value){
  return String(value||"")
  .replace(/ي/g,"ی")
@@ -291,7 +414,7 @@ function normalizePersian(value){
  .toLowerCase().trim();
 }
 
-/* دسته‌بندی خبر */
+/* تشخیص دسته خبر */
 function detectCategory(item){
  if(item.category&&categoryNames[item.category]){
   return item.category;
@@ -301,16 +424,16 @@ function detectCategory(item){
 
  if(["تحلیل","یادداشت","دیدگاه","بررسی"].some(x=>t.includes(x)))return "analysis";
 
- if(["نفت","گاز","بورس","تورم","بانک","بودجه","مالیات","صادرات","واردات","ارز","دلار","معیشت","حقوق","اقتصاد","تولید","بازار","قیمت"].some(x=>t.includes(x)))return "economy";
+ if(["نفت","گاز","بورس","تورم","بانک","بودجه","مالیات","صادرات","واردات","ارز","دلار","معیشت","حقوق","اقتصاد","تولید","بازار","قیمت","پتروشیمی","بازنشستگان"].some(x=>t.includes(x)))return "economy";
 
- if(["آمریکا","ایالات متحده","روسیه","چین","اروپا","سازمان ملل","کاخ سفید","انگلیس","فرانسه","آلمان","ژاپن","جهان","کره شمالی","اسپیس‌ایکس","گوگل","اوکراین"].some(x=>t.includes(x)))return "world";
+ if(["آمریکا","روسیه","چین","اروپا","سازمان ملل","کاخ سفید","انگلیس","فرانسه","آلمان","ژاپن","جهان","کره شمالی","اسپیس‌ایکس","گوگل","اوکراین"].some(x=>t.includes(x)))return "world";
 
  if(["عراق","سوریه","لبنان","یمن","عربستان","فلسطین","غزه","کوبا","ونزوئلا","خلیج فارس","ترکیه","پاکستان","افغانستان","منطقه"].some(x=>t.includes(x)))return "region";
 
  return "politics";
 }
 
-/* امن‌سازی متن */
+/* جلوگیری از اجرای کد ناخواسته در متن خبر */
 function safeText(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;",
@@ -321,21 +444,25 @@ function safeText(value){
  }[c]));
 }
 
+/* تشخیص خبر فوری */
 function isBreaking(item){
  return item.breaking===true||
  String(item.title||"").trim().startsWith("🔴");
 }
 
+/* اطلاعات منبع و تاریخ */
 function makeMeta(item){
  return "منبع: "+safeText(item.source||"اعلام نشده")+
  (item.date?" | تاریخ انتشار: "+safeText(item.date):"");
 }
 
-/* نمایش خبرها */
+/* نمایش خبرهای سایت */
 function renderNews(){
  const container=document.getElementById("newsContainer");
  const featured=document.getElementById("featuredNews");
- const search=normalizePersian(document.getElementById("searchBox").value);
+ const search=normalizePersian(
+  document.getElementById("searchBox")?.value||""
+ );
 
  if(!container||!featured)return;
 
@@ -355,7 +482,8 @@ function renderNews(){
 
  if(!filtered.length){
   featured.innerHTML="";
-  container.innerHTML='<div class="empty">خبری برای نمایش وجود ندارد.</div>';
+  container.innerHTML=
+   '<div class="empty">خبری برای نمایش وجود ندارد.</div>';
   return;
  }
 
@@ -385,38 +513,42 @@ function renderNews(){
  :'<div class="empty">خبر دیگری در این بخش ثبت نشده است.</div>';
 }
 
-/* نوار خبر فوری؛ حرکت پیوسته چپ به راست */
+/* موتور جدید نوار خبر فوری */
 function renderBreakingNews(){
  const one=document.getElementById("tickerOne");
  const two=document.getElementById("tickerTwo");
  const track=document.getElementById("tickerTrack");
- const windowBox=document.getElementById("tickerWindow");
 
- if(!one||!two||!track||!windowBox)return;
+ if(!one||!two||!track)return;
 
- const items=news.filter(isBreaking);
+ /* دقیقاً ۱۲ خبر منتخب ایران */
+ const message=breakingIran.slice(0,12).join("　 ◆　 ");
 
- const message=items.length
-  ?items.map(x=>x.title).join("　 ◆　 ")
-  :"آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.";
-
- one.textContent="";
- two.textContent="";
+ one.replaceChildren();
+ two.replaceChildren();
 
  const span=document.createElement("span");
  span.textContent=message;
  one.appendChild(span);
 
- one.style.minWidth=windowBox.clientWidth+"px";
- two.innerHTML=one.innerHTML;
- two.style.minWidth=one.style.minWidth;
+ /* نسخه تکراری برای حرکت پیوسته */
+ const duplicate=one.firstChild.cloneNode(true);
+ two.appendChild(duplicate);
 
+ /* تنظیم سرعت بر اساس طول واقعی خبرها */
  track.style.animation="none";
  void track.offsetWidth;
- track.style.animation="moveNews 60s linear infinite";
+
+ const duration=Math.max(
+  45,
+  Math.ceil(one.scrollWidth/65)
+ );
+
+ track.style.animation=
+  `moveNews ${duration}s linear infinite`;
 }
 
-/* دسته‌بندی */
+/* دسته‌بندی اخبار */
 function showCategory(category,button){
  if(category!=="all"&&!categoryNames[category]){
   category="all";
@@ -430,13 +562,18 @@ function showCategory(category,button){
 
  if(button)button.classList.add("active");
 
- document.getElementById("sectionTitle").textContent=
-  category==="all"?"آخرین اخبار":"اخبار "+categoryNames[category];
+ const title=document.getElementById("sectionTitle");
+
+ if(title){
+  title.textContent=category==="all"
+   ?"آخرین اخبار"
+   :"اخبار "+categoryNames[category];
+ }
 
  renderNews();
 }
 
-/* ساعت تهران */
+/* ساعت دقیق تهران */
 function updateClock(){
  const el=document.getElementById("clock");
  if(!el)return;
@@ -466,12 +603,13 @@ function updateClock(){
  }
 }
 
-/* استوری و کپی */
+/* نمایش استوری */
 function displayStory(){
  const el=document.getElementById("storyText");
  if(el)el.textContent=shortStory;
 }
 
+/* روش جایگزین کپی متن */
 function fallbackCopy(value){
  const area=document.createElement("textarea");
  area.value=value;
@@ -490,6 +628,7 @@ function fallbackCopy(value){
  area.remove();
 }
 
+/* کپی استوری */
 function copyStory(){
  if(navigator.clipboard&&window.isSecureContext){
   navigator.clipboard.writeText(shortStory).then(
@@ -507,16 +646,24 @@ function initSite(){
  renderBreakingNews();
  updateClock();
  displayStory();
+
  setInterval(updateClock,1000);
 }
 
+/* اجرای مطمئن */
 if(document.readyState==="loading"){
  document.addEventListener("DOMContentLoaded",initSite);
 }else{
  initSite();
 }
 
-window.addEventListener("resize",renderBreakingNews);
+/* تنظیم مجدد نوار در تغییر اندازه صفحه */
+let resizeTimer;
+
+window.addEventListener("resize",()=>{
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(renderBreakingNews,200);
+});
 </script>
 </body>
 </html>
