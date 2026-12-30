@@ -65,292 +65,35 @@ header{
 }
 
 /* نوار خبر فوری */
-.breaking{
- height:48px;
- display:flex;
- align-items:stretch;
- background:#8d0000;
- color:white;
- border-bottom:2px solid var(--gold);
- overflow:hidden;
-}
-.breaking-label{
- background:#590000;
- padding:0 15px;
- display:flex;
- align-items:center;
- justify-content:center;
- font-weight:bold;
- white-space:nowrap;
- z-index:2;
- flex-shrink:0;
-}
-.ticker-window{
- flex:1;
- overflow:hidden;
- min-width:0;
- display:flex;
- align-items:center;
-}
-.ticker-track{
- display:flex;
- flex:0 0 auto;
- width:max-content;
- direction:ltr;
- animation:tickerMove 30s linear infinite;
- will-change:transform;
-}
-.ticker-group{
- display:flex;
- flex:0 0 auto;
- align-items:center;
- white-space:nowrap;
- direction:rtl;
-}
-.ticker-group span{
- display:block;
- white-space:nowrap;
- padding:0 35px;
- font-size:13px;
-}
-@keyframes tickerMove{
- 0%{transform:translateX(-50%)}
- 100%{transform:translateX(0)}
-}
-.ticker-window:hover .ticker-track,
-.ticker-window:active .ticker-track{
- animation-play-state:paused;
+function renderBreakingNews(){
+ const one = document.getElementById("tickerOne");
+ const two = document.getElementById("tickerTwo");
+ const track = document.getElementById("tickerTrack");
+
+ if(!one || !two || !track) return;
+
+ const breaking = news.filter(isBreaking);
+
+ const baseText = breaking.length
+  ? breaking.map(item => String(item.title ?? "")).join("　 ◆　 ")
+  : "آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.";
+
+ /* متن کافی برای حرکت پیوسته */
+ const tickerText =
+  baseText + "　 ◆　 " +
+  baseText + "　 ◆　 " +
+  baseText;
+
+ one.textContent = tickerText;
+ two.textContent = tickerText;
+
+ /* راه‌اندازی دوباره انیمیشن */
+ track.style.animation = "none";
+ void track.offsetWidth;
+ track.style.animation = "tickerMove 28s linear infinite";
 }
 
-/* منو */
-nav{
- background:#111;
- position:sticky;
- top:0;
- z-index:10;
- border-bottom:1px solid #29231a;
-}
-.nav-inner{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:8px;
- flex-wrap:wrap;
- padding:12px 5px;
-}
-.nav-btn{
- background:#171717;
- color:#d9bd7a;
- border:1px solid #57421f;
- border-radius:5px;
- padding:7px 15px;
- cursor:pointer;
- font-size:13px;
- transition:.2s;
-}
-.nav-btn:hover,.nav-btn.active{
- background:var(--gold);
- color:#100d08;
- border-color:var(--gold);
-}
 
-/* عنوان بخش */
-.section-heading{
- display:flex;
- align-items:center;
- gap:12px;
- margin:30px 0 17px;
-}
-.section-heading h2{
- font-size:19px;
- color:var(--gold2);
- margin:0;
- white-space:nowrap;
-}
-.section-heading:after{
- content:"";
- height:1px;
- flex:1;
- background:linear-gradient(to left,var(--border),transparent);
-}
-
-/* جست‌وجو */
-.search-wrap{margin:22px 0 12px}
-.search{
- width:100%;
- padding:13px 16px;
- background:#111;
- color:#fff;
- border:1px solid var(--border);
- border-radius:6px;
- font-size:14px;
- outline:none;
-}
-.search:focus{border-color:var(--gold)}
-
-/* خبر شاخص */
-.featured{
- background:linear-gradient(120deg,#211a0d,#111 65%);
- border:1px solid #80612b;
- border-radius:9px;
- padding:23px;
- margin-top:22px;
- position:relative;
- overflow:hidden;
- box-shadow:0 10px 35px #0008;
-}
-.featured:before{
- content:"";
- position:absolute;
- right:0;
- top:0;
- width:4px;
- height:100%;
- background:var(--gold);
-}
-.featured-label{
- color:var(--gold);
- font-size:12px;
- border:1px solid #80612b;
- display:inline-block;
- padding:2px 10px;
-}
-.featured h2{
- color:var(--gold2);
- font-size:clamp(19px,3vw,27px);
- line-height:1.9;
- margin:12px 0;
-}
-.featured p{
- color:#ddd;
- font-size:14px;
- margin:0;
- white-space:pre-line;
-}
-.featured-meta{color:#aaa;font-size:11px;margin-top:15px}
-
-/* کارت خبرها */
-.news-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
-}
-.news-card{
- background:linear-gradient(145deg,#191919,#111);
- border:1px solid #332a1b;
- border-radius:7px;
- padding:17px;
- transition:.2s;
-}
-.news-card:hover{
- border-color:#9c7836;
- transform:translateY(-2px);
-}
-.tag{
- display:inline-block;
- font-size:10px;
- padding:1px 9px;
- border:1px solid #725727;
- color:var(--gold);
- border-radius:3px;
- margin-left:5px;
-}
-.tag.red{color:#ff9999;border-color:#8d2929}
-.news-card h3{
- color:#e8d39e;
- font-size:16px;
- line-height:2;
- margin:9px 0;
-}
-.news-card p{
- color:#d0d0d0;
- font-size:13px;
- white-space:pre-line;
- margin:5px 0;
-}
-.meta{
- color:#999;
- font-size:11px;
- border-top:1px solid #30291d;
- margin-top:13px;
- padding-top:9px;
-}
-.empty{
- color:#aaa;
- text-align:center;
- padding:30px;
- background:#111;
- border:1px solid #302719;
- border-radius:7px;
- grid-column:1/-1;
-}
-
-/* استوری */
-.story-box{
- margin-top:35px;
- background:linear-gradient(145deg,#211a0d,#111);
- border:1px solid #8a682e;
- border-radius:8px;
- padding:20px;
-}
-.story-title{color:var(--gold2);font-size:18px;margin:0 0 12px}
-.story-text{
- background:#0b0b0b;
- border:1px solid #3c301d;
- padding:15px;
- border-radius:5px;
- color:#eee;
- font-size:13px;
- white-space:pre-line;
- line-height:2.2;
-}
-.copy-btn{
- background:var(--gold);
- color:#15110a;
- border:0;
- border-radius:5px;
- padding:9px 18px;
- margin-top:12px;
- font-weight:bold;
- cursor:pointer;
-}
-.copy-btn:hover{background:var(--gold2)}
-
-/* درباره */
-.about{
- margin:35px 0 25px;
- padding:22px;
- background:#111;
- border:1px solid #302719;
- border-radius:7px;
-}
-.about h3{color:var(--gold);margin:0 0 8px}
-.about p{font-size:13px;color:#bbb;margin:0}
-
-/* پاورقی */
-footer{
- border-top:1px solid #725727;
- background:#0d0d0d;
- text-align:center;
- padding:25px 10px;
- color:var(--gold);
- font-size:13px;
-}
-footer a{color:var(--gold2);text-decoration:underline}
-.footer-small{font-size:11px;color:#888;margin-top:8px}
-
-@media(max-width:650px){
- .container{width:93%}
- header{padding:25px 10px 20px}
- .subtitle{font-size:11px}
- .nav-inner{gap:6px}
- .nav-btn{padding:6px 10px;font-size:11px}
- .news-grid{grid-template-columns:1fr}
- .featured{padding:18px}
- .featured h2{font-size:20px}
- .breaking{height:44px}
- .ticker-group span{font-size:12px;padding:0 23px}
-}
 </style>
 </head>
 
