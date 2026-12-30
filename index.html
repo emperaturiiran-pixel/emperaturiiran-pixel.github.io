@@ -64,17 +64,22 @@ header{
  margin:18px auto 0;
 }
 
-/* نوار خبر فوری */
+/* نوار خبر فوری؛ موتور حرکتی جدید */
 .breaking{
  height:48px;
  display:flex;
  align-items:stretch;
  background:#8d0000;
- color:white;
+ color:#fff;
  border-bottom:2px solid var(--gold);
  overflow:hidden;
+ position:relative;
+ isolation:isolate;
 }
 .breaking-label{
+ position:relative;
+ z-index:2;
+ flex-shrink:0;
  background:#590000;
  padding:0 15px;
  display:flex;
@@ -82,44 +87,52 @@ header{
  justify-content:center;
  font-weight:bold;
  white-space:nowrap;
- z-index:2;
- flex-shrink:0;
+ border-left:1px solid #bd7777;
 }
 .ticker-window{
  flex:1;
- overflow:hidden;
  min-width:0;
+ overflow:hidden;
  display:flex;
  align-items:center;
+ direction:ltr;
 }
 .ticker-track{
  display:flex;
  flex:0 0 auto;
  width:max-content;
  direction:ltr;
- animation:tickerMove 30s linear infinite;
+ animation:newsTicker 35s linear infinite;
  will-change:transform;
 }
 .ticker-group{
  display:flex;
  flex:0 0 auto;
  align-items:center;
- white-space:nowrap;
+ justify-content:flex-start;
  direction:rtl;
+ min-width:100%;
+ width:max-content;
+ white-space:nowrap;
 }
 .ticker-group span{
  display:block;
+ flex:0 0 auto;
  white-space:nowrap;
- padding:0 35px;
+ padding:0 25px;
  font-size:13px;
+ line-height:48px;
 }
-@keyframes tickerMove{
- 0%{transform:translateX(-50%)}
- 100%{transform:translateX(0)}
+@keyframes newsTicker{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
 }
 .ticker-window:hover .ticker-track,
 .ticker-window:active .ticker-track{
  animation-play-state:paused;
+}
+@media(prefers-reduced-motion:reduce){
+ .ticker-track{animation:none}
 }
 
 /* منو */
@@ -152,6 +165,49 @@ nav{
  background:var(--gold);
  color:#100d08;
  border-color:var(--gold);
+}
+
+/* دسترسی سریع بازدیدکنندگان */
+.quick-access{
+ background:#101010;
+ border-bottom:1px solid #49391e;
+ padding:10px 0;
+ position:relative;
+ z-index:5;
+}
+.quick-inner{
+ width:min(1180px,94%);
+ margin:auto;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ overflow-x:auto;
+ white-space:nowrap;
+ scrollbar-width:thin;
+ scrollbar-color:#80612b #111;
+ padding:2px 0 7px;
+}
+.quick-inner a{
+ flex:0 0 auto;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(145deg,#211a0d,#151515);
+ color:#e8d39e;
+ border:1px solid #57421f;
+ border-radius:6px;
+ padding:7px 13px;
+ font-size:12px;
+ transition:.2s;
+}
+.quick-inner a:hover{
+ background:var(--gold);
+ color:#100d08;
+ border-color:var(--gold);
+}
+.quick-inner a:focus-visible{
+ outline:2px solid var(--gold2);
+ outline-offset:3px;
 }
 
 /* عنوان بخش */
@@ -349,7 +405,9 @@ footer a{color:var(--gold2);text-decoration:underline}
  .featured{padding:18px}
  .featured h2{font-size:20px}
  .breaking{height:44px}
- .ticker-group span{font-size:12px;padding:0 23px}
+ .ticker-group span{font-size:12px;line-height:44px;padding:0 18px}
+ .quick-inner{width:93%}
+ .quick-inner a{font-size:11px;padding:6px 11px}
 }
 </style>
 </head>
@@ -388,6 +446,19 @@ footer a{color:var(--gold2);text-decoration:underline}
  </div>
 </nav>
 
+<!-- میان‌برهای دسترسی بازدیدکنندگان -->
+<div class="quick-access">
+ <div class="quick-inner">
+  <a href="#latest">📰 آخرین اخبار</a>
+  <a href="#featuredNews">🔴 خبر شاخص</a>
+  <a href="#searchBox">🔍 جست‌وجو</a>
+  <a href="#newsContainer">🌍 تازه‌ترین خبرها</a>
+  <a href="#storySection">📲 استوری</a>
+  <a href="#aboutSection">👑 درباره ما</a>
+  <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener noreferrer">📸 اینستاگرام</a>
+ </div>
+</div>
+
 <main class="container">
 
  <div class="search-wrap">
@@ -396,7 +467,7 @@ footer a{color:var(--gold2);text-decoration:underline}
    oninput="renderNews()">
  </div>
 
- <div class="section-heading">
+ <div class="section-heading" id="latest">
   <h2 id="sectionTitle">آخرین اخبار</h2>
  </div>
 
@@ -408,13 +479,13 @@ footer a{color:var(--gold2);text-decoration:underline}
 
  <div class="news-grid" id="newsContainer"></div>
 
- <section class="story-box">
+ <section class="story-box" id="storySection">
   <h3 class="story-title">▰ استوری کوتاه خبرگزاری</h3>
   <div class="story-text" id="storyText"></div>
   <button class="copy-btn" onclick="copyStory()">کپی متن استوری</button>
  </section>
 
- <section class="about">
+ <section class="about" id="aboutSection">
   <h3>درباره خبرگزاری امپراطوری ایران</h3>
   <p>
    رسانه خبری و تحلیلی برای پوشش تحولات ایران، منطقه و جهان؛
@@ -666,47 +737,39 @@ function renderNews(){
  }).join("");
 }
 
-/* نوار خبر فوری */
+/* موتور جدید نوار خبر فوری */
 function renderBreakingNews(){
  const one = document.getElementById("tickerOne");
  const two = document.getElementById("tickerTwo");
  const track = document.getElementById("tickerTrack");
- const tickerWindow = document.getElementById("tickerWindow");
 
- if(!one || !two || !track || !tickerWindow) return;
+ if(!one || !two || !track) return;
 
- const breaking = news.filter(isBreaking);
+ const breakingItems = Array.isArray(news)
+  ? news.filter(item => item && isBreaking(item))
+  : [];
 
- const baseText = breaking.length
-  ? breaking.map(item => String(item.title ?? "")).join("　 ◆　 ")
-  : "آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.";
+ const messages = breakingItems.length
+  ? breakingItems.map(item => String(item.title || "").trim())
+  : ["آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید."];
 
- one.innerHTML = `<span>${safeText(baseText)}</span>`;
+ const content = messages.join("　 ◆　 ");
 
- let baseWidth = one.getBoundingClientRect().width;
- if(!baseWidth) baseWidth = Math.max(300,baseText.length * 8);
+ one.replaceChildren();
+ two.replaceChildren();
 
- const windowWidth = tickerWindow.getBoundingClientRect().width || 320;
- const repeatCount = Math.min(
-  12,
-  Math.max(1,Math.ceil(windowWidth / baseWidth) + 1)
- );
+ const firstText = document.createElement("span");
+ firstText.textContent = content;
 
- one.innerHTML = "";
+ const secondText = document.createElement("span");
+ secondText.textContent = content;
 
- for(let i = 0; i < repeatCount; i++){
-  const span = document.createElement("span");
-  span.textContent = i === 0
-   ? baseText
-   : "　 ◆　 " + baseText;
-  one.appendChild(span);
- }
-
- two.innerHTML = one.innerHTML;
+ one.appendChild(firstText);
+ two.appendChild(secondText);
 
  track.style.animation = "none";
  void track.offsetWidth;
- track.style.animation = "tickerMove 30s linear infinite";
+ track.style.animation = "newsTicker 35s linear infinite";
 }
 
 /* تنظیم دوباره نوار هنگام تغییر اندازه صفحه */
@@ -805,40 +868,4 @@ function fallbackCopy(text){
  area.style.position = "fixed";
  area.style.opacity = "0";
 
- document.body.appendChild(area);
-
- area.select();
- area.setSelectionRange(0,area.value.length);
-
- try{
-  const success = document.execCommand("copy");
-
-  alert(success
-   ? "متن استوری کپی شد."
-   : "کپی خودکار انجام نشد؛ متن را انتخاب و کپی کن."
-  );
-
- }catch(error){
-  alert("کپی خودکار انجام نشد؛ متن را انتخاب و کپی کن.");
- }
-
- area.remove();
-}
-
-/* اجرای اولیه سایت */
-function initSite(){
- renderNews();
- renderBreakingNews();
- updateClock();
- displayStory();
- setInterval(updateClock,1000);
-}
-
-if(document.readyState === "loading"){
- document.addEventListener("DOMContentLoaded",initSite,{once:true});
-}else{
- initSite();
-}
-</script>
-</body>
-</html>
+ document.bo
