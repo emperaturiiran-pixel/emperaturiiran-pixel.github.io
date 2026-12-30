@@ -29,7 +29,10 @@ header{text-align:center;padding:25px 10px 20px;background:linear-gradient(#1713
 .ticker-track{display:flex;width:max-content;direction:ltr;animation:moveNews 35s linear infinite}
 .ticker-group{display:flex;flex:0 0 auto;align-items:center;white-space:nowrap;direction:rtl}
 .ticker-group span{padding:0 22px;font-size:12px;line-height:44px}
-@keyframes moveNews{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes moveNews{
+from{transform:translateX(-50%)}
+to{transform:translateX(0)}
+}
 .ticker-window:hover .ticker-track{animation-play-state:paused}
 nav{background:#111;border-bottom:1px solid var(--border)}
 .nav-inner{width:94%;max-width:1180px;margin:auto;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:10px 0}
