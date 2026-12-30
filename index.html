@@ -3,428 +3,81 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="خبرگزاری امپراطوری ایران؛ پایگاه خبری و تحلیلی اخبار ایران، منطقه و جهان">
 <meta name="robots" content="index, follow">
 <title>خبرگزاری امپراطوری ایران | پایگاه خبری و تحلیلی</title>
-
 <style>
-:root{
- --bg:#090909;
- --panel:#141414;
- --gold:#d8b15e;
- --gold2:#f0d99b;
- --red:#a90000;
- --muted:#aaa;
- --border:#49391e;
-}
+:root{--bg:#090909;--panel:#141414;--gold:#d8b15e;--light:#f0d99b;--red:#a90000;--border:#49391e}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- background:var(--bg);
- color:#eee;
- font-family:Tahoma,Arial,sans-serif;
- line-height:2;
-}
+body{margin:0;background:var(--bg);color:#eee;font-family:Tahoma,Arial,sans-serif;line-height:2}
 a{color:inherit;text-decoration:none}
 button,input{font-family:inherit}
-.container{width:min(1180px,94%);margin:auto}
-
-.topline{
- height:5px;
- background:linear-gradient(90deg,#6e4b16,var(--gold2),#8d641e);
-}
-header{
- background:radial-gradient(ellipse at top,#352610 0%,#17120a 42%,#090909 100%);
- border-bottom:1px solid var(--border);
- text-align:center;
- padding:35px 12px 25px;
- position:relative;
- overflow:hidden;
-}
-.header-mark{
- color:var(--gold);
- font-size:12px;
- letter-spacing:4px;
- margin-bottom:8px;
-}
-.logo{
- color:var(--gold2);
- font-size:clamp(25px,5vw,43px);
- font-weight:bold;
- text-shadow:0 2px 18px #b68b3540;
- line-height:1.7;
-}
-.subtitle{color:#c6bda9;font-size:13px;margin-top:7px}
-.clock{color:var(--gold);font-size:12px;margin-top:13px}
-.header-line{
- width:100px;height:2px;background:var(--gold);
- margin:18px auto 0;
-}
-
-/* نوار خبر فوری؛ موتور حرکتی جدید */
-.breaking{
- height:48px;
- display:flex;
- align-items:stretch;
- background:#8d0000;
- color:#fff;
- border-bottom:2px solid var(--gold);
- overflow:hidden;
- position:relative;
- isolation:isolate;
-}
-.breaking-label{
- position:relative;
- z-index:2;
- flex-shrink:0;
- background:#590000;
- padding:0 15px;
- display:flex;
- align-items:center;
- justify-content:center;
- font-weight:bold;
- white-space:nowrap;
- border-left:1px solid #bd7777;
-}
-.ticker-window{
- flex:1;
- min-width:0;
- overflow:hidden;
- display:flex;
- align-items:center;
- direction:ltr;
-}
-.ticker-track{
- display:flex;
- flex:0 0 auto;
- width:max-content;
- direction:ltr;
- animation:newsTicker 35s linear infinite;
- will-change:transform;
-}
-.ticker-group{
- display:flex;
- flex:0 0 auto;
- align-items:center;
- justify-content:flex-start;
- direction:rtl;
- min-width:100%;
- width:max-content;
- white-space:nowrap;
-}
-.ticker-group span{
- display:block;
- flex:0 0 auto;
- white-space:nowrap;
- padding:0 25px;
- font-size:13px;
- line-height:48px;
-}
-@keyframes newsTicker{
- from{transform:translateX(0)}
- to{transform:translateX(-50%)}
-}
-.ticker-window:hover .ticker-track,
-.ticker-window:active .ticker-track{
- animation-play-state:paused;
-}
-@media(prefers-reduced-motion:reduce){
- .ticker-track{animation:none}
-}
-
-/* منو */
-nav{
- background:#111;
- position:sticky;
- top:0;
- z-index:10;
- border-bottom:1px solid #29231a;
-}
-.nav-inner{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:8px;
- flex-wrap:wrap;
- padding:12px 5px;
-}
-.nav-btn{
- background:#171717;
- color:#d9bd7a;
- border:1px solid #57421f;
- border-radius:5px;
- padding:7px 15px;
- cursor:pointer;
- font-size:13px;
- transition:.2s;
-}
-.nav-btn:hover,.nav-btn.active{
- background:var(--gold);
- color:#100d08;
- border-color:var(--gold);
-}
-
-/* دسترسی سریع بازدیدکنندگان */
-.quick-access{
- background:#101010;
- border-bottom:1px solid #49391e;
- padding:10px 0;
- position:relative;
- z-index:5;
-}
-.quick-inner{
- width:min(1180px,94%);
- margin:auto;
- display:flex;
- align-items:center;
- gap:9px;
- overflow-x:auto;
- white-space:nowrap;
- scrollbar-width:thin;
- scrollbar-color:#80612b #111;
- padding:2px 0 7px;
-}
-.quick-inner a{
- flex:0 0 auto;
- display:inline-flex;
- align-items:center;
- justify-content:center;
- background:linear-gradient(145deg,#211a0d,#151515);
- color:#e8d39e;
- border:1px solid #57421f;
- border-radius:6px;
- padding:7px 13px;
- font-size:12px;
- transition:.2s;
-}
-.quick-inner a:hover{
- background:var(--gold);
- color:#100d08;
- border-color:var(--gold);
-}
-.quick-inner a:focus-visible{
- outline:2px solid var(--gold2);
- outline-offset:3px;
-}
-
-/* عنوان بخش */
-.section-heading{
- display:flex;
- align-items:center;
- gap:12px;
- margin:30px 0 17px;
-}
-.section-heading h2{
- font-size:19px;
- color:var(--gold2);
- margin:0;
- white-space:nowrap;
-}
-.section-heading:after{
- content:"";
- height:1px;
- flex:1;
- background:linear-gradient(to left,var(--border),transparent);
-}
-
-/* جست‌وجو */
-.search-wrap{margin:22px 0 12px}
-.search{
- width:100%;
- padding:13px 16px;
- background:#111;
- color:#fff;
- border:1px solid var(--border);
- border-radius:6px;
- font-size:14px;
- outline:none;
-}
+.container{width:94%;max-width:1180px;margin:auto}
+.topline{height:5px;background:linear-gradient(90deg,#6e4b16,var(--light),#6e4b16)}
+header{text-align:center;padding:25px 10px 20px;background:linear-gradient(#17130c,#090909);border-bottom:1px solid #5b451e}
+.header-mark{font-size:10px;letter-spacing:3px;color:#a88a50}
+.logo{font-size:clamp(23px,5vw,36px);font-weight:bold;color:var(--light);margin:8px 0}
+.subtitle{font-size:12px;color:#bbb}
+.header-line{width:100px;height:2px;background:var(--gold);margin:14px auto}
+.clock{font-size:11px;color:#aaa}
+.breaking{height:46px;display:flex;background:#8d0000;border-bottom:2px solid var(--gold);overflow:hidden}
+.breaking-label{flex-shrink:0;background:#590000;padding:0 13px;display:flex;align-items:center;font-weight:bold;font-size:12px;border-left:1px solid #bd7777;z-index:1}
+.ticker-window{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;direction:ltr}
+.ticker-track{display:flex;width:max-content;direction:ltr;animation:moveNews 35s linear infinite}
+.ticker-group{display:flex;flex:0 0 auto;align-items:center;white-space:nowrap;direction:rtl}
+.ticker-group span{padding:0 22px;font-size:12px;line-height:44px}
+@keyframes moveNews{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-window:hover .ticker-track{animation-play-state:paused}
+nav{background:#111;border-bottom:1px solid var(--border)}
+.nav-inner{width:94%;max-width:1180px;margin:auto;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:10px 0}
+.nav-btn{background:#1b1b1b;color:#ddd;border:1px solid #40331c;border-radius:5px;padding:7px 13px;cursor:pointer;font-size:12px}
+.nav-btn.active,.nav-btn:hover{background:var(--gold);color:#111}
+.quick-access{background:#101010;border-bottom:1px solid var(--border);padding:9px 0}
+.quick-inner{width:94%;max-width:1180px;margin:auto;display:flex;gap:8px;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+.quick-inner a{flex-shrink:0;background:#211a0d;color:#e8d39e;border:1px solid #57421f;border-radius:5px;padding:5px 11px;font-size:11px}
+.search-wrap{margin:22px 0 15px}
+.search{width:100%;background:#151515;color:#fff;border:1px solid #57421f;border-radius:6px;padding:12px;font-size:13px;outline:none}
 .search:focus{border-color:var(--gold)}
-
-/* خبر شاخص */
-.featured{
- background:linear-gradient(120deg,#211a0d,#111 65%);
- border:1px solid #80612b;
- border-radius:9px;
- padding:23px;
- margin-top:22px;
- position:relative;
- overflow:hidden;
- box-shadow:0 10px 35px #0008;
-}
-.featured:before{
- content:"";
- position:absolute;
- right:0;
- top:0;
- width:4px;
- height:100%;
- background:var(--gold);
-}
-.featured-label{
- color:var(--gold);
- font-size:12px;
- border:1px solid #80612b;
- display:inline-block;
- padding:2px 10px;
-}
-.featured h2{
- color:var(--gold2);
- font-size:clamp(19px,3vw,27px);
- line-height:1.9;
- margin:12px 0;
-}
-.featured p{
- color:#ddd;
- font-size:14px;
- margin:0;
- white-space:pre-line;
-}
-.featured-meta{color:#aaa;font-size:11px;margin-top:15px}
-
-/* کارت خبرها */
-.news-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
-}
-.news-card{
- background:linear-gradient(145deg,#191919,#111);
- border:1px solid #332a1b;
- border-radius:7px;
- padding:17px;
- transition:.2s;
-}
-.news-card:hover{
- border-color:#9c7836;
- transform:translateY(-2px);
-}
-.tag{
- display:inline-block;
- font-size:10px;
- padding:1px 9px;
- border:1px solid #725727;
- color:var(--gold);
- border-radius:3px;
- margin-left:5px;
-}
+.section-heading{border-right:4px solid var(--gold);padding:2px 12px;margin:25px 0 15px}
+.section-heading h2{font-size:18px;color:var(--light);margin:0}
+.featured{background:linear-gradient(145deg,#211a0d,#111);border:1px solid #80612b;border-radius:8px;padding:20px;margin-bottom:20px}
+.featured-label{display:inline-block;color:var(--gold);border:1px solid #80612b;padding:1px 9px;font-size:11px}
+.featured h2{color:var(--light);font-size:clamp(19px,3vw,26px);line-height:1.9;margin:12px 0}
+.featured p,.news-card p{color:#ddd;font-size:13px;margin:5px 0;white-space:pre-line}
+.featured-meta,.meta{color:#aaa;font-size:11px;margin-top:12px}
+.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.news-card{background:linear-gradient(145deg,#191919,#111);border:1px solid #332a1b;border-radius:7px;padding:15px}
+.news-card h3{color:#e8d39e;font-size:15px;line-height:2;margin:8px 0}
+.meta{border-top:1px solid #30291d;padding-top:8px}
+.tag{display:inline-block;font-size:10px;padding:1px 8px;border:1px solid #725727;color:var(--gold);border-radius:3px;margin-left:4px}
 .tag.red{color:#ff9999;border-color:#8d2929}
-.news-card h3{
- color:#e8d39e;
- font-size:16px;
- line-height:2;
- margin:9px 0;
-}
-.news-card p{
- color:#d0d0d0;
- font-size:13px;
- white-space:pre-line;
- margin:5px 0;
-}
-.meta{
- color:#999;
- font-size:11px;
- border-top:1px solid #30291d;
- margin-top:13px;
- padding-top:9px;
-}
-.empty{
- color:#aaa;
- text-align:center;
- padding:30px;
- background:#111;
- border:1px solid #302719;
- border-radius:7px;
- grid-column:1/-1;
-}
-
-/* استوری */
-.story-box{
- margin-top:35px;
- background:linear-gradient(145deg,#211a0d,#111);
- border:1px solid #8a682e;
- border-radius:8px;
- padding:20px;
-}
-.story-title{color:var(--gold2);font-size:18px;margin:0 0 12px}
-.story-text{
- background:#0b0b0b;
- border:1px solid #3c301d;
- padding:15px;
- border-radius:5px;
- color:#eee;
- font-size:13px;
- white-space:pre-line;
- line-height:2.2;
-}
-.copy-btn{
- background:var(--gold);
- color:#15110a;
- border:0;
- border-radius:5px;
- padding:9px 18px;
- margin-top:12px;
- font-weight:bold;
- cursor:pointer;
-}
-.copy-btn:hover{background:var(--gold2)}
-
-/* درباره */
-.about{
- margin:35px 0 25px;
- padding:22px;
- background:#111;
- border:1px solid #302719;
- border-radius:7px;
-}
+.empty{color:#aaa;text-align:center;padding:25px;background:#111;border:1px solid #302719;border-radius:7px;grid-column:1/-1}
+.story-box{margin-top:30px;background:linear-gradient(145deg,#211a0d,#111);border:1px solid #8a682e;border-radius:8px;padding:18px}
+.story-title{color:var(--light);font-size:17px;margin:0 0 10px}
+.story-text{background:#0b0b0b;border:1px solid #3c301d;padding:14px;border-radius:5px;font-size:13px;white-space:pre-line;line-height:2.2}
+.copy-btn{background:var(--gold);color:#15110a;border:0;border-radius:5px;padding:8px 17px;margin-top:12px;font-weight:bold;cursor:pointer}
+.about{margin:30px 0 25px;padding:20px;background:#111;border:1px solid #302719;border-radius:7px}
 .about h3{color:var(--gold);margin:0 0 8px}
 .about p{font-size:13px;color:#bbb;margin:0}
-
-/* پاورقی */
-footer{
- border-top:1px solid #725727;
- background:#0d0d0d;
- text-align:center;
- padding:25px 10px;
- color:var(--gold);
- font-size:13px;
-}
-footer a{color:var(--gold2);text-decoration:underline}
-.footer-small{font-size:11px;color:#888;margin-top:8px}
-
-@media(max-width:650px){
- .container{width:93%}
- header{padding:25px 10px 20px}
- .subtitle{font-size:11px}
- .nav-inner{gap:6px}
- .nav-btn{padding:6px 10px;font-size:11px}
- .news-grid{grid-template-columns:1fr}
- .featured{padding:18px}
- .featured h2{font-size:20px}
- .breaking{height:44px}
- .ticker-group span{font-size:12px;line-height:44px;padding:0 18px}
- .quick-inner{width:93%}
- .quick-inner a{font-size:11px;padding:6px 11px}
-}
+footer{border-top:1px solid #725727;background:#0d0d0d;text-align:center;padding:22px 10px;color:var(--gold);font-size:13px}
+footer a{color:var(--light);text-decoration:underline}
+.footer-small{font-size:11px;color:#888;margin-top:7px}
+@media(max-width:650px){.news-grid{grid-template-columns:1fr}.nav-inner{justify-content:flex-start}.breaking{height:44px}.ticker-group span{line-height:42px;padding:0 16px}.logo{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none}}
 </style>
 </head>
-
 <body>
 <div class="topline"></div>
-
 <header>
  <div class="header-mark">IRANIAN IMPERIAL NEWS AGENCY</div>
  <div class="logo">👑 خبرگزاری امپراطوری ایران</div>
- <div class="subtitle">
- رسانه خبری و تحلیلی | روایت تحولات ایران و جهان بر پایه واقعیت، سند و تحلیل
- </div>
+ <div class="subtitle">رسانه خبری و تحلیلی | روایت تحولات ایران و جهان بر پایه واقعیت، سند و تحلیل</div>
  <div class="header-line"></div>
  <div class="clock" id="clock">در حال دریافت ساعت تهران...</div>
 </header>
-
 <div class="breaking">
  <div class="breaking-label">🔴 خبر فوری</div>
  <div class="ticker-window" id="tickerWindow">
@@ -434,80 +87,51 @@ footer a{color:var(--gold2);text-decoration:underline}
   </div>
  </div>
 </div>
-
-<nav>
- <div class="nav-inner">
-  <button class="nav-btn active" onclick="showCategory('all',this)">همه اخبار</button>
-  <button class="nav-btn" onclick="showCategory('politics',this)">سیاسی</button>
-  <button class="nav-btn" onclick="showCategory('economy',this)">اقتصاد</button>
-  <button class="nav-btn" onclick="showCategory('region',this)">منطقه</button>
-  <button class="nav-btn" onclick="showCategory('world',this)">جهان</button>
-  <button class="nav-btn" onclick="showCategory('analysis',this)">تحلیل</button>
- </div>
-</nav>
-
-<!-- میان‌برهای دسترسی بازدیدکنندگان -->
-<div class="quick-access">
- <div class="quick-inner">
-  <a href="#latest">📰 آخرین اخبار</a>
-  <a href="#featuredNews">🔴 خبر شاخص</a>
-  <a href="#searchBox">🔍 جست‌وجو</a>
-  <a href="#newsContainer">🌍 تازه‌ترین خبرها</a>
-  <a href="#storySection">📲 استوری</a>
-  <a href="#aboutSection">👑 درباره ما</a>
-  <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener noreferrer">📸 اینستاگرام</a>
- </div>
-</div>
-
+<nav><div class="nav-inner">
+ <button class="nav-btn active" onclick="showCategory('all',this)">همه اخبار</button>
+ <button class="nav-btn" onclick="showCategory('politics',this)">سیاسی</button>
+ <button class="nav-btn" onclick="showCategory('economy',this)">اقتصاد</button>
+ <button class="nav-btn" onclick="showCategory('region',this)">منطقه</button>
+ <button class="nav-btn" onclick="showCategory('world',this)">جهان</button>
+ <button class="nav-btn" onclick="showCategory('analysis',this)">تحلیل</button>
+</div></nav>
+<div class="quick-access"><div class="quick-inner">
+ <a href="#latest">📰 آخرین اخبار</a>
+ <a href="#featuredNews">🔴 خبر شاخص</a>
+ <a href="#searchBox">🔍 جست‌وجو</a>
+ <a href="#newsContainer">🌍 تازه‌ترین خبرها</a>
+ <a href="#storySection">📲 استوری</a>
+ <a href="#aboutSection">👑 درباره ما</a>
+ <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener">📸 اینستاگرام</a>
+</div></div>
 <main class="container">
-
- <div class="search-wrap">
-  <input class="search" id="searchBox"
-   placeholder="🔎 جست‌وجو در عنوان، متن و منبع خبر..."
-   oninput="renderNews()">
- </div>
-
- <div class="section-heading" id="latest">
-  <h2 id="sectionTitle">آخرین اخبار</h2>
- </div>
-
+ <div class="search-wrap"><input class="search" id="searchBox" placeholder="🔎 جست‌وجو در عنوان، متن و منبع خبر..." oninput="renderNews()"></div>
+ <div class="section-heading" id="latest"><h2 id="sectionTitle">آخرین اخبار</h2></div>
  <div id="featuredNews"></div>
-
- <div class="section-heading">
-  <h2>تازه‌ترین خبرها</h2>
- </div>
-
+ <div class="section-heading"><h2>تازه‌ترین خبرها</h2></div>
  <div class="news-grid" id="newsContainer"></div>
-
  <section class="story-box" id="storySection">
   <h3 class="story-title">▰ استوری کوتاه خبرگزاری</h3>
   <div class="story-text" id="storyText"></div>
   <button class="copy-btn" onclick="copyStory()">کپی متن استوری</button>
  </section>
-
  <section class="about" id="aboutSection">
   <h3>درباره خبرگزاری امپراطوری ایران</h3>
-  <p>
-   رسانه خبری و تحلیلی برای پوشش تحولات ایران، منطقه و جهان؛
-   با تأکید بر اطلاع‌رسانی مسئولانه، واقعیت، سند و تحلیل.
-  </p>
+  <p>رسانه خبری و تحلیلی برای پوشش تحولات ایران، منطقه و جهان؛ با تأکید بر اطلاع‌رسانی مسئولانه، واقعیت، سند و تحلیل.</p>
  </section>
 </main>
-
 <footer>
  👑 خبرگزاری امپراطوری ایران<br>
  @emperaturi_official<br>
- <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener">
- صفحه رسمی اینستاگرام
- </a>
+ <a href="https://www.instagram.com/emperaturi_official/" target="_blank" rel="noopener">صفحه رسمی اینستاگرام</a>
  <div class="footer-small">پایگاه خبری و تحلیلی امپراطوری ایران</div>
 </footer>
-
 <script>
+
 "use strict";
 
-/* خبر شاخص سایت؛ بدون تغییر */
-const storyNews = {
+/* خبر شاخص */
+const storyNews={
  title:"🔴 جلیلی: التیام ملی در گرو انتقامی متناسب با جنایات علیه ملت ایران است",
  summary:"سعید جلیلی در مراسم بزرگداشت علامه مصباح یزدی بر ضرورت پاسخ متناسب به جنایات صورت‌گرفته علیه ملت ایران تأکید کرد و التیام ملی را در گرو تحقق این مطالبه دانست.",
  category:"politics",
@@ -515,9 +139,8 @@ const storyNews = {
  breaking:true
 };
 
-/* استوری مستقل؛ متن آزمایشی جدید */
-const shortStory =
-`🇮🇷 اقتدار یک ملت، از اتحاد آن آغاز می‌شود!
+/* متن استوری */
+const shortStory=`🇮🇷 اقتدار یک ملت، از اتحاد آن آغاز می‌شود!
 
 🔹 روزهای دشوار، بیش از هر زمان دیگری اهمیت همدلی، هوشیاری و حفظ منافع ملی را نشان می‌دهند.
 
@@ -527,345 +150,205 @@ const shortStory =
 @emperaturi_official`;
 
 /* خبرها */
-const news = [
+const news=[
  storyNews,
  {
   title:"🔴 عراقچی: آمریکا تهدیدی برای صلح و امنیت بین‌المللی است",
   summary:"🇮🇷 عراقچی تأکید کرد هیچ کشوری نباید خود را فراتر از قوانین بین‌المللی و مصون از پاسخگویی بداند. 🔹 موضع ایران درباره حمله به کوبا نیز در اظهارات منتشرشده مطرح شده است.",
-  category:"world",
-  source:"ایرنا، ایسنا، مهر",
-  breaking:true
+  category:"world",source:"ایرنا، ایسنا، مهر",breaking:true
  },
  {
   title:"🔴 اعتراض علیه حمله آمریکا به کوبا مقابل کاخ سفید",
   summary:"🇺🇸 فعالان ضدجنگ در اعتراض به سیاست‌های دونالد ترامپ و حمله نظامی آمریکا به کوبا، خواستار تجمع مقابل کاخ سفید شدند. 📌 مخالفت با جنگ و حمایت از حق حاکمیت ملت‌ها.",
-  category:"world",
-  source:"واشنگتن اینفورمر",
-  breaking:true
+  category:"world",source:"واشنگتن اینفورمر",breaking:true
  },
  {
   title:"🔴 رئیس‌جمهور کوبا: با تهدید تسلیم نمی‌شویم!",
   summary:"میگل دیاز کانل، رئیس‌جمهور کوبا، تأکید کرد کوبا از حق دفاع از خود و حاکمیت ملی عقب‌نشینی نمی‌کند.",
-  category:"region",
-  source:"رویترز و آسوشیتدپرس",
-  breaking:true
+  category:"region",source:"رویترز و آسوشیتدپرس",breaking:true
  },
  {
   title:"🔴 رئیس سازمان بازرسی: کالاهای اساسی تا پایان سال تأمین شده‌اند",
   summary:"رئیس سازمان بازرسی اعلام کرد کالاهای اساسی تا پایان سال تأمین شده‌اند و مشکل خاصی در این زمینه وجود ندارد.",
-  category:"economy",
-  source:"اظهارات رئیس سازمان بازرسی",
-  breaking:true
+  category:"economy",source:"اظهارات رئیس سازمان بازرسی",breaking:true
  },
  {
   title:"🔴 ۸۸ نفر بدون حضور در محل کار از یک شرکت دولتی حقوق می‌گرفتند",
   summary:"رئیس سازمان بازرسی همچنین از استخدام ۱۴۰۰ نفر بدون مجوز در یک شرکت دولتی طی چهار سال خبر داد.",
-  category:"economy",
-  source:"اظهارات رئیس سازمان بازرسی",
-  breaking:true
+  category:"economy",source:"اظهارات رئیس سازمان بازرسی",breaking:true
  }
 ];
 
-const categoryNames = {
- politics:"سیاسی",
- economy:"اقتصاد",
- region:"منطقه",
- world:"جهان",
- analysis:"تحلیل"
+const categoryNames={
+ politics:"سیاسی",economy:"اقتصاد",region:"منطقه",
+ world:"جهان",analysis:"تحلیل"
 };
+let currentCategory="all";
 
-let currentCategory = "all";
-
-/* یکسان‌سازی حروف فارسی */
-function normalizePersian(text){
- return String(text ?? "")
-  .replace(/ي/g,"ی")
-  .replace(/ك/g,"ک")
-  .replace(/ۀ/g,"ه")
-  .replace(/ة/g,"ه")
-  .replace(/[\u064B-\u065F\u0670]/g,"")
-  .replace(/\u200c/g," ")
-  .replace(/\s+/g," ")
-  .toLowerCase()
-  .trim();
+/* یکسان‌سازی فارسی */
+function normalizePersian(value){
+ return String(value||"").replace(/ي/g,"ی").replace(/ك/g,"ک")
+ .replace(/[ۀة]/g,"ه").replace(/[\u064B-\u065F\u0670]/g,"")
+ .replace(/\u200c/g," ").replace(/\s+/g," ").toLowerCase().trim();
 }
 
-/* تشخیص دسته خبر */
+/* دسته‌بندی خبر */
 function detectCategory(item){
- if(!item || typeof item !== "object") return "politics";
-
- if(item.category &&
-    Object.prototype.hasOwnProperty.call(categoryNames,item.category)){
-  return item.category;
- }
-
- const t = normalizePersian(
-  String(item.title ?? "") + " " + String(item.summary ?? "")
- );
-
- const has = words =>
-  words.some(w => t.includes(normalizePersian(w)));
-
- if(has(["تحلیل","یادداشت","دیدگاه","بررسی"])) return "analysis";
-
- if(has([
-  "نفت","گاز","بورس","تورم","بانک","بودجه",
-  "مالیات","صادرات","واردات","ارز","دلار",
-  "معیشت","حقوق","اقتصاد","تولید","بازار","قیمت"
- ])) return "economy";
-
- if(has([
-  "آمریکا","ایالات متحده","روسیه","چین","اروپا",
-  "سازمان ملل","کاخ سفید","انگلیس","فرانسه",
-  "آلمان","ژاپن","جهان"
- ])) return "world";
-
- if(has([
-  "عراق","سوریه","لبنان","یمن","عربستان",
-  "فلسطین","غزه","کوبا","ونزوئلا","خلیج فارس",
-  "ترکیه","پاکستان","افغانستان","منطقه"
- ])) return "region";
-
+ if(item.category&&categoryNames[item.category])return item.category;
+ const t=normalizePersian((item.title||"")+" "+(item.summary||""));
+ if(["تحلیل","یادداشت","دیدگاه","بررسی"].some(x=>t.includes(x)))return "analysis";
+ if(["نفت","گاز","بورس","تورم","بانک","بودجه","مالیات","صادرات","واردات","ارز","دلار","معیشت","حقوق","اقتصاد","تولید","بازار","قیمت"].some(x=>t.includes(x)))return "economy";
+ if(["آمریکا","ایالات متحده","روسیه","چین","اروپا","سازمان ملل","کاخ سفید","انگلیس","فرانسه","آلمان","ژاپن","جهان"].some(x=>t.includes(x)))return "world";
+ if(["عراق","سوریه","لبنان","یمن","عربستان","فلسطین","غزه","کوبا","ونزوئلا","خلیج فارس","ترکیه","پاکستان","افغانستان","منطقه"].some(x=>t.includes(x)))return "region";
  return "politics";
 }
 
-/* ایمن‌سازی متن */
+/* امن‌سازی متن */
 function safeText(value){
- return String(value ?? "").replace(/[&<>"']/g,ch=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- }[ch]));
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
 }
-
-/* تشخیص خبر فوری */
 function isBreaking(item){
- if(!item || typeof item !== "object") return false;
- return item.breaking === true ||
-  String(item.title ?? "").trim().startsWith("🔴");
+ return item.breaking===true||String(item.title||"").trim().startsWith("🔴");
 }
-
-/* منبع و تاریخ */
 function makeMeta(item){
- let result = "منبع: " + safeText(item.source || "اعلام نشده");
- if(item.date) result += " | تاریخ انتشار: " + safeText(item.date);
- return result;
+ return "منبع: "+safeText(item.source||"اعلام نشده")+
+ (item.date?" | تاریخ انتشار: "+safeText(item.date):"");
 }
 
 /* نمایش خبرها */
 function renderNews(){
- const container = document.getElementById("newsContainer");
- const featured = document.getElementById("featuredNews");
- const searchBox = document.getElementById("searchBox");
+ const container=document.getElementById("newsContainer");
+ const featured=document.getElementById("featuredNews");
+ const search=normalizePersian(document.getElementById("searchBox").value);
+ if(!container||!featured)return;
 
- if(!container || !featured) return;
-
- const search = normalizePersian(searchBox?.value ?? "");
-
- const validNews = Array.isArray(news)
-  ? news.filter(item =>
-     item &&
-     typeof item === "object" &&
-     item.title
-    )
-  : [];
-
- const filtered = validNews.filter(item=>{
-  const category = detectCategory(item);
-  const text = normalizePersian(
-   String(item.title ?? "") + " " +
-   String(item.summary ?? "") + " " +
-   String(item.source ?? "")
-  );
-
-  return (
-   (currentCategory === "all" || category === currentCategory) &&
-   text.includes(search)
-  );
+ const filtered=news.filter(item=>{
+  const text=normalizePersian((item.title||"")+" "+(item.summary||"")+" "+(item.source||""));
+  return (currentCategory==="all"||detectCategory(item)===currentCategory)&&text.includes(search);
  });
 
- if(filtered.length === 0){
-  featured.innerHTML = "";
-  container.innerHTML =
-   '<div class="empty">خبری برای نمایش وجود ندارد.</div>';
+ if(!filtered.length){
+  featured.innerHTML="";
+  container.innerHTML='<div class="empty">خبری برای نمایش وجود ندارد.</div>';
   return;
  }
 
- const first = filtered[0];
+ const first=filtered[0];
+ featured.innerHTML=`
+ <article class="featured">
+  <span class="featured-label">خبر منتخب</span>
+  ${isBreaking(first)?'<span class="tag red">خبر فوری</span>':""}
+  <h2>${safeText(first.title)}</h2>
+  <p>${safeText(first.summary)}</p>
+  <div class="featured-meta">${categoryNames[detectCategory(first)]} | ${makeMeta(first)}</div>
+ </article>`;
 
- featured.innerHTML = `
-  <article class="featured">
-   <span class="featured-label">خبر منتخب</span>
-   ${isBreaking(first)
-    ? '<span class="tag red">خبر فوری</span>'
-    : ''}
-   <h2>${safeText(first.title)}</h2>
-   <p>${safeText(first.summary || "")}</p>
-   <div class="featured-meta">
-    ${safeText(categoryNames[detectCategory(first)] || "خبر")}
-    | ${makeMeta(first)}
-   </div>
-  </article>
- `;
-
- const rest = filtered.slice(1);
-
- if(rest.length === 0){
-  container.innerHTML =
-   '<div class="empty">خبر دیگری در این بخش ثبت نشده است.</div>';
-  return;
- }
-
- container.innerHTML = rest.map(item=>{
-  const category = detectCategory(item);
-
-  return `
-   <article class="news-card">
-    <span class="tag">
-     ${safeText(categoryNames[category] || "خبر")}
-    </span>
-    ${isBreaking(item)
-     ? '<span class="tag red">خبر فوری</span>'
-     : ''}
-    <h3>${safeText(item.title)}</h3>
-    <p>${safeText(item.summary || "")}</p>
-    <div class="meta">${makeMeta(item)}</div>
-   </article>
-  `;
- }).join("");
+ const rest=filtered.slice(1);
+ container.innerHTML=rest.length?rest.map(item=>`
+ <article class="news-card">
+  <span class="tag">${categoryNames[detectCategory(item)]}</span>
+  ${isBreaking(item)?'<span class="tag red">خبر فوری</span>':""}
+  <h3>${safeText(item.title)}</h3>
+  <p>${safeText(item.summary)}</p>
+  <div class="meta">${makeMeta(item)}</div>
+ </article>`).join(""):'<div class="empty">خبر دیگری در این بخش ثبت نشده است.</div>';
 }
 
-/* موتور جدید نوار خبر فوری */
+/* نوار خبر فوری؛ دو نسخه هم‌اندازه برای حرکت پیوسته */
 function renderBreakingNews(){
- const one = document.getElementById("tickerOne");
- const two = document.getElementById("tickerTwo");
- const track = document.getElementById("tickerTrack");
+ const one=document.getElementById("tickerOne");
+ const two=document.getElementById("tickerTwo");
+ const track=document.getElementById("tickerTrack");
+ const windowBox=document.getElementById("tickerWindow");
+ if(!one||!two||!track||!windowBox)return;
 
- if(!one || !two || !track) return;
+ const items=news.filter(isBreaking);
+ const message=items.length
+  ?items.map(x=>x.title).join("　 ◆　 ")
+  :"آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید.";
 
- const breakingItems = Array.isArray(news)
-  ? news.filter(item => item && isBreaking(item))
-  : [];
+ one.textContent="";
+ two.textContent="";
+ const span=document.createElement("span");
+ span.textContent=message;
+ one.appendChild(span);
 
- const messages = breakingItems.length
-  ? breakingItems.map(item => String(item.title || "").trim())
-  : ["آخرین تحولات ایران، منطقه و جهان را از خبرگزاری امپراطوری ایران دنبال کنید."];
+ one.style.minWidth=windowBox.clientWidth+"px";
+ two.innerHTML=one.innerHTML;
+ two.style.minWidth=one.style.minWidth;
 
- const content = messages.join("　 ◆　 ");
-
- one.replaceChildren();
- two.replaceChildren();
-
- const firstText = document.createElement("span");
- firstText.textContent = content;
-
- const secondText = document.createElement("span");
- secondText.textContent = content;
-
- one.appendChild(firstText);
- two.appendChild(secondText);
-
- track.style.animation = "none";
+ track.style.animation="none";
  void track.offsetWidth;
- track.style.animation = "newsTicker 35s linear infinite";
+ track.style.animation="moveNews 35s linear infinite";
 }
 
-/* تنظیم دوباره نوار هنگام تغییر اندازه صفحه */
-let tickerResizeTimer;
-
-window.addEventListener("resize",()=>{
- clearTimeout(tickerResizeTimer);
- tickerResizeTimer = setTimeout(renderBreakingNews,180);
-},{passive:true});
-
-/* تغییر دسته اخبار */
+/* دسته‌بندی */
 function showCategory(category,button){
- if(category !== "all" &&
-    !Object.prototype.hasOwnProperty.call(categoryNames,category)){
-  category = "all";
- }
-
- currentCategory = category;
-
- document.querySelectorAll(".nav-btn").forEach(b=>{
-  b.classList.remove("active");
- });
-
- if(button) button.classList.add("active");
-
- const heading = document.getElementById("sectionTitle");
-
- if(heading){
-  heading.textContent = category === "all"
-   ? "آخرین اخبار"
-   : "اخبار " + categoryNames[category];
- }
-
+ if(category!=="all"&&!categoryNames[category])category="all";
+ currentCategory=category;
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ document.getElementById("sectionTitle").textContent=
+  category==="all"?"آخرین اخبار":"اخبار "+categoryNames[category];
  renderNews();
 }
 
-/* ساعت و تاریخ شمسی تهران */
+/* ساعت تهران */
 function updateClock(){
- const el = document.getElementById("clock");
- if(!el) return;
-
+ const el=document.getElementById("clock");
+ if(!el)return;
  try{
-  const now = new Date();
-
-  const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
-   timeZone:"Asia/Tehran",
-   year:"numeric",
-   month:"long",
-   day:"numeric",
-   weekday:"long"
+  const now=new Date();
+  const date=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+   timeZone:"Asia/Tehran",year:"numeric",month:"long",day:"numeric",weekday:"long"
   }).format(now);
-
-  const time = new Intl.DateTimeFormat("fa-IR",{
-   timeZone:"Asia/Tehran",
-   hour:"2-digit",
-   minute:"2-digit",
-   second:"2-digit",
-   hourCycle:"h23"
+  const time=new Intl.DateTimeFormat("fa-IR",{
+   timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
   }).format(now);
-
-  el.textContent = date + " | ساعت تهران: " + time;
-
- }catch(error){
-  el.textContent = "خبرگزاری امپراطوری ایران";
- }
+  el.textContent=date+" | ساعت تهران: "+time;
+ }catch(e){el.textContent="خبرگزاری امپراطوری ایران";}
 }
 
-/* نمایش استوری */
+/* استوری و کپی */
 function displayStory(){
- const storyTextElement = document.getElementById("storyText");
- if(storyTextElement){
-  storyTextElement.textContent = shortStory;
- }
+ document.getElementById("storyText").textContent=shortStory;
 }
-
-/* کپی متن استوری */
+function fallbackCopy(value){
+ const area=document.createElement("textarea");
+ area.value=value;
+ area.style.position="fixed";
+ area.style.opacity="0";
+ document.body.appendChild(area);
+ area.select();
+ try{document.execCommand("copy");alert("متن استوری کپی شد.");}
+ catch(e){alert("کپی انجام نشد؛ متن را انتخاب و کپی کنید.");}
+ area.remove();
+}
 function copyStory(){
- const text = shortStory;
-
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(text).then(()=>{
-   alert("متن استوری کپی شد.");
-  }).catch(()=>{
-   fallbackCopy(text);
-  });
- }else{
-  fallbackCopy(text);
- }
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(shortStory).then(
+   ()=>alert("متن استوری کپی شد."),
+   ()=>fallbackCopy(shortStory)
+  );
+ }else fallbackCopy(shortStory);
 }
 
-/* روش جایگزین کپی */
-function fallbackCopy(text){
- const area = document.createElement("textarea");
-
- area.value = text;
- area.style.position = "fixed";
- area.style.opacity = "0";
-
- document.bo
+/* راه‌اندازی سایت */
+function initSite(){
+ renderNews();
+ renderBreakingNews();
+ updateClock();
+ displayStory();
+ setInterval(updateClock,1000);
+}
+if(document.readyState==="loading"){
+ document.addEventListener("DOMContentLoaded",initSite);
+}else{
+ initSite();
+}
+window.addEventListener("resize",renderBreakingNews);
+</script>
+</body>
+</html>
