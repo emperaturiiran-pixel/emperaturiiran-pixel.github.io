@@ -38,39 +38,72 @@ header{
 .header-line{width:100px;height:2px;background:var(--gold);margin:14px auto}
 .clock{font-size:11px;color:#aaa}
 
-/* نوار خبر فوری */
+/* نوار خبر فوری - نسخه اصلاح‌شده */
 .breaking{
- height:46px;display:flex;background:#8d0000;
- border-bottom:2px solid var(--gold);overflow:hidden;direction:rtl
+ height:56px;
+ display:flex;
+ background:#8d0000;
+ border-bottom:2px solid var(--gold);
+ overflow:hidden;
+ direction:rtl;
 }
 .breaking-label{
- flex-shrink:0;background:#590000;padding:0 13px;
- display:flex;align-items:center;justify-content:center;
- font-weight:bold;font-size:12px;
- border-left:1px solid #bd7777;z-index:2;white-space:nowrap
+ flex-shrink:0;
+ min-width:125px;
+ background:#590000;
+ padding:0 16px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-weight:900;
+ font-size:17px;
+ color:#fff;
+ border-left:1px solid #bd7777;
+ z-index:2;
+ white-space:nowrap;
 }
 .ticker-window{
- flex:1;min-width:0;overflow:hidden;
- display:flex;align-items:center;direction:ltr
+ flex:1;
+ min-width:0;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ direction:ltr;
 }
 .ticker-track{
- display:flex;flex:0 0 auto;width:max-content;
- direction:ltr;will-change:transform;
- animation:moveNews 60s linear infinite
+ display:flex;
+ flex:0 0 auto;
+ width:max-content;
+ direction:ltr;
+ will-change:transform;
+ animation:moveNews 60s linear infinite;
 }
 .ticker-group{
- display:flex;flex:0 0 auto;align-items:center;
- white-space:nowrap;direction:rtl
+ display:flex;
+ flex:0 0 auto;
+ align-items:center;
+ white-space:nowrap;
+ direction:rtl;
 }
 .ticker-group span{
- display:block;flex:0 0 auto;padding:0 22px;
- font-size:12px;line-height:44px;white-space:nowrap
+ display:block;
+ flex:0 0 auto;
+ padding:0 22px;
+ font-size:14px;
+ font-weight:bold;
+ line-height:54px;
+ color:#fff;
+ white-space:nowrap;
 }
+
+/* حرکت از چپ به راست */
 @keyframes moveNews{
- from{transform:translateX(0)}
- to{transform:translateX(-50%)}
+ from{transform:translateX(-50%)}
+ to{transform:translateX(0)}
 }
-.ticker-window:hover .ticker-track{animation-play-state:paused}
+.ticker-window:hover .ticker-track{
+ animation-play-state:paused;
+}
 
 nav{background:#111;border-bottom:1px solid var(--border)}
 .nav-inner{
@@ -162,11 +195,21 @@ footer{
 }
 footer a{color:var(--light);text-decoration:underline}
 .footer-small{font-size:11px;color:#888;margin-top:7px}
+
 @media(max-width:650px){
  .news-grid{grid-template-columns:1fr}
  .nav-inner{justify-content:flex-start}
- .breaking{height:44px}
- .ticker-group span{line-height:42px;padding:0 16px;font-size:11px}
+ .breaking{height:52px}
+ .breaking-label{
+  min-width:105px;
+  padding:0 10px;
+  font-size:15px;
+ }
+ .ticker-group span{
+  line-height:50px;
+  padding:0 16px;
+  font-size:12px;
+ }
  .logo{font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -389,7 +432,7 @@ const news=[
  }
 ];
 
-/* ادامه کد در مرحله دوم */
+/* ادامه مستقیم در قسمت دوم */
 
 /* نام دسته‌بندی‌ها */
 const categoryNames={
@@ -513,7 +556,7 @@ function renderNews(){
  :'<div class="empty">خبر دیگری در این بخش ثبت نشده است.</div>';
 }
 
-/* موتور جدید نوار خبر فوری */
+/* موتور نوار خبر فوری */
 function renderBreakingNews(){
  const one=document.getElementById("tickerOne");
  const two=document.getElementById("tickerTwo");
@@ -521,7 +564,6 @@ function renderBreakingNews(){
 
  if(!one||!two||!track)return;
 
- /* دقیقاً ۱۲ خبر منتخب ایران */
  const message=breakingIran.slice(0,12).join("　 ◆　 ");
 
  one.replaceChildren();
@@ -531,11 +573,9 @@ function renderBreakingNews(){
  span.textContent=message;
  one.appendChild(span);
 
- /* نسخه تکراری برای حرکت پیوسته */
  const duplicate=one.firstChild.cloneNode(true);
  two.appendChild(duplicate);
 
- /* تنظیم سرعت بر اساس طول واقعی خبرها */
  track.style.animation="none";
  void track.offsetWidth;
 
@@ -573,7 +613,7 @@ function showCategory(category,button){
  renderNews();
 }
 
-/* ساعت دقیق تهران */
+/* ساعت تهران */
 function updateClock(){
  const el=document.getElementById("clock");
  if(!el)return;
@@ -664,6 +704,7 @@ window.addEventListener("resize",()=>{
  clearTimeout(resizeTimer);
  resizeTimer=setTimeout(renderBreakingNews,200);
 });
+
 </script>
 </body>
 </html>
